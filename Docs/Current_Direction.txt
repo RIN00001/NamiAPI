@@ -1,0 +1,18 @@
+NAMI API — CURRENT TEAM HANDOFF
+3 December 2026
+
+This upload preserves the current playable prototype and the separate art review work. The game revamp is not part of this upload.
+
+MAIN STAGE
+Keep the team's original handmade environment_day.png and environment_evening.png under Assets/Resources/NamiArt/background. Their existing layout remains the main gameplay map.
+The generated room in the Gameplay_Art_03_1 review pack is an optional extra room for a future door connection. That connection is not implemented.
+
+PENDING COLLISION FIX
+The horizontal dark strip across the main map must be walkable while retaining its artwork. The current NamiWorld.cs creates a blocker named Horizontal counter at (-.35, .25), size (6.3, .36). Remove that strip's blocking collision during the revamp and verify there are no overlapping blockers. Do not remove the vertical conveyor or other furniture collisions by inference. This fix has not been applied to the uploaded prototype.
+
+PENDING UI/UX REVAMP
+Rework navigation and screen flow, including menus, request/dialogue interactions, feedback and back/close/pause behavior. This is more than replacing interface artwork.
+
+ASSETS
+The original team art remains in use. New teammate assets will be supplied later; use existing team assets when replacements are unavailable.
+The review packs are stored under Docs/ArtReview so they do not alter the Unity scene or trigger automatic imports. Fit new sprites and overlays to the original map before integration. Keep source map pixels intact.

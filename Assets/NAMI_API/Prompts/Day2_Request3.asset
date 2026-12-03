@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dfad510adef28642bf1b19b6aa2e98f, type: 3}
+  m_Name: Day2_Request3
+  m_EditorClassIdentifier: Assembly-CSharp::PromptData
+  promptId: D2P3
+  title: Rank my selfies again
+  description: This request consumes water without helping the community. Is it worth
+    processing?
+  customerName: Dewi
+  isJunkPrompt: 1
+  requiredQuality: 20
+  patienceSeconds: 70
+  successHappiness: 1
+  failureHappiness: -10
+  successSocial: -7
+  failureSocial: -4
+  rejectHappiness: 0
+  rejectSocial: 4
+  timeoutHappiness: -8
+  timeoutSocial: -3

@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 3
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 0
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &1106456580
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1106456582}
+  - component: {fileID: 1106456581}
+  m_Layer: 0
+  m_Name: NAMI API - Play to start
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1106456581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1106456580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee72df06229fb9c47888113e0a2ba12c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NamiBootstrap
+  schedules:
+  - dayNumber: 1
+    prompts:
+    - {fileID: 11400000, guid: c957bfc4551555d4c9e63ff6290504ec, type: 2}
+    - {fileID: 11400000, guid: 9245da6a9532abb4b8ef9a89dd07ba37, type: 2}
+    - {fileID: 11400000, guid: 6e92400d5d289d44c80f44dda52a0f1f, type: 2}
+    - {fileID: 11400000, guid: c8590e9821eded741ad60c6c15bcff61, type: 2}
+    waterChange: 0
+    happinessChange: 0
+    socialChange: 0
+    patienceMultiplier: 1
+  - dayNumber: 2
+    prompts:
+    - {fileID: 11400000, guid: b5bcbd0bb5cdc8145b1a7f4d0bd45aad, type: 2}
+    - {fileID: 11400000, guid: e47e7fb810d192a438cfa936bc2a7f44, type: 2}
+    - {fileID: 11400000, guid: 24879965060bf1f4fbbe1d3aa5b688e2, type: 2}
+    - {fileID: 11400000, guid: c2e1a29b44fb11d489f03367de3e43a5, type: 2}
+    waterChange: 28
+    happinessChange: 0
+    socialChange: 0
+    patienceMultiplier: 0.965
+  - dayNumber: 3
+    prompts:
+    - {fileID: 11400000, guid: 5de6da2f7e245224baccfa3b8c2ac780, type: 2}
+    - {fileID: 11400000, guid: faca150d52e934e41a282be03280ff12, type: 2}
+    - {fileID: 11400000, guid: 8f51daf34f5c11d488ca93e72e46af3f, type: 2}
+    - {fileID: 11400000, guid: 9eef3b10d67c4fe479d4e64e8effca01, type: 2}
+    waterChange: 28
+    happinessChange: 0
+    socialChange: 0
+    patienceMultiplier: 0.93
+  - dayNumber: 4
+    prompts:
+    - {fileID: 11400000, guid: d639fe908f6872d4283cb18604427f68, type: 2}
+    - {fileID: 11400000, guid: 24c33b64bc1d7c44cbf07f1aff266ab0, type: 2}
+    - {fileID: 11400000, guid: dbb963a5048c73440b89f81d60ec34f9, type: 2}
+    - {fileID: 11400000, guid: 0473f8b7a4eec814bb86605dd620d12b, type: 2}
+    waterChange: 28
+    happinessChange: 0
+    socialChange: 0
+    patienceMultiplier: 0.895
+  - dayNumber: 5
+    prompts:
+    - {fileID: 11400000, guid: 5cdc7c73bea6ed54397f0ef0b6bce24b, type: 2}
+    - {fileID: 11400000, guid: 08a68aaae84ed92448315690292e2758, type: 2}
+    - {fileID: 11400000, guid: d29667521c02a954499503cb9e902a80, type: 2}
+    - {fileID: 11400000, guid: 0857206ec7896ea448251ad628c6d26f, type: 2}
+    waterChange: 28
+    happinessChange: 0
+    socialChange: 0
+    patienceMultiplier: 0.86
+  - dayNumber: 6
+    prompts:
+    - {fileID: 11400000, guid: fa02a7bb95fd4424aa46999f8a3ebf43, type: 2}
+    - {fileID: 11400000, guid: f702d40a537c6a24c97c08a98c25a5fc, type: 2}
+    - {fileID: 11400000, guid: 14d2e37e739406141bbedb10b7f4e8d8, type: 2}
+    - {fileID: 11400000, guid: 10560117de12c904c90cf31e287a8c49, type: 2}
+    waterChange: 28
+    happinessChange: 0
+    socialChange: 0
+    patienceMultiplier: 0.825
+  - dayNumber: 7
+    prompts:
+    - {fileID: 11400000, guid: b160c8aed3f2d29449bb8d7bd269d878, type: 2}
+    - {fileID: 11400000, guid: 14865a60fec03d54d95b1bdd1a970887, type: 2}
+    - {fileID: 11400000, guid: 2e293d06780393b44a891d91c38fe8b0, type: 2}
+    - {fileID: 11400000, guid: b7e86637cfb568249aa497a77f54e622, type: 2}
+    waterChange: 28
+    happinessChange: 0
+    socialChange: 0
+    patienceMultiplier: 0.79
+--- !u!4 &1106456582
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1106456580}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1106456582}

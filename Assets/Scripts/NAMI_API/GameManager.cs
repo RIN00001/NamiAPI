@@ -1,0 +1,248 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+public enum GamePhase { MainMenu, Briefing, Playing, ShiftSummary, Ending }
+
+/// <summary>Coordinates the entire seven-day run. Uses one Gameplay Scene for simplicity.</summary>
+public class GameManager : MonoBehaviour
+{
+    public static GameManager Instance { get; private set; }
+
+    [Header("Scene references; auto-found if left empty")]
+    [SerializeField] public ResourceManager resources;
+    [SerializeField] public DayManager days;
+    [SerializeField] public CustomerSpawner spawner;
+    [SerializeField] public PromptManager prompts;
+    [SerializeField] public EndingManager endings;
+    [SerializeField] public SaveManager saves;
+    [SerializeField] public EnvironmentManager environment;
+    [SerializeField] public UIManager ui;
+
+    public GamePhase Phase { get; private set; } = GamePhase.MainMenu;
+    public EndingType CurrentEnding { get; private set; }
+    public bool IsPaused { get; private set; }
+    public bool IsGameplayActive => Phase == GamePhase.Playing && !IsPaused;
+    public int PromptsAccepted { get; private set; }
+    public int PromptsRejected { get; private set; }
+    public int PromptsCompleted { get; private set; }
+    public int CustomersTimedOut { get; private set; }
+    public int CurrentDay => days != null ? days.CurrentDay : 1;
+    public bool HasSave => saves != null && saves.HasSave;
+    public ResourceManager Resources => resources;
+    public event Action<GamePhase> PhaseChanged;
+
+    private ResourceSnapshot shiftStartStats;
+    private int shiftStartAccepted, shiftStartRejected, shiftStartCompleted, shiftStartTimedOut;
+    private bool finishingShift;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        Instance = this;
+        if (resources == null) resources = FindFirstObjectByType<ResourceManager>();
+        if (days == null) days = FindFirstObjectByType<DayManager>();
+        if (spawner == null) spawner = FindFirstObjectByType<CustomerSpawner>();
+        if (prompts == null) prompts = FindFirstObjectByType<PromptManager>();
+        if (endings == null) endings = FindFirstObjectByType<EndingManager>();
+        if (saves == null) saves = FindFirstObjectByType<SaveManager>();
+        if (environment == null) environment = FindFirstObjectByType<EnvironmentManager>();
+        if (ui == null) ui = FindFirstObjectByType<UIManager>();
+    }
+
+    private void Start()
+    {
+        if (resources == null || days == null || spawner == null || prompts == null || endings == null || saves == null)
+            Debug.LogError("NAMI setup incomplete: add all managers to the Scene.");
+        if (resources != null) resources.StatsChanged += HandleStatsChanged;
+        SetPhase(GamePhase.MainMenu);
+    }
+
+    private void OnDestroy()
+    {
+        if (resources != null) resources.StatsChanged -= HandleStatsChanged;
+        Time.timeScale = 1f;
+        if (Instance == this) Instance = null;
+    }
+
+    public void NewRun()
+    {
+        if (!ManagersReady()) return;
+        StopAllCoroutines();
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false;
+        prompts.ResetJob(); spawner.StopAndClear();
+        resources.ResetResources();
+        PromptsAccepted = PromptsRejected = PromptsCompleted = CustomersTimedOut = 0;
+        days.SetDay(1);
+        saves.DeleteSave();
+        SetPhase(GamePhase.Briefing);
+        environment?.Refresh();
+    }
+
+    public void ContinueRun()
+    {
+        if (!ManagersReady()) return;
+        if (!saves.TryLoad(out SaveManager.SaveData data))
+        {
+            ShowStatus("No valid save found.");
+            return;
+        }
+        StopAllCoroutines();
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false;
+        prompts.ResetJob(); spawner.StopAndClear();
+        resources.Restore(data.resources);
+        days.SetDay(data.nextDay);
+        PromptsAccepted = data.promptsAccepted;
+        PromptsRejected = data.promptsRejected;
+        PromptsCompleted = data.promptsCompleted;
+        CustomersTimedOut = data.customersTimedOut;
+        SetPhase(GamePhase.Briefing);
+        environment?.Refresh();
+    }
+
+    public void StartShift()
+    {
+        if (Phase != GamePhase.Briefing || !ManagersReady()) return;
+        SetPhase(GamePhase.Playing);
+        days.ApplyDayStart(resources);
+        if (Phase != GamePhase.Playing) return; // Drought may have fired during day start.
+        SnapshotShiftStart();
+        spawner.BeginDay(days.PromptsForCurrentDay(), days.PatienceMultiplier);
+    }
+
+    public void RestartShift()
+    {
+        if (Phase != GamePhase.Playing && Phase != GamePhase.ShiftSummary) return;
+        StopAllCoroutines();
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false;
+        prompts.ResetJob(); spawner.StopAndClear();
+        // A summary may have saved the NEXT day; invalidate it while replaying this day.
+        saves?.DeleteSave();
+        resources.Restore(shiftStartStats);
+        PromptsAccepted = shiftStartAccepted;
+        PromptsRejected = shiftStartRejected;
+        PromptsCompleted = shiftStartCompleted;
+        CustomersTimedOut = shiftStartTimedOut;
+        SetPhase(GamePhase.Playing);
+        spawner.BeginDay(days.PromptsForCurrentDay(), days.PatienceMultiplier);
+    }
+
+    public void RegisterPromptAccepted() { PromptsAccepted++; ui?.Refresh(); }
+
+    public void RegisterCustomerOutcome(CustomerOutcome outcome)
+    {
+        if (Phase != GamePhase.Playing) return;
+        switch (outcome)
+        {
+            case CustomerOutcome.Completed: PromptsCompleted++; break;
+            case CustomerOutcome.Rejected: PromptsRejected++; break;
+            case CustomerOutcome.TimedOut: CustomersTimedOut++; break;
+        }
+        ui?.Refresh();
+    }
+
+    public void CheckShiftComplete()
+    {
+        if (Phase != GamePhase.Playing || finishingShift || spawner == null || !spawner.IsDayComplete) return;
+        finishingShift = true;
+        StartCoroutine(FinishAfterReaction());
+    }
+
+    private IEnumerator FinishAfterReaction()
+    {
+        yield return new WaitForSeconds(1f);
+        if (Phase != GamePhase.Playing) yield break;
+        SetPhase(GamePhase.ShiftSummary);
+        if (!days.IsLastDay && saves != null)
+        {
+            saves.TrySave(new SaveManager.SaveData
+            {
+                nextDay = days.CurrentDay + 1,
+                resources = resources.Snapshot(),
+                promptsAccepted = PromptsAccepted,
+                promptsRejected = PromptsRejected,
+                promptsCompleted = PromptsCompleted,
+                customersTimedOut = CustomersTimedOut
+            });
+        }
+    }
+
+    public void NextDayOrEnding()
+    {
+        if (Phase != GamePhase.ShiftSummary) return;
+        finishingShift = false;
+        if (days.IsLastDay)
+        {
+            EnterEnding(endings.Evaluate(resources, PromptsCompleted, PromptsRejected, CustomersTimedOut));
+            return;
+        }
+        days.MoveToNextDay();
+        SetPhase(GamePhase.Briefing);
+    }
+
+    private void HandleStatsChanged(ResourceSnapshot stats)
+    {
+        ui?.Refresh();
+        if (Phase == GamePhase.Playing && stats.water <= 0)
+            EnterEnding(EndingType.Drought);
+    }
+
+    public void EnterEnding(EndingType ending)
+    {
+        if (Phase == GamePhase.Ending) return;
+        CurrentEnding = ending;
+        StopAllCoroutines();
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false;
+        prompts?.ResetJob();
+        spawner?.StopAndClear();
+        saves?.DeleteSave();
+        SetPhase(GamePhase.Ending);
+    }
+
+    public void Pause()
+    {
+        if (Phase != GamePhase.Playing || IsPaused) return;
+        IsPaused = true; Time.timeScale = 0f; ui?.Refresh();
+    }
+
+    public void Resume()
+    {
+        if (!IsPaused) return;
+        IsPaused = false; Time.timeScale = 1f; ui?.Refresh();
+    }
+
+    public void BackToMainMenu()
+    {
+        StopAllCoroutines();
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false;
+        prompts?.ResetJob(); spawner?.StopAndClear();
+        SetPhase(GamePhase.MainMenu);
+    }
+
+    public void ShowStatus(string message) { ui?.ShowMessage(message); }
+
+    public ResourceSnapshot ShiftStartStats => shiftStartStats;
+    public int ShiftAccepted => PromptsAccepted - shiftStartAccepted;
+    public int ShiftRejected => PromptsRejected - shiftStartRejected;
+    public int ShiftCompleted => PromptsCompleted - shiftStartCompleted;
+    public int ShiftTimedOut => CustomersTimedOut - shiftStartTimedOut;
+
+    private void SnapshotShiftStart()
+    {
+        shiftStartStats = resources.Snapshot();
+        shiftStartAccepted = PromptsAccepted;
+        shiftStartRejected = PromptsRejected;
+        shiftStartCompleted = PromptsCompleted;
+        shiftStartTimedOut = CustomersTimedOut;
+    }
+
+    private bool ManagersReady() => resources != null && days != null && spawner != null &&
+                                    prompts != null && endings != null && saves != null;
+
+    private void SetPhase(GamePhase next)
+    {
+        Phase = next;
+        PhaseChanged?.Invoke(next);
+        ui?.Refresh();
+    }
+}
