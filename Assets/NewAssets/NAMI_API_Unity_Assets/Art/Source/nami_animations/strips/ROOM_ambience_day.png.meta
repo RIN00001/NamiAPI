@@ -1,0 +1,2821 @@
+fileFormatVersion: 2
+guid: 229f902914ab07d4e87f4a3ff228a0b6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6241424721119600053
+    second: ROOM_ambience_day_0
+  - first:
+      213: 6325308429936617391
+    second: ROOM_ambience_day_1
+  - first:
+      213: -869511776937464575
+    second: ROOM_ambience_day_2
+  - first:
+      213: 9126927475746029719
+    second: ROOM_ambience_day_3
+  - first:
+      213: -2509161775097253587
+    second: ROOM_ambience_day_4
+  - first:
+      213: 4050528025084022810
+    second: ROOM_ambience_day_5
+  - first:
+      213: -7994452673741158390
+    second: ROOM_ambience_day_6
+  - first:
+      213: 6840442559127362261
+    second: ROOM_ambience_day_7
+  - first:
+      213: 8880168969688589018
+    second: ROOM_ambience_day_8
+  - first:
+      213: -1891660898250383047
+    second: ROOM_ambience_day_9
+  - first:
+      213: -8446198502067366664
+    second: ROOM_ambience_day_10
+  - first:
+      213: 7547917194308077605
+    second: ROOM_ambience_day_11
+  - first:
+      213: 5481611189809741834
+    second: ROOM_ambience_day_12
+  - first:
+      213: 4360805110020074867
+    second: ROOM_ambience_day_13
+  - first:
+      213: 2435304108384248623
+    second: ROOM_ambience_day_14
+  - first:
+      213: -954279718433558373
+    second: ROOM_ambience_day_15
+  - first:
+      213: -3345585187330402000
+    second: ROOM_ambience_day_16
+  - first:
+      213: -6503354796706037560
+    second: ROOM_ambience_day_17
+  - first:
+      213: -5330274413537983181
+    second: ROOM_ambience_day_18
+  - first:
+      213: 7144523166852431224
+    second: ROOM_ambience_day_19
+  - first:
+      213: 9083324576668661936
+    second: ROOM_ambience_day_20
+  - first:
+      213: -4181745998727907464
+    second: ROOM_ambience_day_21
+  - first:
+      213: 4190586041964987684
+    second: ROOM_ambience_day_22
+  - first:
+      213: -8639126938816249344
+    second: ROOM_ambience_day_23
+  - first:
+      213: -7266462763876005989
+    second: ROOM_ambience_day_24
+  - first:
+      213: -4022308030414062712
+    second: ROOM_ambience_day_25
+  - first:
+      213: -5588270300997436062
+    second: ROOM_ambience_day_26
+  - first:
+      213: -6634967388379874554
+    second: ROOM_ambience_day_27
+  - first:
+      213: -8524768577891671626
+    second: ROOM_ambience_day_28
+  - first:
+      213: 1338629123977664338
+    second: ROOM_ambience_day_29
+  - first:
+      213: -4842428985703858730
+    second: ROOM_ambience_day_30
+  - first:
+      213: -1216244604043947643
+    second: ROOM_ambience_day_31
+  - first:
+      213: -4585794372050559013
+    second: ROOM_ambience_day_32
+  - first:
+      213: -1501201139752041270
+    second: ROOM_ambience_day_33
+  - first:
+      213: 8657765152890278731
+    second: ROOM_ambience_day_34
+  - first:
+      213: -6395808294378738594
+    second: ROOM_ambience_day_35
+  - first:
+      213: -7429336825298561225
+    second: ROOM_ambience_day_36
+  - first:
+      213: 5036654979778032252
+    second: ROOM_ambience_day_37
+  - first:
+      213: -322708504239979073
+    second: ROOM_ambience_day_38
+  - first:
+      213: -7309620033744127368
+    second: ROOM_ambience_day_39
+  - first:
+      213: 1284621159011361521
+    second: ROOM_ambience_day_40
+  - first:
+      213: 8141069431984632627
+    second: ROOM_ambience_day_41
+  - first:
+      213: -1170737315867896072
+    second: ROOM_ambience_day_42
+  - first:
+      213: 3834132648667600853
+    second: ROOM_ambience_day_43
+  - first:
+      213: -8249520576737137520
+    second: ROOM_ambience_day_44
+  - first:
+      213: 135740332217855212
+    second: ROOM_ambience_day_45
+  - first:
+      213: 3344000101317323942
+    second: ROOM_ambience_day_46
+  - first:
+      213: -340578596892002858
+    second: ROOM_ambience_day_47
+  - first:
+      213: 2874800593709418710
+    second: ROOM_ambience_day_48
+  - first:
+      213: 2871139818041540115
+    second: ROOM_ambience_day_49
+  - first:
+      213: 3881587236713803983
+    second: ROOM_ambience_day_50
+  - first:
+      213: 3441770069518472404
+    second: ROOM_ambience_day_51
+  - first:
+      213: -8705905198874509786
+    second: ROOM_ambience_day_52
+  - first:
+      213: 4107321835876593075
+    second: ROOM_ambience_day_53
+  - first:
+      213: -8557313196317067826
+    second: ROOM_ambience_day_54
+  - first:
+      213: -3746217501835153947
+    second: ROOM_ambience_day_55
+  - first:
+      213: 8697810955534329132
+    second: ROOM_ambience_day_56
+  - first:
+      213: 8852940500088782435
+    second: ROOM_ambience_day_57
+  - first:
+      213: 8706453768392381958
+    second: ROOM_ambience_day_58
+  - first:
+      213: -581545729479863730
+    second: ROOM_ambience_day_59
+  - first:
+      213: -1096822599943801244
+    second: ROOM_ambience_day_60
+  - first:
+      213: -1917637543916699598
+    second: ROOM_ambience_day_61
+  - first:
+      213: -4190179751623673074
+    second: ROOM_ambience_day_62
+  - first:
+      213: -4287311761517500705
+    second: ROOM_ambience_day_63
+  - first:
+      213: 8975067353158563336
+    second: ROOM_ambience_day_64
+  - first:
+      213: -7052299354916636362
+    second: ROOM_ambience_day_65
+  - first:
+      213: 4252043968051612398
+    second: ROOM_ambience_day_66
+  - first:
+      213: 88570300433258384
+    second: ROOM_ambience_day_67
+  - first:
+      213: 2257527243426726532
+    second: ROOM_ambience_day_68
+  - first:
+      213: -2592024914316984221
+    second: ROOM_ambience_day_69
+  - first:
+      213: 6940049596640875881
+    second: ROOM_ambience_day_70
+  - first:
+      213: 1770476534808637908
+    second: ROOM_ambience_day_71
+  - first:
+      213: -8857063608612872334
+    second: ROOM_ambience_day_72
+  - first:
+      213: -4220317586188570641
+    second: ROOM_ambience_day_73
+  - first:
+      213: 1769920655692677336
+    second: ROOM_ambience_day_74
+  - first:
+      213: 7756097790821632251
+    second: ROOM_ambience_day_75
+  - first:
+      213: 5591302104250328316
+    second: ROOM_ambience_day_76
+  - first:
+      213: 4637973730611234333
+    second: ROOM_ambience_day_77
+  - first:
+      213: 1252089561343905412
+    second: ROOM_ambience_day_78
+  - first:
+      213: -7097269121908469873
+    second: ROOM_ambience_day_79
+  - first:
+      213: -4141925198002168805
+    second: ROOM_ambience_day_80
+  - first:
+      213: 3739319108458955332
+    second: ROOM_ambience_day_81
+  - first:
+      213: 6435281259381096748
+    second: ROOM_ambience_day_82
+  - first:
+      213: 4706460651658826822
+    second: ROOM_ambience_day_83
+  - first:
+      213: 7029811017758765595
+    second: ROOM_ambience_day_84
+  - first:
+      213: 8229562405312925530
+    second: ROOM_ambience_day_85
+  - first:
+      213: -2246680962198396007
+    second: ROOM_ambience_day_86
+  - first:
+      213: -7844623684173402203
+    second: ROOM_ambience_day_87
+  - first:
+      213: 5121603524590007471
+    second: ROOM_ambience_day_88
+  - first:
+      213: 2478640178702093407
+    second: ROOM_ambience_day_89
+  - first:
+      213: -9105639708755955156
+    second: ROOM_ambience_day_90
+  - first:
+      213: -517389786712562058
+    second: ROOM_ambience_day_91
+  - first:
+      213: -459438987029491768
+    second: ROOM_ambience_day_92
+  - first:
+      213: -1992259032068361395
+    second: ROOM_ambience_day_93
+  - first:
+      213: 5448107263115927291
+    second: ROOM_ambience_day_94
+  - first:
+      213: 5315927587277855701
+    second: ROOM_ambience_day_95
+  - first:
+      213: 6164884625520342615
+    second: ROOM_ambience_day_96
+  - first:
+      213: 8940938110539117126
+    second: ROOM_ambience_day_97
+  - first:
+      213: 1815494373477005936
+    second: ROOM_ambience_day_98
+  - first:
+      213: -6704874385158247267
+    second: ROOM_ambience_day_99
+  - first:
+      213: -5863634561880045360
+    second: ROOM_ambience_day_100
+  - first:
+      213: 1403222078395437293
+    second: ROOM_ambience_day_101
+  - first:
+      213: -5727360970574638563
+    second: ROOM_ambience_day_102
+  - first:
+      213: 191448508008097607
+    second: ROOM_ambience_day_103
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ROOM_ambience_day_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42235dd8410269a0800000000000000
+      internalID: -6241424721119600053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7e72d018208c750800000000000000
+      internalID: 6325308429936617391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10daf9f45afdee3f0800000000000000
+      internalID: -869511776937464575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_3
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7904892ce2c59ae70800000000000000
+      internalID: 9126927475746029719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_4
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21f65fd8aaad2dd0800000000000000
+      internalID: -2509161775097253587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_5
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a10d5e737cd563830800000000000000
+      internalID: 4050528025084022810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_6
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a088cff46affd0190800000000000000
+      internalID: -7994452673741158390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_7
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da104be3422eee50800000000000000
+      internalID: 6840442559127362261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_8
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad22cb7f0a2bc3b70800000000000000
+      internalID: 8880168969688589018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_9
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9312a4c7f687fb5e0800000000000000
+      internalID: -1891660898250383047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_10
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f496d5563319ca80800000000000000
+      internalID: -8446198502067366664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_11
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528cbc892b69fb860800000000000000
+      internalID: 7547917194308077605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_12
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a008a659558921c40800000000000000
+      internalID: 5481611189809741834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_13
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d647d9421b48c30800000000000000
+      internalID: 4360805110020074867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_14
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23ea4c0f20fbc120800000000000000
+      internalID: 2435304108384248623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_15
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b90786ee6a7b1c2f0800000000000000
+      internalID: -954279718433558373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_16
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039dc5f6ff71291d0800000000000000
+      internalID: -3345585187330402000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_17
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c00106c4417fb5a0800000000000000
+      internalID: -6503354796706037560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_18
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33507b179af0706b0800000000000000
+      internalID: -5330274413537983181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_19
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87db9c987f1762360800000000000000
+      internalID: 7144523166852431224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_20
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b839e3b3937e0e70800000000000000
+      internalID: 9083324576668661936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_21
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87779e48b2477f5c0800000000000000
+      internalID: -4181745998727907464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_22
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42588007dc3f72a30800000000000000
+      internalID: 4190586041964987684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_23
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002895a32d7ab1880800000000000000
+      internalID: -8639126938816249344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_24
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9741999d96582b90800000000000000
+      internalID: -7266462763876005989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_25
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bf7fd4824ed28c0800000000000000
+      internalID: -4022308030414062712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_26
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26dbe28e4c97272b0800000000000000
+      internalID: -5588270300997436062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_27
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60bf057505cdbe3a0800000000000000
+      internalID: -6634967388379874554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_28
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1ea520520f1b980800000000000000
+      internalID: -8524768577891671626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_29
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2575eac8814c39210800000000000000
+      internalID: 1338629123977664338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_30
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ddf0196e7c3cccb0800000000000000
+      internalID: -4842428985703858730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_31
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58199fff9f70f1fe0800000000000000
+      internalID: -1216244604043947643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 191
+        width: 38
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdfd0f0b05cfb50c0800000000000000
+      internalID: -4585794372050559013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_33
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac40ba06489aa2be0800000000000000
+      internalID: -1501201139752041270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_34
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43d7c6298f862870800000000000000
+      internalID: 8657765152890278731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_35
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5cee022e368d37a0800000000000000
+      internalID: -6395808294378738594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_36
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737d95b0581b5e890800000000000000
+      internalID: -7429336825298561225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_37
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c723fddc40bc5e540800000000000000
+      internalID: 5036654979778032252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_38
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb547ce3352858bf0800000000000000
+      internalID: -322708504239979073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_39
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a3a9dae430f8a90800000000000000
+      internalID: -7309620033744127368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_40
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2a2dd4324e3d110800000000000000
+      internalID: 1284621159011361521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_41
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3333c31e383eaf070800000000000000
+      internalID: 8141069431984632627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_42
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f656623d94b0cfe0800000000000000
+      internalID: -1170737315867896072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_43
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d75f817453953530800000000000000
+      internalID: 3834132648667600853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_44
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09cae484eb0d38d80800000000000000
+      internalID: -8249520576737137520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_45
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cece98bec1f32e100800000000000000
+      internalID: 135740332217855212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_46
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aca3e7ff56486e20800000000000000
+      internalID: 3344000101317323942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_47
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5b6221295064bf0800000000000000
+      internalID: -340578596892002858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_48
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d8c12c98e755e720800000000000000
+      internalID: 2874800593709418710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_49
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e78dad37658d720800000000000000
+      internalID: 2871139818041540115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_50
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc03409b60b2ed530800000000000000
+      internalID: 3881587236713803983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_51
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d4583894af93cf20800000000000000
+      internalID: 3441770069518472404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_52
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ebbd4f8596e2780800000000000000
+      internalID: -8705905198874509786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_53
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd21adb273200930800000000000000
+      internalID: 4107321835876593075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_54
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec532cd8cf05e3980800000000000000
+      internalID: -8557313196317067826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_55
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eda3c7c703c20cc0800000000000000
+      internalID: -3746217501835153947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 137
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c25ef182bf4d4b870800000000000000
+      internalID: 8697810955534329132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_57
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ef57dda76fbda70800000000000000
+      internalID: 8852940500088782435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_58
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6069366d29983d870800000000000000
+      internalID: 8706453768392381958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_59
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4215bd7d3fede7f0800000000000000
+      internalID: -581545729479863730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_60
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 466bab418ad47c0f0800000000000000
+      internalID: -1096822599943801244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_61
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23084ea50de2365e0800000000000000
+      internalID: -1917637543916699598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_62
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bbf6767bd79d5c0800000000000000
+      internalID: -4190179751623673074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_63
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd625650ba86084c0800000000000000
+      internalID: -4287311761517500705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_64
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806b83ca438dd8c70800000000000000
+      internalID: 8975067353158563336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_65
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6393a74f913312e90800000000000000
+      internalID: -7052299354916636362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_66
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea0f0de57b420b30800000000000000
+      internalID: 4252043968051612398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_67
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09759fe083aaa3100800000000000000
+      internalID: 88570300433258384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_68
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48287372119545f10800000000000000
+      internalID: 2257527243426726532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_69
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3608c25d217470cd0800000000000000
+      internalID: -2592024914316984221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_70
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9655f539652005060800000000000000
+      internalID: 6940049596640875881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_71
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 104
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1fe6c270ff19810800000000000000
+      internalID: 1770476534808637908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_72
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f179f1393651580800000000000000
+      internalID: -8857063608612872334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_73
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef65ebf38b6e65c0800000000000000
+      internalID: -4220317586188570641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_74
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0403b7575009810800000000000000
+      internalID: 1769920655692677336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_75
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf88d11e8d133ab60800000000000000
+      internalID: 7756097790821632251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_76
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf42cbbc3ab489d40800000000000000
+      internalID: 5591302104250328316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_77
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d160da2f8846d5040800000000000000
+      internalID: 4637973730611234333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_78
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48ec0ea72d0506110800000000000000
+      internalID: 1252089561343905412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_79
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f0c49265f618d90800000000000000
+      internalID: -7097269121908469873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_80
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c57de2afce486c0800000000000000
+      internalID: -4141925198002168805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_81
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442c689daeab4e330800000000000000
+      internalID: 3739319108458955332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_82
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c218327b536be4950800000000000000
+      internalID: 6435281259381096748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_83
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6445a7bd605b05140800000000000000
+      internalID: 4706460651658826822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_84
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1273a700e7ee8160800000000000000
+      internalID: 7029811017758765595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_85
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f0691d767453270800000000000000
+      internalID: 8229562405312925530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_86
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993288c719f22d0e0800000000000000
+      internalID: -2246680962198396007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_87
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af6a34625c422390800000000000000
+      internalID: -7844623684173402203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_88
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa4739b2547931740800000000000000
+      internalID: 5121603524590007471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_89
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c8c813c16e56220800000000000000
+      internalID: 2478640178702093407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_90
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c22f8eabde442a180800000000000000
+      internalID: -9105639708755955156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_91
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6762590fabcd1d8f0800000000000000
+      internalID: -517389786712562058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_92
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf442eecaebf99f0800000000000000
+      internalID: -459438987029491768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_93
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43700d37f21a54e0800000000000000
+      internalID: -1992259032068361395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_94
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfe1044c0b09b9b40800000000000000
+      internalID: 5448107263115927291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_95
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db5563c9f7f5c940800000000000000
+      internalID: 5315927587277855701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_96
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756386967e11e8550800000000000000
+      internalID: 6164884625520342615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_97
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642bf6527d7941c70800000000000000
+      internalID: 8940938110539117126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_98
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a31d6838ee13910800000000000000
+      internalID: 1815494373477005936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_99
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ce609454083f2a0800000000000000
+      internalID: -6704874385158247267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_100
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8cf6ece6f20aea0800000000000000
+      internalID: -5863634561880045360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_101
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0deb3bb0f397310800000000000000
+      internalID: 1403222078395437293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_102
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d125678ca835480b0800000000000000
+      internalID: -5727360970574638563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_day_103
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747e998576928a200800000000000000
+      internalID: 191448508008097607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ROOM_ambience_day_0: -6241424721119600053
+      ROOM_ambience_day_1: 6325308429936617391
+      ROOM_ambience_day_10: -8446198502067366664
+      ROOM_ambience_day_100: -5863634561880045360
+      ROOM_ambience_day_101: 1403222078395437293
+      ROOM_ambience_day_102: -5727360970574638563
+      ROOM_ambience_day_103: 191448508008097607
+      ROOM_ambience_day_11: 7547917194308077605
+      ROOM_ambience_day_12: 5481611189809741834
+      ROOM_ambience_day_13: 4360805110020074867
+      ROOM_ambience_day_14: 2435304108384248623
+      ROOM_ambience_day_15: -954279718433558373
+      ROOM_ambience_day_16: -3345585187330402000
+      ROOM_ambience_day_17: -6503354796706037560
+      ROOM_ambience_day_18: -5330274413537983181
+      ROOM_ambience_day_19: 7144523166852431224
+      ROOM_ambience_day_2: -869511776937464575
+      ROOM_ambience_day_20: 9083324576668661936
+      ROOM_ambience_day_21: -4181745998727907464
+      ROOM_ambience_day_22: 4190586041964987684
+      ROOM_ambience_day_23: -8639126938816249344
+      ROOM_ambience_day_24: -7266462763876005989
+      ROOM_ambience_day_25: -4022308030414062712
+      ROOM_ambience_day_26: -5588270300997436062
+      ROOM_ambience_day_27: -6634967388379874554
+      ROOM_ambience_day_28: -8524768577891671626
+      ROOM_ambience_day_29: 1338629123977664338
+      ROOM_ambience_day_3: 9126927475746029719
+      ROOM_ambience_day_30: -4842428985703858730
+      ROOM_ambience_day_31: -1216244604043947643
+      ROOM_ambience_day_32: -4585794372050559013
+      ROOM_ambience_day_33: -1501201139752041270
+      ROOM_ambience_day_34: 8657765152890278731
+      ROOM_ambience_day_35: -6395808294378738594
+      ROOM_ambience_day_36: -7429336825298561225
+      ROOM_ambience_day_37: 5036654979778032252
+      ROOM_ambience_day_38: -322708504239979073
+      ROOM_ambience_day_39: -7309620033744127368
+      ROOM_ambience_day_4: -2509161775097253587
+      ROOM_ambience_day_40: 1284621159011361521
+      ROOM_ambience_day_41: 8141069431984632627
+      ROOM_ambience_day_42: -1170737315867896072
+      ROOM_ambience_day_43: 3834132648667600853
+      ROOM_ambience_day_44: -8249520576737137520
+      ROOM_ambience_day_45: 135740332217855212
+      ROOM_ambience_day_46: 3344000101317323942
+      ROOM_ambience_day_47: -340578596892002858
+      ROOM_ambience_day_48: 2874800593709418710
+      ROOM_ambience_day_49: 2871139818041540115
+      ROOM_ambience_day_5: 4050528025084022810
+      ROOM_ambience_day_50: 3881587236713803983
+      ROOM_ambience_day_51: 3441770069518472404
+      ROOM_ambience_day_52: -8705905198874509786
+      ROOM_ambience_day_53: 4107321835876593075
+      ROOM_ambience_day_54: -8557313196317067826
+      ROOM_ambience_day_55: -3746217501835153947
+      ROOM_ambience_day_56: 8697810955534329132
+      ROOM_ambience_day_57: 8852940500088782435
+      ROOM_ambience_day_58: 8706453768392381958
+      ROOM_ambience_day_59: -581545729479863730
+      ROOM_ambience_day_6: -7994452673741158390
+      ROOM_ambience_day_60: -1096822599943801244
+      ROOM_ambience_day_61: -1917637543916699598
+      ROOM_ambience_day_62: -4190179751623673074
+      ROOM_ambience_day_63: -4287311761517500705
+      ROOM_ambience_day_64: 8975067353158563336
+      ROOM_ambience_day_65: -7052299354916636362
+      ROOM_ambience_day_66: 4252043968051612398
+      ROOM_ambience_day_67: 88570300433258384
+      ROOM_ambience_day_68: 2257527243426726532
+      ROOM_ambience_day_69: -2592024914316984221
+      ROOM_ambience_day_7: 6840442559127362261
+      ROOM_ambience_day_70: 6940049596640875881
+      ROOM_ambience_day_71: 1770476534808637908
+      ROOM_ambience_day_72: -8857063608612872334
+      ROOM_ambience_day_73: -4220317586188570641
+      ROOM_ambience_day_74: 1769920655692677336
+      ROOM_ambience_day_75: 7756097790821632251
+      ROOM_ambience_day_76: 5591302104250328316
+      ROOM_ambience_day_77: 4637973730611234333
+      ROOM_ambience_day_78: 1252089561343905412
+      ROOM_ambience_day_79: -7097269121908469873
+      ROOM_ambience_day_8: 8880168969688589018
+      ROOM_ambience_day_80: -4141925198002168805
+      ROOM_ambience_day_81: 3739319108458955332
+      ROOM_ambience_day_82: 6435281259381096748
+      ROOM_ambience_day_83: 4706460651658826822
+      ROOM_ambience_day_84: 7029811017758765595
+      ROOM_ambience_day_85: 8229562405312925530
+      ROOM_ambience_day_86: -2246680962198396007
+      ROOM_ambience_day_87: -7844623684173402203
+      ROOM_ambience_day_88: 5121603524590007471
+      ROOM_ambience_day_89: 2478640178702093407
+      ROOM_ambience_day_9: -1891660898250383047
+      ROOM_ambience_day_90: -9105639708755955156
+      ROOM_ambience_day_91: -517389786712562058
+      ROOM_ambience_day_92: -459438987029491768
+      ROOM_ambience_day_93: -1992259032068361395
+      ROOM_ambience_day_94: 5448107263115927291
+      ROOM_ambience_day_95: 5315927587277855701
+      ROOM_ambience_day_96: 6164884625520342615
+      ROOM_ambience_day_97: 8940938110539117126
+      ROOM_ambience_day_98: 1815494373477005936
+      ROOM_ambience_day_99: -6704874385158247267
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: c80810a5f469a3e45bb9214eb84ae2f6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 384950382623102882
+    second: bg_office_ambience_day_00_0
+  - first:
+      213: 1461040734908745462
+    second: bg_office_ambience_day_00_1
+  - first:
+      213: -1854920717943255492
+    second: bg_office_ambience_day_00_2
+  - first:
+      213: -61204344437439127
+    second: bg_office_ambience_day_00_3
+  - first:
+      213: 4103936628678293900
+    second: bg_office_ambience_day_00_4
+  - first:
+      213: 6572113535231064288
+    second: bg_office_ambience_day_00_5
+  - first:
+      213: 7515929740505112810
+    second: bg_office_ambience_day_00_6
+  - first:
+      213: -515293143151911883
+    second: bg_office_ambience_day_00_7
+  - first:
+      213: -5240289014759721370
+    second: bg_office_ambience_day_00_8
+  - first:
+      213: 4017421250365949658
+    second: bg_office_ambience_day_00_9
+  - first:
+      213: -7126566188373638243
+    second: bg_office_ambience_day_00_10
+  - first:
+      213: 8108571296255543262
+    second: bg_office_ambience_day_00_11
+  - first:
+      213: -3792078582916085562
+    second: bg_office_ambience_day_00_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7966c555e975500800000000000000
+      internalID: 384950382623102882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f68c96bec8a64410800000000000000
+      internalID: 1461040734908745462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3eca705f6ff146e0800000000000000
+      internalID: -1854920717943255492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_3
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 965881719fe862ff0800000000000000
+      internalID: -61204344437439127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 191
+        width: 38
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c897515ce9c14f830800000000000000
+      internalID: 4103936628678293900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_5
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e8fbf29076d43b50800000000000000
+      internalID: 6572113535231064288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_6
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0e9932742fd4860800000000000000
+      internalID: 7515929740505112810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 137
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c5c3fcd9f49d8f0800000000000000
+      internalID: -515293143151911883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_8
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 104
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6667dd2c7e0c647b0800000000000000
+      internalID: -5240289014759721370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_9
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad60b2d875fb0c730800000000000000
+      internalID: 4017421250365949658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d930ea15fc9591d90800000000000000
+      internalID: -7126566188373638243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_11
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed78d3502ae678070800000000000000
+      internalID: 8108571296255543262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_00_12
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c88be0ce94df5bc0800000000000000
+      internalID: -3792078582916085562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_office_ambience_day_00_0: 384950382623102882
+      bg_office_ambience_day_00_1: 1461040734908745462
+      bg_office_ambience_day_00_10: -7126566188373638243
+      bg_office_ambience_day_00_11: 8108571296255543262
+      bg_office_ambience_day_00_12: -3792078582916085562
+      bg_office_ambience_day_00_2: -1854920717943255492
+      bg_office_ambience_day_00_3: -61204344437439127
+      bg_office_ambience_day_00_4: 4103936628678293900
+      bg_office_ambience_day_00_5: 6572113535231064288
+      bg_office_ambience_day_00_6: 7515929740505112810
+      bg_office_ambience_day_00_7: -515293143151911883
+      bg_office_ambience_day_00_8: -5240289014759721370
+      bg_office_ambience_day_00_9: 4017421250365949658
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

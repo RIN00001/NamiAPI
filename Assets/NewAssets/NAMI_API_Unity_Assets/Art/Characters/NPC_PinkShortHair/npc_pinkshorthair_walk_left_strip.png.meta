@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: daeaf3de6d4dacf4095929403ce36410
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5593014103626586462
+    second: npc_pinkshorthair_walk_left_strip_0
+  - first:
+      213: -4414847684667292704
+    second: npc_pinkshorthair_walk_left_strip_1
+  - first:
+      213: -6123535556858393713
+    second: npc_pinkshorthair_walk_left_strip_2
+  - first:
+      213: -402997158373143729
+    second: npc_pinkshorthair_walk_left_strip_3
+  - first:
+      213: -2493351448527866581
+    second: npc_pinkshorthair_walk_left_strip_4
+  - first:
+      213: -6676027771390281089
+    second: npc_pinkshorthair_walk_left_strip_5
+  - first:
+      213: 4863908582751995083
+    second: npc_pinkshorthair_walk_left_strip_6
+  - first:
+      213: 3029836875460370670
+    second: npc_pinkshorthair_walk_left_strip_7
+  - first:
+      213: -9101578384119048363
+    second: npc_pinkshorthair_walk_left_strip_8
+  - first:
+      213: 130362753301341959
+    second: npc_pinkshorthair_walk_left_strip_9
+  - first:
+      213: 4820740841059685823
+    second: npc_pinkshorthair_walk_left_strip_10
+  - first:
+      213: 8233259152046977876
+    second: npc_pinkshorthair_walk_left_strip_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_0
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 17
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a666994e4f9162b0800000000000000
+      internalID: -5593014103626586462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_1
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 30
+        width: 6
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e343f1fb6f4bb2c0800000000000000
+      internalID: -4414847684667292704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_2
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 17
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8b4bfbdad4d40ba0800000000000000
+      internalID: -6123535556858393713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_3
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 30
+        width: 6
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4b4da93834486af0800000000000000
+      internalID: -402997158373143729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_4
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 16
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b257a426116d56dd0800000000000000
+      internalID: -2493351448527866581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_5
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 30
+        width: 6
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ab3afec1cf953a0800000000000000
+      internalID: -6676027771390281089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_6
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 17
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc408eef513108340800000000000000
+      internalID: 4863908582751995083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_7
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 30
+        width: 6
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0e131e5942c0a20800000000000000
+      internalID: 3029836875460370670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_8
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 17
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 557d53f8ea2b0b180800000000000000
+      internalID: -9101578384119048363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_9
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 30
+        width: 6
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707e772cb342fc100800000000000000
+      internalID: 130362753301341959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_10
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 16
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb59499e046b6e240800000000000000
+      internalID: 4820740841059685823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_pinkshorthair_walk_left_strip_11
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 30
+        width: 6
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4537e7db399624270800000000000000
+      internalID: 8233259152046977876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      npc_pinkshorthair_walk_left_strip_0: -5593014103626586462
+      npc_pinkshorthair_walk_left_strip_1: -4414847684667292704
+      npc_pinkshorthair_walk_left_strip_10: 4820740841059685823
+      npc_pinkshorthair_walk_left_strip_11: 8233259152046977876
+      npc_pinkshorthair_walk_left_strip_2: -6123535556858393713
+      npc_pinkshorthair_walk_left_strip_3: -402997158373143729
+      npc_pinkshorthair_walk_left_strip_4: -2493351448527866581
+      npc_pinkshorthair_walk_left_strip_5: -6676027771390281089
+      npc_pinkshorthair_walk_left_strip_6: 4863908582751995083
+      npc_pinkshorthair_walk_left_strip_7: 3029836875460370670
+      npc_pinkshorthair_walk_left_strip_8: -9101578384119048363
+      npc_pinkshorthair_walk_left_strip_9: 130362753301341959
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

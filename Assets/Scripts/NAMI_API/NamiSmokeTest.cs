@@ -183,9 +183,16 @@ public sealed class NamiSmokeTest : MonoBehaviour
                     if (body != null) { body.position = prompts.dispatchPoint.position; body.linearVelocity = Vector2.zero; }
                 }
                 var interaction = prompts.player.GetComponent<PlayerInteraction>();
-                Check(interaction != null, "Player has keyboard interaction");
-                interaction.TryInteract();
-                Check(prompts.State == PromptState.None, "Interact action delivers at dispatch");
+                Check(interaction != null, "Player has tap-to-interact control");
+                interaction.QueueCustomer(customer);
+                float deliveryDeadline = Time.realtimeSinceStartup + 2f;
+                while (prompts.State != PromptState.None)
+                {
+                    Check(Time.realtimeSinceStartup < deliveryDeadline && game.IsGameplayActive,
+                        "Tap interaction reaches the customer and delivers");
+                    yield return null;
+                }
+                Check(prompts.State == PromptState.None, "Tap interaction delivers at dispatch");
                 expectedCompleted++;
             }
             float summaryDeadline = Time.realtimeSinceStartup + 4f;

@@ -70,14 +70,14 @@ public static class NamiLogicTests
                     }
                 }
             }
-            Check(completed == 21 && rejected == 7 && resources.Water == 58, "Seven-day campaign balance");
+            Check(completed == 21 && rejected == 7 && resources.Water == 70, "Seven-day campaign balance");
             Check(endings.Evaluate(resources, completed, rejected, 0) == EndingType.BalancedFuture, "Balanced ending attainable");
             Check(!days.MoveToNextDay(), "Day seven is terminal");
 
             var checkpoint = new SaveManager.SaveData { nextDay = 4, resources = resources.Snapshot(),
                 promptsAccepted = completed, promptsCompleted = completed, promptsRejected = rejected };
             Check(saves.TrySave(checkpoint), "Checkpoint writes");
-            Check(saves.TryLoad(out var restored) && restored.nextDay == 4 && restored.resources.water == 58,
+            Check(saves.TryLoad(out var restored) && restored.nextDay == 4 && restored.resources.water == 70,
                 "Checkpoint round trip");
             checkpoint.nextDay = 5;
             Check(saves.TrySave(checkpoint) && saves.TryLoad(out restored) && restored.nextDay == 5,

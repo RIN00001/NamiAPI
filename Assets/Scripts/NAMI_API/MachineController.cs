@@ -9,7 +9,7 @@ public class MachineController : MonoBehaviour
 {
     [SerializeField] public MachineType machineType = MachineType.Spring;
     [Min(0)] [SerializeField] public int waterCost = 8;
-    [Min(0.1f)] [SerializeField] public float processSeconds = 4f;
+    [Min(0.1f)] [SerializeField] public float processSeconds = 1.5f;
     [Range(0, 100)] [SerializeField] public int outputQuality = 65;
     [SerializeField] public Animator animator;
     [SerializeField] public ResourceManager resources;

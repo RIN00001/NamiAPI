@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: bbe4744db2b787a49939298df46c5593
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4245731316768679379
+    second: pack_fabricating_on_off_strip_0
+  - first:
+      213: -670616075739170176
+    second: pack_fabricating_on_off_strip_1
+  - first:
+      213: 6968582091326672156
+    second: pack_fabricating_on_off_strip_2
+  - first:
+      213: -4381663059359445353
+    second: pack_fabricating_on_off_strip_3
+  - first:
+      213: -963802695474884938
+    second: pack_fabricating_on_off_strip_4
+  - first:
+      213: -124176906222382323
+    second: pack_fabricating_on_off_strip_5
+  - first:
+      213: 698086591918616460
+    second: pack_fabricating_on_off_strip_6
+  - first:
+      213: -4183701361303495922
+    second: pack_fabricating_on_off_strip_7
+  - first:
+      213: 549810652369050660
+    second: pack_fabricating_on_off_strip_8
+  - first:
+      213: 4083904215580241542
+    second: pack_fabricating_on_off_strip_9
+  - first:
+      213: -7858309126222305891
+    second: pack_fabricating_on_off_strip_10
+  - first:
+      213: 6834495040650358045
+    second: pack_fabricating_on_off_strip_11
+  - first:
+      213: -6822392720919290324
+    second: pack_fabricating_on_off_strip_12
+  - first:
+      213: -6263645908446594471
+    second: pack_fabricating_on_off_strip_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5afb3432edbea30800000000000000
+      internalID: 4245731316768679379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_1
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a76e07b3e71b6f0800000000000000
+      internalID: -670616075739170176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_2
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1dccadad7065b060800000000000000
+      internalID: 6968582091326672156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_3
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ecd6d99a43133c0800000000000000
+      internalID: -4381663059359445353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_4
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bec7ae0e82ef92f0800000000000000
+      internalID: -963802695474884938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_5
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d03de4ff2c5d64ef0800000000000000
+      internalID: -124176906222382323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_6
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 0
+        width: 43
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8fa5c58e0a10b900800000000000000
+      internalID: 698086591918616460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_7
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 0
+        width: 47
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bdf2137c180f5c0800000000000000
+      internalID: -4183701361303495922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_8
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 45
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42cde2410e151a700800000000000000
+      internalID: 549810652369050660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_9
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e61622f31fca830800000000000000
+      internalID: 4083904215580241542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_10
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d952f4c1c7da1f290800000000000000
+      internalID: -7858309126222305891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_11
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d222d570109de50800000000000000
+      internalID: 6834495040650358045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_12
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2e156787fdf151a0800000000000000
+      internalID: -6822392720919290324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_fabricating_on_off_strip_13
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 0
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a36348b3f0319a0800000000000000
+      internalID: -6263645908446594471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pack_fabricating_on_off_strip_0: 4245731316768679379
+      pack_fabricating_on_off_strip_1: -670616075739170176
+      pack_fabricating_on_off_strip_10: -7858309126222305891
+      pack_fabricating_on_off_strip_11: 6834495040650358045
+      pack_fabricating_on_off_strip_12: -6822392720919290324
+      pack_fabricating_on_off_strip_13: -6263645908446594471
+      pack_fabricating_on_off_strip_2: 6968582091326672156
+      pack_fabricating_on_off_strip_3: -4381663059359445353
+      pack_fabricating_on_off_strip_4: -963802695474884938
+      pack_fabricating_on_off_strip_5: -124176906222382323
+      pack_fabricating_on_off_strip_6: 698086591918616460
+      pack_fabricating_on_off_strip_7: -4183701361303495922
+      pack_fabricating_on_off_strip_8: 549810652369050660
+      pack_fabricating_on_off_strip_9: 4083904215580241542
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

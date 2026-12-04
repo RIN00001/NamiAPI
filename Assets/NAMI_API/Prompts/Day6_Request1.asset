@@ -13,16 +13,15 @@ MonoBehaviour:
   m_Name: Day6_Request1
   m_EditorClassIdentifier: Assembly-CSharp::PromptData
   promptId: D6P1
-  title: Write volunteer instructions
-  description: A practical everyday task. A clear, simple answer will meet this customer's
-    needs.
-  customerName: Raka
+  title: Clinic Flood Flyer
+  description: Buatkan selebaran darurat evakuasi banjir dan titik posko kesehatan untuk warga sekitar.
+  customerName: Klinik Kesehatan
   isJunkPrompt: 0
-  requiredQuality: 60
+  requiredQuality: 90
   patienceSeconds: 70
-  successHappiness: 5
+  successHappiness: 8
   failureHappiness: -10
-  successSocial: 3
+  successSocial: 25
   failureSocial: -4
   rejectHappiness: -5
   rejectSocial: -2

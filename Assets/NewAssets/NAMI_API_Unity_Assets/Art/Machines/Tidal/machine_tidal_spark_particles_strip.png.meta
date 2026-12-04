@@ -1,0 +1,403 @@
+fileFormatVersion: 2
+guid: 6b579a099313cee45b5b7bc4eed222e7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2600199590497907482
+    second: machine_tidal_spark_particles_strip_0
+  - first:
+      213: -4453023337169129711
+    second: machine_tidal_spark_particles_strip_1
+  - first:
+      213: 1808260639746367518
+    second: machine_tidal_spark_particles_strip_2
+  - first:
+      213: 2283515532149063222
+    second: machine_tidal_spark_particles_strip_3
+  - first:
+      213: 8279200867335413713
+    second: machine_tidal_spark_particles_strip_4
+  - first:
+      213: 5458861272543234984
+    second: machine_tidal_spark_particles_strip_5
+  - first:
+      213: 4218761979528356309
+    second: machine_tidal_spark_particles_strip_6
+  - first:
+      213: 555397085113544658
+    second: machine_tidal_spark_particles_strip_7
+  - first:
+      213: -1030745039436155664
+    second: machine_tidal_spark_particles_strip_8
+  - first:
+      213: -8468542821308998365
+    second: machine_tidal_spark_particles_strip_9
+  - first:
+      213: -856320402163941794
+    second: machine_tidal_spark_particles_strip_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_0
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 19
+        width: 63
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec8147bf3c3aebd0800000000000000
+      internalID: -2600199590497907482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_1
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 26
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f62833edea332c0800000000000000
+      internalID: -4453023337169129711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 19
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e102765a87b381910800000000000000
+      internalID: 1808260639746367518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_3
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 19
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ef4d4274da0bf10800000000000000
+      internalID: 2283515532149063222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_4
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 26
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df12a1e251a5e270800000000000000
+      internalID: 8279200867335413713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_5
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 24
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab8314b765c1cb40800000000000000
+      internalID: 5458861272543234984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_6
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 19
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d126bd1bad0c8a30800000000000000
+      internalID: 4218761979528356309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_7
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 19
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dfea7fc4ba25b700800000000000000
+      internalID: 555397085113544658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_8
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 19
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4796609de02b1f0800000000000000
+      internalID: -1030745039436155664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_9
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 19
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d51ba1c21b97a80800000000000000
+      internalID: -8468542821308998365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_tidal_spark_particles_strip_10
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 19
+        width: 86
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e3917912dbd14f0800000000000000
+      internalID: -856320402163941794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      machine_tidal_spark_particles_strip_0: -2600199590497907482
+      machine_tidal_spark_particles_strip_1: -4453023337169129711
+      machine_tidal_spark_particles_strip_10: -856320402163941794
+      machine_tidal_spark_particles_strip_2: 1808260639746367518
+      machine_tidal_spark_particles_strip_3: 2283515532149063222
+      machine_tidal_spark_particles_strip_4: 8279200867335413713
+      machine_tidal_spark_particles_strip_5: 5458861272543234984
+      machine_tidal_spark_particles_strip_6: 4218761979528356309
+      machine_tidal_spark_particles_strip_7: 555397085113544658
+      machine_tidal_spark_particles_strip_8: -1030745039436155664
+      machine_tidal_spark_particles_strip_9: -8468542821308998365
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

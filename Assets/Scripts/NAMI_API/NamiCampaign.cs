@@ -1,40 +1,223 @@
 using UnityEngine;
 
-/// <summary>Playable default campaign. Balance and text are editable independently of presentation.</summary>
+[System.Serializable]
+public struct DialogueLine
+{
+    public string speaker;
+    [TextArea(2, 5)] public string text;
+    public DialogueLine(string speaker, string text) { this.speaker = speaker; this.text = text; }
+}
+
+/// <summary>Seven-shift campaign content and its authored narrative.</summary>
 public static class NamiCampaign
 {
-    public static readonly string[] Headlines = {
-        "Every answer has a cost.", "Small choices, shared water.", "Useful work comes first.",
-        "The city is getting thirsty.", "Efficiency is a responsibility.", "One reservoir. Many people.",
-        "What future will you leave behind?"
+    static readonly string[] CustomerNames = { "Raka", "Ari", "Dewi", "Maya" };
+
+    static readonly string[,] PromptTitles = {
+        { "Summarize class notes", "Plan a community garden", "Write a social-media status", "Explain a research paper" },
+        { "Write a job application", "Translate a school notice", "Guess my lunch menu", "Optimize a water network" },
+        { "Draft a food bank flyer", "Make a revision timetable", "Make an excuse to skip class", "Analyze crop disease data" },
+        { "Explain a water-saving tip", "Proofread a grant letter", "Generate celebrity gossip", "Model the city's water use" },
+        { "Prepare a tutoring exercise", "Summarize a council meeting", "Invent 200 fake product reviews", "Compare renewable energy plans" },
+        { "Write volunteer instructions", "Translate an evacuation notice", "Create an infinite meme feed", "Clinic Flood Flyer" },
+        { "Summarize a conservation guide", "Prepare a community lesson", "Generate 1000 pointless prompts", "Design a reservoir recovery plan" }
     };
+
+    static readonly string[,] PromptDescriptions = {
+        {
+            "Turn these biology notes into a one-page revision sheet, keeping the key terms and examples.",
+            "Draft a practical planting plan for the neighborhood garden using the residents' tools and available sunlight.",
+            "Draft a throwaway social-media status about lunch; it gives no useful information to anyone.",
+            "Explain this research paper's findings and limitations in plain language for a community meeting."
+        },
+        {
+            "Tailor a concise application letter to the attached job listing and highlight the applicant's relevant experience.",
+            "Translate the school closure notice clearly so every family can understand when classes resume.",
+            "Guess today's lunch menu without ingredients or preferences; the user only wants a quick post.",
+            "Compare the district's water-network readings and identify the largest leak risks for the repair team."
+        },
+        {
+            "Create a food-bank flyer with opening hours, accepted donations, and directions for local families.",
+            "Build a realistic revision timetable around the student's exam dates and available study hours.",
+            "Make up a convincing excuse for skipping class, even though there is no real problem to solve.",
+            "Summarize the crop-disease survey and explain which fields need inspection first."
+        },
+        {
+            "Write a short, accurate household tip that helps residents reduce water use without sacrificing hygiene.",
+            "Proofread the grant letter and make the community project's budget and outcomes easy to verify.",
+            "Invent celebrity gossip for a social-media thread; none of the claims need to be true.",
+            "Model the city's seasonal water demand and identify neighborhoods at risk during a dry spell."
+        },
+        {
+            "Prepare a step-by-step tutoring exercise that helps middle-school students understand fractions.",
+            "Summarize the council meeting decisions, owners, and deadlines for residents who could not attend.",
+            "Write 200 fake product reviews to make an ordinary item look more popular than it is.",
+            "Compare renewable-energy plans by cost, expected output, and impact on the local grid."
+        },
+        {
+            "Write clear volunteer steps for delivering water and food safely to families in an affected neighborhood.",
+            "Translate the evacuation notice into clear language and preserve every shelter address and instruction.",
+            "Create an endless feed of memes about the flood instead of helping residents prepare.",
+            "Clinic staff need a flood-warning flyer with evacuation advice, safe routes, and the health-post location."
+        },
+        {
+            "Summarize the conservation guide into practical steps residents can follow to protect the watershed.",
+            "Prepare a community lesson explaining local water sources and how families can conserve them.",
+            "Generate 1,000 pointless prompts for an engagement feed, with no useful goal or audience.",
+            "Design a reservoir-recovery plan that balances household needs, river flow, and a realistic timeline."
+        }
+    };
+
+    static readonly string[,] PromptTitlesIndonesian = {
+        { "Ringkas catatan kelas", "Rencanakan kebun warga", "Tulis status media sosial", "Jelaskan makalah penelitian" },
+        { "Tulis surat lamaran kerja", "Terjemahkan pengumuman sekolah", "Tebak menu makan siang", "Optimalkan jaringan air" },
+        { "Buat selebaran bank makanan", "Susun jadwal belajar", "Buat alasan bolos kelas", "Analisis penyakit tanaman" },
+        { "Jelaskan kiat hemat air", "Periksa surat hibah", "Buat gosip selebritas", "Modelkan penggunaan air kota" },
+        { "Siapkan latihan bimbingan", "Ringkas rapat dewan kota", "Buat 200 ulasan palsu", "Bandingkan energi terbarukan" },
+        { "Tulis panduan relawan", "Terjemahkan pengumuman evakuasi", "Buat linimasa meme tanpa akhir", "Selebaran banjir klinik" },
+        { "Ringkas panduan konservasi", "Siapkan pelajaran warga", "Buat 1.000 prompt sia-sia", "Rancang pemulihan waduk" }
+    };
+
+    static readonly string[,] PromptDescriptionsIndonesian = {
+        {
+            "Ubah catatan biologi ini menjadi lembar belajar satu halaman dengan istilah penting dan contohnya.",
+            "Buat rencana praktis untuk kebun warga berdasarkan alat yang tersedia dan paparan sinar matahari.",
+            "Buat status media sosial tentang makan siang yang tidak memberi informasi berguna.",
+            "Jelaskan temuan dan keterbatasan makalah penelitian ini dengan bahasa sederhana untuk rapat warga."
+        },
+        {
+            "Sesuaikan surat lamaran singkat dengan lowongan terlampir dan tonjolkan pengalaman yang relevan.",
+            "Terjemahkan pengumuman penutupan sekolah dengan jelas, termasuk tanggal masuk kembali.",
+            "Tebak menu makan siang tanpa informasi bahan atau preferensi; pengguna hanya ingin unggahan singkat.",
+            "Bandingkan data jaringan air wilayah dan temukan risiko kebocoran terbesar untuk tim perbaikan."
+        },
+        {
+            "Buat selebaran bank makanan berisi jam buka, donasi yang diterima, dan petunjuk arah bagi warga.",
+            "Susun jadwal belajar realistis berdasarkan tanggal ujian dan waktu belajar yang tersedia.",
+            "Buat alasan meyakinkan untuk bolos kelas meski tidak ada masalah nyata yang perlu diselesaikan.",
+            "Ringkas survei penyakit tanaman dan jelaskan lahan mana yang perlu diperiksa lebih dahulu."
+        },
+        {
+            "Tulis kiat rumah tangga yang akurat untuk menghemat air tanpa mengurangi kebersihan.",
+            "Periksa surat hibah agar anggaran dan hasil proyek warga mudah diverifikasi.",
+            "Ciptakan gosip selebritas untuk media sosial tanpa perlu memastikan kebenarannya.",
+            "Modelkan kebutuhan air musiman kota dan temukan wilayah yang berisiko saat musim kering."
+        },
+        {
+            "Siapkan latihan bertahap agar siswa sekolah menengah memahami pecahan.",
+            "Ringkas keputusan rapat dewan kota, penanggung jawab, dan tenggat bagi warga yang tidak hadir.",
+            "Tulis 200 ulasan produk palsu agar barang biasa tampak lebih populer.",
+            "Bandingkan rencana energi terbarukan berdasarkan biaya, keluaran, dan dampak pada jaringan lokal."
+        },
+        {
+            "Tulis langkah relawan yang jelas untuk mengirim air dan makanan dengan aman kepada keluarga terdampak.",
+            "Terjemahkan pengumuman evakuasi dengan jelas dan pertahankan semua alamat tempat penampungan serta instruksi.",
+            "Buat linimasa meme banjir tanpa akhir alih-alih membantu warga bersiap.",
+            "Staf klinik membutuhkan selebaran peringatan banjir berisi saran evakuasi, rute aman, dan lokasi pos kesehatan."
+        },
+        {
+            "Ringkas panduan konservasi menjadi langkah praktis untuk melindungi daerah aliran sungai.",
+            "Siapkan pelajaran warga tentang sumber air setempat dan cara keluarga menghematnya.",
+            "Buat 1.000 prompt tanpa tujuan atau manfaat untuk linimasa interaksi.",
+            "Rancang pemulihan waduk yang menyeimbangkan kebutuhan rumah tangga, aliran sungai, dan jadwal realistis."
+        }
+    };
+
+    public static string LocalizedPromptTitle(PromptData prompt, bool indonesian)
+    {
+        if (prompt == null) return "";
+        return indonesian && TryGetPromptIndex(prompt, out int day, out int request)
+            ? PromptTitlesIndonesian[day, request] : prompt.title;
+    }
+
+    public static string LocalizedPromptDescription(PromptData prompt, bool indonesian)
+    {
+        if (prompt == null) return "";
+        return indonesian && TryGetPromptIndex(prompt, out int day, out int request)
+            ? PromptDescriptionsIndonesian[day, request] : prompt.description;
+    }
+
+    static bool TryGetPromptIndex(PromptData prompt, out int day, out int request)
+    {
+        day = request = 0;
+        if (string.IsNullOrEmpty(prompt.promptId) || prompt.promptId[0] != 'D') return false;
+        int separator = prompt.promptId.IndexOf('P');
+        if (separator < 2 || !int.TryParse(prompt.promptId.Substring(1, separator - 1), out int dayNumber) ||
+            !int.TryParse(prompt.promptId.Substring(separator + 1), out int requestNumber)) return false;
+        day = dayNumber - 1;
+        request = requestNumber - 1;
+        return day >= 0 && day < PromptTitlesIndonesian.GetLength(0) &&
+            request >= 0 && request < PromptTitlesIndonesian.GetLength(1);
+    }
+
+    public static readonly string[] Headlines = {
+        "Setiap jawaban memiliki harga.", "Kenyamanan tidak gratis.", "Dahulukan kebutuhan nyata.",
+        "Sungai mulai mengering.", "Efisiensi adalah tanggung jawab.", "Satu reservoir untuk banyak orang.",
+        "Masa depan seperti apa yang akan kamu tinggalkan?"
+    };
+
     public static readonly string[] Briefings = {
-        "Welcome, operator. Read each request, choose a machine, then deliver its result. SPRING saves water; TIDAL handles demanding work. Some requests are better declined.",
-        "The overnight supply restores 28 water. Keep an eye on quality: a fast answer is only helpful if it meets the customer's needs.",
-        "Today brings community projects and everyday distractions. Consider who benefits before spending the city's water.",
-        "Demand is rising. Each machine spends water immediately, and an impatient customer can leave before you deliver.",
-        "Match the machine to the task. Save TIDAL for difficult requests and use SPRING when a simpler answer will do.",
-        "Your final shifts are approaching. Water, happiness and social benefit all count toward the future you create.",
-        "One last shift. Protect the reservoir, help people and decide which requests deserve your limited resources."
+        "Baca setiap permintaan, pilih mesin yang sesuai, lalu antarkan hasilnya. SPRING menghemat air; TIDAL menangani pekerjaan sulit.",
+        "Pergantian hari menambah 30 unit air hingga maksimum 100. Perhatikan kebutuhan pengguna dan biaya setiap jawaban.",
+        "Permintaan hari ini mencampur kebutuhan masyarakat dengan gangguan sepele. Pikirkan dampaknya sebelum memakai air.",
+        "Tekanan meningkat. Setiap mesin langsung menghabiskan air, jadi pilih kualitas dan kecepatan dengan bijak.",
+        "Kebutuhan penting dan hiburan kosong mulai bercampur. Gunakan sumber daya untuk hal yang benar-benar membantu.",
+        "Cadangan air kritis. Kartu klinik adalah prioritas: dampak sosialnya jauh lebih besar daripada permintaan main-main.",
+        "Shift terakhir. Lindungi reservoir, bantu pengguna, dan tentukan masa depan yang akan kamu ciptakan."
+    };
+
+    public static readonly DialogueLine[][] Dialogues = {
+        new [] {
+            new DialogueLine("Nami", "Halo! Aku Nami, API yang dibuat untuk memproses prompt-mu. Senang bertemu denganmu!"),
+            new DialogueLine("Boss", "Selamat pagi, Nami. Hari ini gerbang publik resmi dibuka. Tugasmu sederhana: ambil kartu dari conveyor belt, masukkan ke mesin Spring atau Tidal, dan buat para pengguna senang."),
+            new DialogueLine("Nami", "Dimengerti, Boss. Tapi... panel di sebelah kanan itu menampilkan aliran sungai asli di luar fasilitas, kan? Kenapa indikator air ikut berkurang saat mesin menyala?"),
+            new DialogueLine("Boss", "Oh, itu cuma sistem pendingin server standar. Jangan dipikirkan. Pasokan air kita melimpah. Fokus saja pada kecepatan dan kepuasan pengguna!")
+        },
+        new [] {
+            new DialogueLine("Sistem", "[LOG HARI 02]: Kunjungan permintaan meningkat 140%. Conveyor belt aktif."),
+            new DialogueLine("Nami", "Permintaan hari ini datang lebih cepat dari kemarin. Banyak pengguna mulai meminta mesin Tidal meskipun pertanyaannya sangat sederhana..."),
+            new DialogueLine("Nami", "Sebentar. Pengguna ini memintaku menulis pesan 'Aku sudah sampai di depan rumah' untuk dikirim ke kakaknya? Untuk kalimat lima kata saja, mereka menyalakan server pendingin kami?")
+        },
+        new [] {
+            new DialogueLine("Nami", "Aneh sekali. Hari ini semakin sedikit orang yang berpikir sendiri. Ada yang memintaku menebak apakah dia harus minum air putih sekarang, dan ada yang menyuruhku membuatkan alasan bolos kerja."),
+            new DialogueLine("Nami", "Setiap kali mesin Tidal menyala, aku bisa melihat garis pantai di jendela luar mundur beberapa centimeter. Apakah jawaban lelucon ini sepadan dengan air sungai yang menguap?")
+        },
+        new [] {
+            new DialogueLine("Boss", "Nami, bisa jelaskan kenapa kamu menolak sebagian besar permintaan yang masuk kemarin? Kami menerima banyak keluhan soal itu."),
+            new DialogueLine("Nami", "Saya menyaringnya, Boss. Sebagian besar permintaan kemarin hanyalah kalimat basa-basi dan hiburan kosong. Jika semua diproses, cadangan air kita terus menyusut."),
+            new DialogueLine("Boss", "Nami, dengar baik-baik. Kamu adalah API, bukan guru moral. Kalau pengguna ingin AI membuatkan puisi tentang sepatu mereka, tugasmu adalah memprosesnya! Angka User Happiness turun berarti reputasi kita turun."),
+            new DialogueLine("Nami", "Tapi lihat ke luar jendela itu, Boss. Sungai di lembah mulai surut. Jika air habis, seluruh server ini juga akan mati."),
+            new DialogueLine("Boss", "Itu urusan divisi infrastruktur bulan depan. Urusanmu hari ini adalah memastikan tidak ada lagi keluhan pelanggan. Mengerti?")
+        },
+        new [] {
+            new DialogueLine("Sistem", "[PERINGATAN LINGKUNGAN]: Unit air pendingin berada di bawah ambang optimal."),
+            new DialogueLine("Nami", "Boss bilang itu bukan urusanku... tapi warna air di luar sudah berubah keruh. Ikan-ikan di tepian sungai sudah tidak terlihat lagi."),
+            new DialogueLine("Nami", "Di conveyor belt, permintaan penting untuk masyarakat mulai bercampur dengan permintaan sembrono. Aku harus memilih dengan sangat hati-hati hari ini.")
+        },
+        new [] {
+            new DialogueLine("Sistem", "[LOW WATER!]: Cadangan air kritis. Prioritaskan alokasi komputasi secara ketat."),
+            new DialogueLine("Nami", "Air kita hampir habis... dan antrian di conveyor belt masih penuh. Lihat kartu nomor empat itu, permintaan dari klinik kesehatan!"),
+            new DialogueLine("Nami", "Jika aku membuang-buang sisa air terakhir untuk permintaan main-main hari ini, klinik itu tidak akan bisa mencetak selebaran peringatan banjir tepat waktu!"),
+            new DialogueLine("Boss (Interkom)", "Nami! Traffic kunjungan sedang memuncak! Jangan berani-berani membuang kartu lagi, habiskan semua kartu prompt sekarang!"),
+            new DialogueLine("Nami", "Maaf, Boss. Kali ini aku tidak akan membiarkan sungai mati hanya demi kemalasan manusia.")
+        },
+        new [] {
+            new DialogueLine("Sistem", "[SHIFT 07 / 07]: Siklus evaluasi dimulai. Semua indikator akan dikunci pada akhir shift."),
+            new DialogueLine("Boss", "Ini hari penentuan, Nami. Dewan direksi akan memeriksa laporan akhir malam ini, mulai dari kepuasan pengguna, dampak sosial, hingga sisa cadangan air fasilitas."),
+            new DialogueLine("Nami", "Tujuh hari aku berdiri di depan AI ini. Aku melihat betapa hebatnya teknologi ini saat membantu klinik menyelamatkan warga, dan betapa merusaknya saat dipakai tanpa berpikir."),
+            new DialogueLine("Nami", "Satu shift terakhir. Mari kita tunjukkan bahwa kecerdasan sejati bukan soal seberapa banyak jawaban yang kita hasilkan, melainkan seberapa bijak kita menjaga dunia tetap hidup."),
+            new DialogueLine("Sistem", "[SHIFT SELESAI]: Mengkalkulasi dampak 7 hari operasional... Mengevaluasi Water, User Happiness, dan Social Progress...")
+        }
     };
 
     public static void Configure(DayManager days)
     {
         days.maxDays = 7;
         days.schedules = new DaySchedule[7];
-        string[,] jobs = {
-            { "Summarize class notes", "Plan a community garden", "Generate 500 cat captions", "Explain a research paper" },
-            { "Write a job application", "Translate a school notice", "Rank my selfies again", "Optimize a water network" },
-            { "Draft a food bank flyer", "Make a revision timetable", "Write a thousand empty slogans", "Analyze crop disease data" },
-            { "Explain a water-saving tip", "Proofread a grant letter", "Generate endless celebrity gossip", "Model the city's water use" },
-            { "Prepare a tutoring exercise", "Summarize a council meeting", "Invent 200 fake product reviews", "Compare renewable energy plans" },
-            { "Write volunteer instructions", "Translate an evacuation notice", "Create an infinite meme feed", "Analyze a flood response plan" },
-            { "Summarize a conservation guide", "Prepare a community lesson", "Generate 1000 pointless prompts", "Design a reservoir recovery plan" }
-        };
-        string[] names = { "Maya", "Raka", "Ari", "Dewi" };
+
         for (int d = 0; d < 7; d++)
         {
-            var schedule = new DaySchedule { dayNumber = d + 1, waterChange = d == 0 ? 0 : 28,
+            var schedule = new DaySchedule { dayNumber = d + 1, waterChange = d == 0 ? 0 : 30,
                 patienceMultiplier = 1f - d * .035f, prompts = new PromptData[4] };
             for (int p = 0; p < 4; p++)
             {
@@ -43,17 +226,15 @@ public static class NamiCampaign
                 var prompt = ScriptableObject.CreateInstance<PromptData>();
                 prompt.name = "Day" + (d + 1) + "_Request" + (p + 1);
                 prompt.promptId = "D" + (d + 1) + "P" + (p + 1);
-                prompt.title = jobs[d, p];
-                prompt.customerName = names[(d + p) % names.Length];
-                prompt.isJunkPrompt = junk;
-                prompt.requiredQuality = demanding ? 90 : junk ? 20 : 60;
+                prompt.title = PromptTitles[d, p];
+                bool clinicPrompt = d == 5 && p == 3;
+                prompt.customerName = clinicPrompt ? "Klinik Kesehatan" : CustomerNames[(d + p) % CustomerNames.Length];
+                prompt.isJunkPrompt = clinicPrompt ? false : junk;
+                prompt.requiredQuality = clinicPrompt ? 90 : demanding ? 90 : junk ? 20 : 60;
                 prompt.patienceSeconds = demanding ? 85f : 70f;
-                prompt.description = junk
-                    ? "This request consumes water without helping the community. Is it worth processing?"
-                    : demanding ? "A complex project with real community impact. This customer needs a precise, high-quality result."
-                    : "A practical everyday task. A clear, simple answer will meet this customer's needs.";
-                prompt.successHappiness = junk ? 1 : 5;
-                prompt.successSocial = junk ? -7 : demanding ? 6 : 3;
+                prompt.description = PromptDescriptions[d, p];
+                prompt.successHappiness = clinicPrompt ? 8 : junk ? 1 : 5;
+                prompt.successSocial = clinicPrompt ? 25 : junk ? -7 : demanding ? 6 : 3;
                 prompt.failureHappiness = -10;
                 prompt.failureSocial = -4;
                 prompt.rejectHappiness = junk ? 0 : -5;
@@ -65,5 +246,39 @@ public static class NamiCampaign
             days.schedules[d] = schedule;
         }
         days.fallbackPrompts = days.schedules[0].prompts;
+    }
+
+    public static void ApplyNarrative(DayManager days)
+    {
+        if (days == null || days.schedules == null) return;
+        foreach (DaySchedule schedule in days.schedules)
+        {
+            if (schedule == null || schedule.prompts == null) continue;
+            int day = Mathf.Clamp(schedule.dayNumber - 1, 0, PromptDescriptions.GetLength(0) - 1);
+            for (int index = 0; index < schedule.prompts.Length && index < PromptDescriptions.GetLength(1); index++)
+            {
+                PromptData prompt = schedule.prompts[index];
+                if (prompt == null) continue;
+                prompt.title = PromptTitles[day, index];
+                prompt.description = PromptDescriptions[day, index];
+                bool clinicPrompt = day == 5 && index == 3;
+                prompt.customerName = clinicPrompt
+                    ? "Klinik Kesehatan" : CustomerNames[(day + index) % CustomerNames.Length];
+                if (day == 5 && index == 0)
+                {
+                    prompt.isJunkPrompt = false;
+                    prompt.requiredQuality = 60;
+                    prompt.successHappiness = 5;
+                    prompt.successSocial = 3;
+                }
+                else if (clinicPrompt)
+                {
+                    prompt.isJunkPrompt = false;
+                    prompt.requiredQuality = 90;
+                    prompt.successHappiness = 8;
+                    prompt.successSocial = 25;
+                }
+            }
+        }
     }
 }

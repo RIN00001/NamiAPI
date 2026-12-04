@@ -19,7 +19,7 @@ public class SaveManager : MonoBehaviour
 
     [SerializeField] public string filename = "nami_save.json";
     public string SavePath => Path.Combine(Application.persistentDataPath, filename);
-    public bool HasSave => File.Exists(SavePath);
+    public bool HasSave => TryLoad(out _);
 
     public bool TrySave(SaveData data)
     {
@@ -40,7 +40,7 @@ public class SaveManager : MonoBehaviour
     public bool TryLoad(out SaveData data)
     {
         data = null;
-        if (!HasSave) return false;
+        if (!File.Exists(SavePath)) return false;
         try
         {
             data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));

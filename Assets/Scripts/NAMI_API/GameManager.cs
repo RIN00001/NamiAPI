@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] public SaveManager saves;
     [SerializeField] public EnvironmentManager environment;
     [SerializeField] public UIManager ui;
+    [Min(1f)] [SerializeField] public float shiftDurationSeconds = 240f;
 
     public GamePhase Phase { get; private set; } = GamePhase.MainMenu;
     public EndingType CurrentEnding { get; private set; }
@@ -30,10 +31,20 @@ public class GameManager : MonoBehaviour
     public int CurrentDay => days != null ? days.CurrentDay : 1;
     public bool HasSave => saves != null && saves.HasSave;
     public ResourceManager Resources => resources;
+    public string ShiftClock
+    {
+        get
+        {
+            int elapsedMinutes = Mathf.FloorToInt(Mathf.Clamp01(shiftElapsedSeconds / Mathf.Max(1f, shiftDurationSeconds)) * 8f * 60f);
+            int totalMinutes = 9 * 60 + elapsedMinutes;
+            return (totalMinutes / 60).ToString("00") + ":" + (totalMinutes % 60).ToString("00");
+        }
+    }
     public event Action<GamePhase> PhaseChanged;
 
     private ResourceSnapshot shiftStartStats;
     private int shiftStartAccepted, shiftStartRejected, shiftStartCompleted, shiftStartTimedOut;
+    private float shiftElapsedSeconds;
     private bool finishingShift;
 
     private void Awake()
@@ -48,6 +59,12 @@ public class GameManager : MonoBehaviour
         if (saves == null) saves = FindFirstObjectByType<SaveManager>();
         if (environment == null) environment = FindFirstObjectByType<EnvironmentManager>();
         if (ui == null) ui = FindFirstObjectByType<UIManager>();
+    }
+
+    private void Update()
+    {
+        if (Phase == GamePhase.Playing && !IsPaused)
+            shiftElapsedSeconds = Mathf.Min(Mathf.Max(1f, shiftDurationSeconds), shiftElapsedSeconds + Time.deltaTime);
     }
 
     private void Start()
@@ -103,6 +120,7 @@ public class GameManager : MonoBehaviour
     public void StartShift()
     {
         if (Phase != GamePhase.Briefing || !ManagersReady()) return;
+        shiftElapsedSeconds = 0f;
         SetPhase(GamePhase.Playing);
         days.ApplyDayStart(resources);
         if (Phase != GamePhase.Playing) return; // Drought may have fired during day start.
@@ -119,6 +137,7 @@ public class GameManager : MonoBehaviour
         // A summary may have saved the NEXT day; invalidate it while replaying this day.
         saves?.DeleteSave();
         resources.Restore(shiftStartStats);
+        shiftElapsedSeconds = 0f;
         PromptsAccepted = shiftStartAccepted;
         PromptsRejected = shiftStartRejected;
         PromptsCompleted = shiftStartCompleted;
