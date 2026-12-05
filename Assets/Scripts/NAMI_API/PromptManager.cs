@@ -138,15 +138,18 @@ public class PromptManager : MonoBehaviour
         }
 
         bool satisfied = CurrentMachine != null && CurrentMachine.OutputQuality >= CurrentPrompt.requiredQuality;
+        int waterCost = CurrentMachine != null ? CurrentMachine.WaterCost : 8;
         PromptData prompt = CurrentPrompt;
         CustomerController recipient = CurrentCustomer;
+        int happinessChange = satisfied ? prompt.successHappiness : prompt.failureHappiness;
+        int socialChange = prompt.SocialChangeForOutcome(satisfied);
         ResetJob();
         if (resources != null)
         {
-            resources.ChangeHappiness(satisfied ? prompt.successHappiness : prompt.failureHappiness);
-            resources.ChangeSocial(satisfied ? prompt.successSocial : prompt.failureSocial);
+            resources.ChangeHappiness(happinessChange);
+            resources.ChangeSocial(socialChange);
         }
-        recipient.FinishCompleted(satisfied);
+        recipient.FinishCompleted(satisfied, waterCost, happinessChange, socialChange, prompt.isJunkPrompt);
         return true;
     }
 

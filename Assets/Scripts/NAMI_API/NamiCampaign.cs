@@ -123,6 +123,26 @@ public static class NamiCampaign
         }
     };
 
+    static readonly string[,] CustomerContextsEnglish = {
+        { "Student · biology notes", "Resident · community garden", "Citizen · lunch post", "Researcher · paper explanation" },
+        { "Job seeker · application letter", "Parent · school notice", "Citizen · lunch suggestion", "Water engineer · leak analysis" },
+        { "Volunteer · food bank flyer", "Student · exam revision", "Student · class absence", "Farmer · crop disease data" },
+        { "Resident · water-saving advice", "Community organizer · grant letter", "Content creator · social post", "City planner · water forecast" },
+        { "Tutor · fractions exercise", "Citizen · council recap", "Seller · product reviews", "Energy analyst · renewable plans" },
+        { "Relief volunteer · delivery guide", "Emergency coordinator · evacuation notice", "Citizen · flood update", "Health clinic · urgent community aid" },
+        { "Conservation volunteer · watershed guide", "Teacher · water lesson", "Content creator · engagement feed", "Water planner · reservoir recovery" }
+    };
+
+    static readonly string[,] CustomerContextsIndonesian = {
+        { "Pelajar · catatan biologi", "Warga · kebun komunitas", "Warga · unggahan makan siang", "Peneliti · penjelasan makalah" },
+        { "Pencari kerja · surat lamaran", "Orang tua · pengumuman sekolah", "Warga · saran makan siang", "Insinyur air · analisis kebocoran" },
+        { "Relawan · selebaran bank makanan", "Pelajar · persiapan ujian", "Pelajar · ketidakhadiran kelas", "Petani · data penyakit tanaman" },
+        { "Warga · kiat hemat air", "Penggerak warga · surat hibah", "Kreator konten · unggahan sosial", "Perencana kota · prediksi kebutuhan air" },
+        { "Tutor · latihan pecahan", "Warga · ringkasan rapat kota", "Penjual · ulasan produk", "Analis energi · rencana terbarukan" },
+        { "Relawan bantuan · panduan distribusi", "Koordinator darurat · pengumuman evakuasi", "Warga · kabar banjir", "Klinik kesehatan · bantuan warga mendesak" },
+        { "Relawan konservasi · panduan DAS", "Pengajar · pelajaran air", "Kreator konten · linimasa interaksi", "Perencana air · pemulihan waduk" }
+    };
+
     public static string LocalizedPromptTitle(PromptData prompt, bool indonesian)
     {
         if (prompt == null) return "";
@@ -135,6 +155,24 @@ public static class NamiCampaign
         if (prompt == null) return "";
         return indonesian && TryGetPromptIndex(prompt, out int day, out int request)
             ? PromptDescriptionsIndonesian[day, request] : prompt.description;
+    }
+
+    public static string LocalizedCustomerContext(PromptData prompt, bool indonesian)
+    {
+        if (prompt == null) return indonesian ? "Warga · permintaan khusus" : "Community member · specific request";
+        if (TryGetPromptIndex(prompt, out int day, out int request))
+            return indonesian ? CustomerContextsIndonesian[day, request] : CustomerContextsEnglish[day, request];
+
+        string identity = (prompt.customerName ?? "") + " " + (prompt.title ?? "");
+        if (identity.IndexOf("clinic", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            identity.IndexOf("klinik", System.StringComparison.OrdinalIgnoreCase) >= 0)
+            return indonesian ? "Klinik kesehatan · bantuan warga mendesak" : "Health clinic · urgent community aid";
+        if (identity.IndexOf("student", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            identity.IndexOf("pelajar", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            identity.IndexOf("school", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            identity.IndexOf("sekolah", System.StringComparison.OrdinalIgnoreCase) >= 0)
+            return indonesian ? "Pelajar · permintaan belajar" : "Student · learning request";
+        return indonesian ? "Warga · permintaan khusus" : "Community member · specific request";
     }
 
     static bool TryGetPromptIndex(PromptData prompt, out int day, out int request)

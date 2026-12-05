@@ -16,8 +16,7 @@ public class NamiWorld : MonoBehaviour
     private SpriteRenderer springLight, springLightBackground;
     private SpriteRenderer tidalLight, tidalLightBackground;
     private GameObject springReadyBadge, tidalReadyBadge;
-    private Transform[] smallConveyorSegments;
-    private float smallConveyorOffset;
+    public RoomPathfinder Navigation { get; private set; }
     private static readonly Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
     private static Sprite solid;
     private static Font uiFont;
@@ -84,13 +83,19 @@ public class NamiWorld : MonoBehaviour
         // Keep a narrow central passage so auto-walking can reach the lower workstation.
         world.Blocker("Horizontal counter west", -1.65f, .25f, 3.7f, .36f);
         world.Blocker("Horizontal counter east", 2.1f, .25f, 1.4f, .36f);
-        world.Blocker("Left workstation", -1.85f, 1.75f, 1.1f, 1.9f);
+        world.Blocker("White server rack west and workstation", -1.85f, 1.75f, 1.1f, 1.9f);
         world.Blocker("Lower left desk", -1.9f, -1.62f, 1.05f, .7f);
         world.Blocker("Lower right desk", 2.15f, -1.62f, 1.05f, .7f);
         world.Blocker("Lower left chair", -2.05f, -3.23f, .65f, .8f);
         world.Blocker("Lower right chair", 2.15f, -3.23f, .65f, .8f);
         world.Blocker("Left partition", -.62f, -2.2f, .22f, 1.9f);
         world.Blocker("Right partition", .53f, -2.2f, .22f, 1.9f);
+
+        // A* uses every non-trigger collider above: racks, counters, desks, chairs, walls, and machines.
+        world.Navigation = worldRoot.gameObject.AddComponent<RoomPathfinder>();
+        var playerInteraction = player.GetComponent<PlayerInteraction>();
+        if (playerInteraction != null) playerInteraction.navigation = world.Navigation;
+        spawner.navigation = world.Navigation;
 
         player.transform.position = new Vector3(0f, 1.25f, 0f);
         var playerCollider = player.GetComponent<CircleCollider2D>();
@@ -115,15 +120,15 @@ public class NamiWorld : MonoBehaviour
         world.tidalReadyBadge = world.StatusBadge("TIDAL READY badge", new Vector2(1.95f, 1.74f));
         world.StationLabel("SPRING -8", new Vector2(1.95f, 3.08f), 130f, new Color(.5f, 1f, .9f));
         world.StationLabel("TIDAL -14", new Vector2(1.95f, .42f), 130f, new Color(.8f, .7f, 1f));
-        world.CreateDecorativeConveyor(worldRoot.transform, new Vector2(.55f, 2.85f));
+
         world.CreateDiscardStation(worldRoot.transform, new Vector2(3.4f, 2.55f));
 
         spawner.spawnPoint = world.Point("Customer entrance", new Vector2(3.7f, .8f));
-        spawner.waitingPoint = world.Point("Customer workstation seat right", new Vector2(2.15f, -3.0f));
+        spawner.waitingPoint = world.Point("Customer workstation seat right", new Vector2(1.55f, -2.65f));
         spawner.workstationSeats = new[]
         {
             spawner.waitingPoint,
-            world.Point("Customer workstation seat left", new Vector2(-2.05f, -3.0f))
+            world.Point("Customer workstation seat left", new Vector2(-1.55f, -2.65f))
         };
         world.DispatchPoint = world.Point("Dispatch point", new Vector2(2.15f, -3.0f));
         var template = new GameObject("Customer template (inactive)");
@@ -145,50 +150,6 @@ public class NamiWorld : MonoBehaviour
     {
         UpdateMachineFeedback(springLight, springLightBackground, springReadyBadge, spring);
         UpdateMachineFeedback(tidalLight, tidalLightBackground, tidalReadyBadge, tidal);
-        if (smallConveyorSegments == null) return;
-        smallConveyorOffset = Mathf.Repeat(smallConveyorOffset + Time.deltaTime * .32f, .72f);
-        for (int i = 0; i < smallConveyorSegments.Length; i++)
-        {
-            float x = Mathf.Repeat(i * .12f + smallConveyorOffset, .72f) - .36f;
-            smallConveyorSegments[i].localPosition = new Vector3(x, .025f, 0f);
-        }
-    }
-
-    private void CreateDecorativeConveyor(Transform parent, Vector2 position)
-    {
-        var belt = new GameObject("Decorative upper conveyor");
-        belt.transform.SetParent(parent, false);
-        belt.transform.position = position;
-
-        ConveyorPiece(belt.transform, "Belt housing", Vector2.zero,
-            new Vector2(1.05f, .3f), new Color32(30, 34, 43, 255), 3);
-        ConveyorPiece(belt.transform, "Belt surface", Vector2.zero,
-            new Vector2(.94f, .19f), new Color32(74, 82, 91, 255), 4);
-        ConveyorPiece(belt.transform, "Front rail", new Vector2(0f, -.105f),
-            new Vector2(.94f, .025f), new Color32(36, 42, 51, 255), 5);
-        ConveyorPiece(belt.transform, "Back rail", new Vector2(0f, .105f),
-            new Vector2(.94f, .025f), new Color32(36, 42, 51, 255), 5);
-        smallConveyorSegments = new Transform[6];
-        for (int i = 0; i < smallConveyorSegments.Length; i++)
-        {
-            Color color = i % 2 == 0 ? new Color32(54, 61, 70, 255) : new Color32(113, 129, 139, 255);
-            smallConveyorSegments[i] = ConveyorPiece(belt.transform, "Moving belt slat " + (i + 1),
-                new Vector2(0f, .025f), new Vector2(.065f, .12f), color, 6).transform;
-        }
-    }
-
-    private SpriteRenderer ConveyorPiece(Transform parent, string label, Vector2 localPosition,
-        Vector2 size, Color color, int sortingOrder)
-    {
-        var piece = new GameObject(label);
-        piece.transform.SetParent(parent, false);
-        piece.transform.localPosition = localPosition;
-        piece.transform.localScale = size;
-        var renderer = piece.AddComponent<SpriteRenderer>();
-        renderer.sprite = solid;
-        renderer.color = color;
-        renderer.sortingOrder = sortingOrder;
-        return renderer;
     }
 
     private static void UpdateMachineFeedback(SpriteRenderer fill, SpriteRenderer background, GameObject readyBadge,

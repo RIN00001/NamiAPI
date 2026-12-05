@@ -123,10 +123,11 @@ public class NamiBootstrap : MonoBehaviour
         }
         camera.transform.position = new Vector3(0, 0, -10);
         camera.orthographic = true;
-        camera.orthographicSize = 5.2f;
-        camera.rect = new Rect(0, 0, .68f, 1);
+        camera.orthographicSize = 4.5f;
+        // Align the widened room viewport between the conveyor and river panels.
+        camera.rect = new Rect(.134375f, 0f, .534375f, 1f);
         camera.clearFlags = CameraClearFlags.SolidColor;
-        camera.backgroundColor = new Color32(14, 19, 30, 255);
+        camera.backgroundColor = new Color32(24, 22, 27, 255);
         camera.allowHDR = false;
         worldCamera = camera;
         FitWorldCamera();
@@ -213,9 +214,9 @@ public class NamiBootstrap : MonoBehaviour
         int width = worldCamera.pixelWidth, height = worldCamera.pixelHeight;
         if (width == cameraWidth && height == cameraHeight) return;
         cameraWidth = width; cameraHeight = height;
-        // Preserve the complete nine-unit room when the resizable window becomes narrow.
+        // Keep the complete room width visible while using the center column's taller frame.
         float aspect = (float)width / height;
-        worldCamera.orthographicSize = Mathf.Max(5.2f, 4.7f / aspect);
+        worldCamera.orthographicSize = Mathf.Max(4.5f, 4.5f / aspect);
     }
 
     private MachineController CreateMachine(Transform parent, MachineType type, int cost, float duration, int quality)

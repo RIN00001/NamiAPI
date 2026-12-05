@@ -6,11 +6,10 @@ using UnityEngine.InputSystem;
 /// <summary>Unified touch/mouse interaction with automatic walking to the tapped target.</summary>
 public class PlayerInteraction : MonoBehaviour
 {
-    private const float CenterLaneX = .95f;
     private const float MachineApproachX = 3f;
-    private const float MainHallY = -.4f;
-    private const float UpperHallY = .65f;
-    private const float BottomHallY = -3.8f;
+    private const float CenterLaneX = 1f;
+    private const float UpperLaneY = .65f;
+    private const float LowerLaneY = -2.4f;
 
     [SerializeField] public float interactRadius = 1.3f;
     [SerializeField] public float tapRadius = .75f;
@@ -19,6 +18,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] public PromptManager prompts;
     [SerializeField] public UIManager ui;
     [SerializeField] public Camera worldCamera;
+    [SerializeField] public RoomPathfinder navigation;
 
     private PlayerMovement movement;
 
@@ -29,6 +29,7 @@ public class PlayerInteraction : MonoBehaviour
         if (prompts == null) prompts = FindFirstObjectByType<PromptManager>();
         if (ui == null) ui = FindFirstObjectByType<UIManager>();
         if (worldCamera == null) worldCamera = Camera.main;
+        if (navigation == null) navigation = FindFirstObjectByType<RoomPathfinder>();
     }
 
     private void Update()
@@ -97,107 +98,72 @@ public class PlayerInteraction : MonoBehaviour
             interact();
             return;
         }
-        if (customer.transform.position.y < -2f)
+
+        Vector3 approach = customer.transform.position;
+        bool rightLowerWorkstation = approach.x > 0f && approach.y < -1f;
+        if (rightLowerWorkstation)
         {
-            bool leftSeat = customer.transform.position.x < 0f;
-            Vector3 approach = customer.transform.position + (leftSeat ? Vector3.right : Vector3.left) * .85f;
-            Vector3[] route;
-            if (transform.position.y < -2f)
-                route = new[]
-                {
-                    new Vector3(transform.position.x, BottomHallY),
-                    new Vector3(approach.x, BottomHallY),
-                    approach
-                };
-            else if (transform.position.x >= MachineApproachX - .2f)
-                route = new[]
-                {
-                    new Vector3(MachineApproachX, MainHallY),
-                    new Vector3(CenterLaneX, MainHallY),
-                    new Vector3(CenterLaneX, BottomHallY),
-                    new Vector3(approach.x, BottomHallY),
-                    approach
-                };
-            else
-                route = new[]
-                {
-                    new Vector3(CenterLaneX, UpperHallY),
-                    new Vector3(CenterLaneX, MainHallY),
-                    new Vector3(CenterLaneX, BottomHallY),
-                    new Vector3(approach.x, BottomHallY),
-                    approach
-                };
-            MoveAlong(route, approach, .12f, interact);
+            approach.x = 1.25f;
+            approach.y = LowerLaneY;
         }
-        else QueueTo(customer.transform, .65f, interact);
+        bool crossingToLowerWorkstation = rightLowerWorkstation && transform.position.y > .5f;
+        if (crossingToLowerWorkstation)
+            MoveSafelyTo(approach, .18f, interact, .45f,
+                new Vector3(CenterLaneX, UpperLaneY), new Vector3(CenterLaneX, LowerLaneY));
+        else
+            MoveSafelyTo(approach, .18f, interact, .45f);
     }
 
     public void QueueMachine(MachineController machine)
     {
         if (machine == null) return;
         Vector3 approach = new Vector3(MachineApproachX, machine.transform.position.y, machine.transform.position.z);
-        Vector3[] route;
-        if (transform.position.y < -2f)
-            route = new[]
-            {
-                new Vector3(transform.position.x, BottomHallY),
-                new Vector3(CenterLaneX, BottomHallY),
-                new Vector3(CenterLaneX, MainHallY),
-                new Vector3(MachineApproachX, MainHallY),
-                approach
-            };
-        else if (transform.position.x >= MachineApproachX - .2f)
-            route = new[] { approach };
+        bool crossingFromLowerWorkstation = transform.position.y < -1f && approach.y > .5f;
+        if (crossingFromLowerWorkstation)
+            MoveSafelyTo(approach, .18f, machine.Interact, .08f,
+                new Vector3(CenterLaneX, LowerLaneY), new Vector3(CenterLaneX, UpperLaneY));
         else
-            route = new[]
-            {
-                new Vector3(CenterLaneX, UpperHallY),
-                new Vector3(CenterLaneX, MainHallY),
-                new Vector3(MachineApproachX, MainHallY),
-                approach
-            };
-        MoveAlong(route, approach, .08f, machine.Interact);
+            MoveSafelyTo(approach, .18f, machine.Interact, .08f);
     }
 
     public void QueueDiscard()
     {
         DiscardStation station = FindFirstObjectByType<DiscardStation>();
-        if (station != null)
-        {
-            var route = transform.position.y < -2f
-                ? new[] { new Vector3(.95f, -2.25f), new Vector3(.95f, -.15f), new Vector3(3f, -.15f), new Vector3(3f, 2.55f) }
-                : new[] { new Vector3(.95f, .65f), new Vector3(.95f, -.15f), new Vector3(3f, -.15f), new Vector3(3f, 2.55f) };
-            MoveAlong(route, station.transform.position, .8f, () => prompts.DiscardJob());
-        }
+        if (station != null) MoveSafelyTo(station.transform.position, .18f, () => prompts.DiscardJob(), .8f);
         else prompts?.DiscardJob();
     }
 
     public void WalkToMachineArea()
     {
         MachineController machine = FindFirstObjectByType<MachineController>();
-        if (machine != null) movement.MoveTo(machine.transform.position + Vector3.left * .8f, .8f);
+        if (machine != null) MoveSafelyTo(machine.transform.position + Vector3.left * .8f, .18f, null, .8f);
     }
 
-    private void QueueTo(Transform target, float distance, System.Action action)
-    {
-        if (movement == null || target == null || game == null || !game.IsGameplayActive) return;
-        movement.MoveTo(target.position, distance, action);
-    }
-
-    private void MoveAlong(Vector3[] waypoints, Vector3 destination, float distance, System.Action action)
+    private void MoveSafelyTo(Vector3 target, float radius, System.Action action, float fallbackStopDistance,
+        params Vector3[] waypoints)
     {
         if (movement == null || game == null || !game.IsGameplayActive) return;
-        System.Action<int> moveNext = null;
-        moveNext = index =>
+        if (Vector2.Distance(transform.position, target) <= fallbackStopDistance)
         {
-            if (index >= waypoints.Length)
-            {
-                movement.MoveTo(destination, distance, action);
-                return;
-            }
-            movement.MoveTo(waypoints[index], .12f, () => moveNext(index + 1));
-        };
-        moveNext(0);
+            action?.Invoke();
+            return;
+        }
+        if (navigation == null) navigation = FindFirstObjectByType<RoomPathfinder>();
+        if (navigation == null)
+        {
+            movement.MoveTo(target, fallbackStopDistance, action);
+            return;
+        }
+
+        Vector3[] path = waypoints != null && waypoints.Length > 0
+            ? navigation.FindPathThrough(transform.position, target, radius, transform, waypoints)
+            : navigation.FindPath(transform.position, target, radius, transform);
+        if (path == null)
+        {
+            ui?.ShowMessage("No clear route to that destination.");
+            return;
+        }
+        movement.MoveToPath(path, action);
     }
 
     /// <summary>Compatibility entry point for non-keyboard UI integrations.</summary>

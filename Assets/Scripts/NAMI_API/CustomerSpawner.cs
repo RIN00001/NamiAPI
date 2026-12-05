@@ -9,6 +9,7 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] public Transform spawnPoint;
     [SerializeField] public Transform waitingPoint;
     [SerializeField] public Transform[] workstationSeats;
+    [SerializeField] public RoomPathfinder navigation;
     [Min(0f)] [SerializeField] public float intervalBetweenCustomers = 1.5f;
     [Min(1)] [SerializeField] public int maxConcurrentCustomers = 1;
     [SerializeField] public GameManager game;
