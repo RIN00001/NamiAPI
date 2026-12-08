@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: eef6264fb9796d649bb2088a9e6a2625
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -198867291977758223
+    second: npc_blonde_walk_left_strip_0
+  - first:
+      213: -2314623803942299490
+    second: npc_blonde_walk_left_strip_1
+  - first:
+      213: -8311574813565852049
+    second: npc_blonde_walk_left_strip_2
+  - first:
+      213: 3421157954065856598
+    second: npc_blonde_walk_left_strip_3
+  - first:
+      213: -6915201740510134721
+    second: npc_blonde_walk_left_strip_4
+  - first:
+      213: 5948328388242088141
+    second: npc_blonde_walk_left_strip_5
+  - first:
+      213: 1786710630303657558
+    second: npc_blonde_walk_left_strip_6
+  - first:
+      213: -8859765980989721005
+    second: npc_blonde_walk_left_strip_7
+  - first:
+      213: -5113859787877355856
+    second: npc_blonde_walk_left_strip_8
+  - first:
+      213: -885620449535446987
+    second: npc_blonde_walk_left_strip_9
+  - first:
+      213: 7401313209471044225
+    second: npc_blonde_walk_left_strip_10
+  - first:
+      213: 1117410405630321641
+    second: npc_blonde_walk_left_strip_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_0
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 17
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9c838604b7d3df0800000000000000
+      internalID: -198867291977758223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 31
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e981b59e9edc0efd0800000000000000
+      internalID: -2314623803942299490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_2
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 17
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66e2516eba57ac80800000000000000
+      internalID: -8311574813565852049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_3
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 31
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 658f89c78056a7f20800000000000000
+      internalID: 3421157954065856598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_4
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 16
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3efab2c7a44800a0800000000000000
+      internalID: -6915201740510134721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_5
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 31
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc0aa8c4725bc8250800000000000000
+      internalID: 5948328388242088141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_6
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 17
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ee9a31adbabc810800000000000000
+      internalID: 1786710630303657558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_7
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 31
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356740608c9cb0580800000000000000
+      internalID: -8859765980989721005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_8
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 17
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be6a680e9be709b0800000000000000
+      internalID: -5113859787877355856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_9
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 31
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5303e93b4e4a5b3f0800000000000000
+      internalID: -885620449535446987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_10
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 16
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a8de1762fb6b660800000000000000
+      internalID: 7401313209471044225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: npc_blonde_walk_left_strip_11
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 31
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3abe7f7d6d18f00800000000000000
+      internalID: 1117410405630321641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      npc_blonde_walk_left_strip_0: -198867291977758223
+      npc_blonde_walk_left_strip_1: -2314623803942299490
+      npc_blonde_walk_left_strip_10: 7401313209471044225
+      npc_blonde_walk_left_strip_11: 1117410405630321641
+      npc_blonde_walk_left_strip_2: -8311574813565852049
+      npc_blonde_walk_left_strip_3: 3421157954065856598
+      npc_blonde_walk_left_strip_4: -6915201740510134721
+      npc_blonde_walk_left_strip_5: 5948328388242088141
+      npc_blonde_walk_left_strip_6: 1786710630303657558
+      npc_blonde_walk_left_strip_7: -8859765980989721005
+      npc_blonde_walk_left_strip_8: -5113859787877355856
+      npc_blonde_walk_left_strip_9: -885620449535446987
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

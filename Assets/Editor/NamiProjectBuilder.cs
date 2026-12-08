@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>Reproducible authoring and build entry points for the playable NAMI API scene.</summary>
 public static class NamiProjectBuilder
@@ -43,6 +44,7 @@ public static class NamiProjectBuilder
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var entry = new GameObject("NAMI API - Play to start").AddComponent<NamiBootstrap>();
         entry.schedules = schedules;
+        entry.LoadEditorArtwork();
         EditorSceneManager.SaveScene(scene, ScenePath);
         var previous = EditorBuildSettings.scenes.Where(s => s.path != ScenePath).ToList();
         previous.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
@@ -77,6 +79,30 @@ public static class NamiProjectBuilder
         }
     }
 
+    [MenuItem("NAMI API/Configure UI font and artwork")]
+    public static void ConfigureSceneArtwork()
+    {
+        if (!File.Exists(ScenePath))
+        {
+            Build();
+            return;
+        }
+        Scene scene = SceneManager.GetSceneByPath(ScenePath);
+        bool openedAdditively = !scene.IsValid() || !scene.isLoaded;
+        if (openedAdditively) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+        NamiBootstrap bootstrap = null;
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            bootstrap = root.GetComponentInChildren<NamiBootstrap>(true);
+            if (bootstrap != null) break;
+        }
+        if (bootstrap == null) throw new Exception("NAMI bootstrap was not found in " + ScenePath);
+        bootstrap.LoadEditorArtwork();
+        EditorSceneManager.SaveScene(scene);
+        if (openedAdditively) EditorSceneManager.CloseScene(scene, true);
+        Debug.Log("NAMI_UI_ARTWORK_CONFIGURED: " + ScenePath);
+    }
+
     public static void BuildAndValidate()
     {
         Build();
@@ -87,7 +113,7 @@ public static class NamiProjectBuilder
     [MenuItem("NAMI API/Build Windows player")]
     public static void BuildWindows()
     {
-        if (!File.Exists(ScenePath)) Build();
+        ConfigureSceneArtwork();
         Directory.CreateDirectory("Builds/Windows");
         BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {

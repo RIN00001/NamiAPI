@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,10 +13,52 @@ public class NamiWorld : MonoBehaviour
 
     private MachineController spring;
     private MachineController tidal;
-    private SpriteRenderer springLight;
-    private SpriteRenderer tidalLight;
+    private SpriteRenderer springLight, springLightBackground;
+    private SpriteRenderer tidalLight, tidalLightBackground;
+    private GameObject springReadyBadge, tidalReadyBadge;
+    public RoomPathfinder Navigation { get; private set; }
     private static readonly Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
     private static Sprite solid;
+    private static Font uiFont;
+    private static TMP_FontAsset uiTmpFont;
+    private static Sprite officeArtwork, officeEveningArtwork;
+    private static readonly Sprite[] customerPortraits = new Sprite[2];
+    private static readonly Sprite[][][] customerWalkFrames = new Sprite[2][][];
+    internal static Sprite namiPortrait;
+    internal static Sprite[][] namiWalkFrames;
+    internal static Font PixelFont => uiFont;
+    internal static TMP_FontAsset PixelTMPFont => uiTmpFont;
+
+    public static void ConfigureArtwork(Font font, TMP_FontAsset tmpFont, Sprite office, Sprite officeEvening,
+        Sprite idle, Sprite[] down, Sprite[] left, Sprite[] right, Sprite[] up,
+        Sprite blondeSit, Sprite[][] blondeWalk, Sprite pinkSit, Sprite[][] pinkWalk)
+    {
+        uiFont = font;
+        uiTmpFont = tmpFont;
+        officeArtwork = office;
+        officeEveningArtwork = officeEvening;
+        namiPortrait = idle;
+        namiWalkFrames = new[] { down, left, right, up };
+        customerPortraits[0] = blondeSit;
+        customerPortraits[1] = pinkSit;
+        customerWalkFrames[0] = blondeWalk;
+        customerWalkFrames[1] = pinkWalk;
+    }
+
+    internal static int CustomerVariantFor(string name)
+    {
+        if (string.Equals(name, "Raka", System.StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(name, "Ari", System.StringComparison.OrdinalIgnoreCase)) return 1;
+        return 0;
+    }
+
+    internal static Sprite CustomerPortraitFor(string name)
+    {
+        Sprite portrait = customerPortraits[CustomerVariantFor(name)];
+        return portrait != null ? portrait : customerPortraits[0];
+    }
+
+    internal static Sprite[][] CustomerWalkFramesFor(int variant) => customerWalkFrames[Mathf.Clamp(variant, 0, 1)];
 
     public static NamiWorld Build(Transform worldRoot, PlayerMovement player, CustomerSpawner spawner,
         MachineController spring, MachineController tidal)
@@ -23,9 +66,9 @@ public class NamiWorld : MonoBehaviour
         var world = worldRoot.gameObject.AddComponent<NamiWorld>();
         world.spring = spring;
         world.tidal = tidal;
-        world.DaySprite = LoadSprite("NamiArt/background/environment_day", 32f, new Vector2(.5f, .5f));
-        world.EveningSprite = LoadSprite("NamiArt/background/environment_evening", 32f, new Vector2(.5f, .5f));
-        var room = new GameObject("Room artwork — original 288px environment");
+        world.DaySprite = officeArtwork != null ? officeArtwork : LoadSprite("NamiArt/background/environment_day", 32f, new Vector2(.5f, .5f));
+        world.EveningSprite = officeEveningArtwork != null ? officeEveningArtwork : LoadSprite("NamiArt/background/environment_evening", 32f, new Vector2(.5f, .5f));
+        var room = new GameObject("NAMI Core office artwork");
         room.transform.SetParent(worldRoot, false);
         world.Environment = room.AddComponent<SpriteRenderer>();
         world.Environment.sprite = world.DaySprite;
@@ -37,14 +80,22 @@ public class NamiWorld : MonoBehaviour
         world.Blocker("North wall and worktop", 0f, 3.7f, 8.4f, .9f);
         world.Blocker("South wall", 0f, -4.15f, 8.4f, .22f);
         world.Blocker("Conveyor", -3.53f, -.04f, .9f, 6.5f);
-        world.Blocker("Horizontal counter", -.35f, .25f, 6.3f, .36f);
-        world.Blocker("Left workstation", -1.85f, 1.75f, 1.1f, 1.9f);
+        // Keep a narrow central passage so auto-walking can reach the lower workstation.
+        world.Blocker("Horizontal counter west", -1.65f, .25f, 3.7f, .36f);
+        world.Blocker("Horizontal counter east", 2.1f, .25f, 1.4f, .36f);
+        world.Blocker("White server rack west and workstation", -1.85f, 1.75f, 1.1f, 1.9f);
         world.Blocker("Lower left desk", -1.9f, -1.62f, 1.05f, .7f);
         world.Blocker("Lower right desk", 2.15f, -1.62f, 1.05f, .7f);
         world.Blocker("Lower left chair", -2.05f, -3.23f, .65f, .8f);
         world.Blocker("Lower right chair", 2.15f, -3.23f, .65f, .8f);
         world.Blocker("Left partition", -.62f, -2.2f, .22f, 1.9f);
         world.Blocker("Right partition", .53f, -2.2f, .22f, 1.9f);
+
+        // A* uses every non-trigger collider above: racks, counters, desks, chairs, walls, and machines.
+        world.Navigation = worldRoot.gameObject.AddComponent<RoomPathfinder>();
+        var playerInteraction = player.GetComponent<PlayerInteraction>();
+        if (playerInteraction != null) playerInteraction.navigation = world.Navigation;
+        spawner.navigation = world.Navigation;
 
         player.transform.position = new Vector3(0f, 1.25f, 0f);
         var playerCollider = player.GetComponent<CircleCollider2D>();
@@ -61,22 +112,33 @@ public class NamiWorld : MonoBehaviour
 
         world.ConfigureMachine(spring, "SPRING", new Vector2(1.95f, 2.1f));
         world.ConfigureMachine(tidal, "TIDAL", new Vector2(1.95f, 1.12f));
-        world.springLight = world.Light("SPRING indicator", new Vector2(1.95f, 1.76f), new Color(.3f, .9f, .85f));
-        world.tidalLight = world.Light("TIDAL indicator", new Vector2(1.95f, .78f), new Color(.65f, .5f, 1f));
-        world.StationLabel("SPRING", new Vector2(3.28f, 2.16f), 90f, new Color(.5f, 1f, .9f));
-        world.StationLabel("TIDAL", new Vector2(3.28f, 1.18f), 90f, new Color(.8f, .7f, 1f));
-        world.StationLabel("INTAKE / DISPATCH", new Vector2(.15f, .32f), 180f, new Color(1f, .87f, .5f));
+        world.springLightBackground = world.Light("SPRING progress background", new Vector2(1.95f, 2.72f), new Color(.08f, .12f, .1f, .95f));
+        world.springLight = world.Light("SPRING progress bar", new Vector2(1.95f, 2.72f), new Color(.3f, .9f, .45f));
+        world.tidalLightBackground = world.Light("TIDAL progress background", new Vector2(1.95f, 1.74f), new Color(.08f, .12f, .1f, .95f));
+        world.tidalLight = world.Light("TIDAL progress bar", new Vector2(1.95f, 1.74f), new Color(.3f, .9f, .45f));
+        world.springReadyBadge = world.StatusBadge("SPRING READY badge", new Vector2(1.95f, 2.72f));
+        world.tidalReadyBadge = world.StatusBadge("TIDAL READY badge", new Vector2(1.95f, 1.74f));
+        world.StationLabel("SPRING -8", new Vector2(1.95f, 3.08f), 130f, new Color(.5f, 1f, .9f));
+        world.StationLabel("TIDAL -14", new Vector2(1.95f, .42f), 130f, new Color(.8f, .7f, 1f));
+
+        world.CreateDiscardStation(worldRoot.transform, new Vector2(3.4f, 2.55f));
 
         spawner.spawnPoint = world.Point("Customer entrance", new Vector2(3.7f, .8f));
-        spawner.waitingPoint = world.Point("Customer waiting point", new Vector2(.25f, .78f));
-        world.DispatchPoint = world.Point("Dispatch point", new Vector2(.25f, .78f));
+        spawner.waitingPoint = world.Point("Customer workstation seat right", new Vector2(1.55f, -2.65f));
+        spawner.workstationSeats = new[]
+        {
+            spawner.waitingPoint,
+            world.Point("Customer workstation seat left", new Vector2(-1.55f, -2.65f))
+        };
+        world.DispatchPoint = world.Point("Dispatch point", new Vector2(2.15f, -3.0f));
         var template = new GameObject("Customer template (inactive)");
         template.SetActive(false);
         template.transform.SetParent(worldRoot, false);
         var customer = template.AddComponent<CustomerController>();
-        var customerCollider = template.AddComponent<CircleCollider2D>();
-        customerCollider.radius = .24f;
-        customerCollider.offset = new Vector2(0f, .18f);
+        var customerCollider = template.AddComponent<CapsuleCollider2D>();
+        customerCollider.direction = CapsuleDirection2D.Vertical;
+        customerCollider.size = new Vector2(.9f, 1.35f);
+        customerCollider.offset = new Vector2(0f, .5f);
         customerCollider.isTrigger = true;
         NamiCharacterAnimation.Attach(template, "Blonde office Worker User", true);
         spawner.customerPrefab = customer;
@@ -86,16 +148,26 @@ public class NamiWorld : MonoBehaviour
 
     private void Update()
     {
-        UpdateLight(springLight, spring, new Color(.3f, .9f, .85f));
-        UpdateLight(tidalLight, tidal, new Color(.65f, .5f, 1f));
+        UpdateMachineFeedback(springLight, springLightBackground, springReadyBadge, spring);
+        UpdateMachineFeedback(tidalLight, tidalLightBackground, tidalReadyBadge, tidal);
     }
 
-    private static void UpdateLight(SpriteRenderer light, MachineController machine, Color idle)
+    private static void UpdateMachineFeedback(SpriteRenderer fill, SpriteRenderer background, GameObject readyBadge,
+        MachineController machine)
     {
-        if (light == null || machine == null) return;
-        light.color = machine.State == MachineState.Ready ? new Color(.65f, 1f, .4f) : idle;
-        float width = machine.State == MachineState.Processing ? Mathf.Max(.05f, machine.Progress) : 1f;
-        light.transform.localScale = new Vector3(.72f * width, .055f, 1f);
+        if (machine == null) return;
+        bool processing = machine.State == MachineState.Processing;
+        bool ready = machine.State == MachineState.Ready;
+        if (fill != null)
+        {
+            fill.enabled = processing;
+            float amount = Mathf.Clamp01(machine.Progress);
+            fill.transform.localScale = new Vector3(.76f * amount, .09f, 1f);
+            if (background != null)
+                fill.transform.position = background.transform.position + Vector3.left * (.38f * (1f - amount));
+        }
+        if (background != null) background.enabled = processing;
+        if (readyBadge != null) readyBadge.SetActive(ready);
     }
 
     private Transform Point(string label, Vector2 position)
@@ -120,23 +192,71 @@ public class NamiWorld : MonoBehaviour
         var backing = sign.GetComponent<Image>();
         backing.color = new Color(.035f, .055f, .1f, .94f);
         backing.raycastTarget = false;
-        var letters = new GameObject("Station name", typeof(RectTransform), typeof(Text));
+        var letters = new GameObject("Station name", typeof(RectTransform), typeof(TextMeshProUGUI));
         letters.transform.SetParent(sign.transform, false);
         var textRect = letters.GetComponent<RectTransform>();
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
         textRect.offsetMin = Vector2.zero;
         textRect.offsetMax = Vector2.zero;
-        var text = letters.GetComponent<Text>();
-        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        var text = letters.GetComponent<TextMeshProUGUI>();
+        text.font = uiTmpFont;
         text.text = title;
         text.fontSize = 14;
-        text.fontStyle = FontStyle.Bold;
-        text.alignment = TextAnchor.MiddleCenter;
+        text.fontStyle = FontStyles.Bold;
+        text.characterSpacing = 5f;
+        text.alignment = TextAlignmentOptions.Center;
         text.color = ink;
         text.raycastTarget = false;
-        text.horizontalOverflow = HorizontalWrapMode.Overflow;
-        text.verticalOverflow = VerticalWrapMode.Overflow;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.overflowMode = TextOverflowModes.Overflow;
+    }
+
+    private GameObject StatusBadge(string label, Vector2 position)
+    {
+        var badge = new GameObject(label, typeof(RectTransform), typeof(Canvas), typeof(Image));
+        badge.transform.SetParent(transform, false);
+        badge.transform.position = position;
+        badge.transform.localScale = Vector3.one * .0125f;
+        var rect = badge.GetComponent<RectTransform>();
+        rect.sizeDelta = new Vector2(112f, 25f);
+        var canvas = badge.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        canvas.sortingOrder = 110;
+        var background = badge.GetComponent<Image>();
+        background.color = new Color(.12f, .65f, .28f, .98f);
+        background.raycastTarget = false;
+        var textObject = new GameObject("READY label", typeof(RectTransform), typeof(TextMeshProUGUI));
+        textObject.transform.SetParent(badge.transform, false);
+        var textRect = textObject.GetComponent<RectTransform>();
+        textRect.anchorMin = Vector2.zero;
+        textRect.anchorMax = Vector2.one;
+        textRect.offsetMin = Vector2.zero;
+        textRect.offsetMax = Vector2.zero;
+        var text = textObject.GetComponent<TextMeshProUGUI>();
+        text.font = uiTmpFont;
+        text.text = "READY!";
+        text.fontSize = 15;
+        text.fontStyle = FontStyles.Bold;
+        text.characterSpacing = 5f;
+        text.alignment = TextAlignmentOptions.Center;
+        text.color = Color.white;
+        text.raycastTarget = false;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        badge.SetActive(false);
+        return badge;
+    }
+
+    private void CreateDiscardStation(Transform parent, Vector2 position)
+    {
+        var station = new GameObject("DISCARD station");
+        station.transform.SetParent(parent, false);
+        station.transform.position = position;
+        station.AddComponent<DiscardStation>();
+        var collider = station.AddComponent<BoxCollider2D>();
+        collider.size = new Vector2(1.25f, .9f);
+        collider.isTrigger = true;
+        StationLabel("DISCARD", position + Vector2.up * .52f, 100f, new Color(1f, .45f, .45f));
     }
 
     private void ConfigureMachine(MachineController machine, string label, Vector2 position)
@@ -145,7 +265,7 @@ public class NamiWorld : MonoBehaviour
         machine.transform.position = position;
         var collider = machine.GetComponent<BoxCollider2D>();
         if (collider == null) collider = machine.gameObject.AddComponent<BoxCollider2D>();
-        collider.size = new Vector2(1.15f, .65f);
+        collider.size = new Vector2(1.45f, .95f);
         collider.isTrigger = false;
     }
 
@@ -169,11 +289,12 @@ public class NamiWorld : MonoBehaviour
         var indicator = new GameObject(label);
         indicator.transform.SetParent(transform, false);
         indicator.transform.position = position;
-        indicator.transform.localScale = new Vector3(.72f, .055f, 1f);
+        indicator.transform.localScale = new Vector3(.76f, .09f, 1f);
         var renderer = indicator.AddComponent<SpriteRenderer>();
         renderer.sprite = solid;
         renderer.color = color;
         renderer.sortingOrder = 4;
+        renderer.enabled = false;
         return renderer;
     }
 
@@ -195,59 +316,106 @@ public class NamiWorld : MonoBehaviour
     }
 }
 
-/// <summary>Four directional six-frame animation without changing the supplied source images.</summary>
+/// <summary>Four-direction animation with distinct customer sprites and seated portraits.</summary>
 public class NamiCharacterAnimation : MonoBehaviour
 {
     public string characterFolder;
     public bool chooseCustomerCharacter;
     private SpriteRenderer visual;
     private Sprite[][] frames;
+    private CustomerController customer;
     private Vector3 lastPosition;
     private int facing;
+    private int customerVariant;
     private float walkTime;
-    private static int nextCustomer;
+    private string customerName = "";
+
+    public Sprite Portrait => chooseCustomerCharacter ? NamiWorld.CustomerPortraitFor(customerName) : NamiWorld.namiPortrait;
 
     public static void Attach(GameObject target, string character, bool customer)
     {
         var animation = target.AddComponent<NamiCharacterAnimation>();
         animation.characterFolder = character;
         animation.chooseCustomerCharacter = customer;
-        animation.visual = target.GetComponent<SpriteRenderer>();
-        if (animation.visual == null) animation.visual = target.AddComponent<SpriteRenderer>();
-        animation.visual.sprite = NamiWorld.LoadSprite("NamiArt/Character Animation/" + character + "/Down/Walk_Down_1", 224f, new Vector2(.5f, .28f));
-        animation.visual.sortingOrder = 20;
+        var visualObject = new GameObject("Character visual", typeof(SpriteRenderer));
+        visualObject.transform.SetParent(target.transform, false);
+        animation.visual = visualObject.GetComponent<SpriteRenderer>();
+        Sprite initial = customer ? NamiWorld.CustomerPortraitFor("") : NamiWorld.namiPortrait;
+        if (initial == null)
+            initial = NamiWorld.LoadSprite("NamiArt/Character Animation/" + character + "/Down/Walk_Down_1", 224f, new Vector2(.5f, .28f));
+        animation.SetVisual(initial, customer ? 1.25f : 1.35f);
+        animation.visual.sortingLayerName = "Default";
+        animation.visual.sortingOrder = customer ? 70 : 20;
+    }
+
+    public void SetCustomerIdentity(string name)
+    {
+        customerName = name ?? "";
+        customerVariant = NamiWorld.CustomerVariantFor(customerName);
+        characterFolder = customerVariant == 0 ? "Blonde office Worker User" : "Sporty Ponytail User";
+        if (visual != null) SetVisual(NamiWorld.CustomerPortraitFor(customerName), 1.25f);
+    }
+
+    private void SetVisual(Sprite sprite, float targetHeight)
+    {
+        if (visual == null || sprite == null) return;
+        visual.sprite = sprite;
+        float spriteHeight = Mathf.Max(.01f, sprite.bounds.size.y);
+        visual.transform.localScale = Vector3.one * (targetHeight / spriteHeight);
     }
 
     private void Start()
     {
-        if (chooseCustomerCharacter)
-            characterFolder = (nextCustomer++ % 2 == 0) ? "Blonde office Worker User" : "Sporty Ponytail User";
-        visual = GetComponent<SpriteRenderer>();
+        visual = GetComponentInChildren<SpriteRenderer>();
+        customer = chooseCustomerCharacter ? GetComponent<CustomerController>() : null;
         frames = new Sprite[4][];
         var directions = new[] { "Down", "Left", "Right", "Up" };
         for (int direction = 0; direction < 4; direction++)
         {
+            Sprite[] configured = chooseCustomerCharacter
+                ? NamiWorld.CustomerWalkFramesFor(customerVariant)?[direction]
+                : NamiWorld.namiWalkFrames != null && NamiWorld.namiWalkFrames.Length > direction
+                    ? NamiWorld.namiWalkFrames[direction] : null;
+            bool hasFrames = configured != null && configured.Length >= 6;
+            if (hasFrames)
+                for (int frame = 0; frame < 6; frame++) hasFrames &= configured[frame] != null;
+            if (hasFrames)
+            {
+                frames[direction] = configured;
+                continue;
+            }
             frames[direction] = new Sprite[6];
             for (int frame = 0; frame < 6; frame++)
                 frames[direction][frame] = NamiWorld.LoadSprite("NamiArt/Character Animation/" + characterFolder + "/" + directions[direction] + "/Walk_" + directions[direction] + "_" + (frame + 1), 224f, new Vector2(.5f, .28f));
         }
         lastPosition = transform.position;
-        visual.sprite = frames[0][0];
+        if (chooseCustomerCharacter) SetVisual(Portrait, 1.25f);
+        else SetVisual(frames[0][0], 1.35f);
     }
 
     private void LateUpdate()
     {
-        if (frames == null) return;
-        Vector3 delta = transform.position - lastPosition;
-        bool moving = delta.sqrMagnitude > .000001f;
-        if (moving)
+        if (frames == null || visual == null) return;
+        if (chooseCustomerCharacter && customer != null && customer.Status != CustomerStatus.Arriving)
         {
-            facing = Mathf.Abs(delta.x) > Mathf.Abs(delta.y) ? (delta.x > 0 ? 2 : 1) : (delta.y > 0 ? 3 : 0);
-            walkTime += Time.deltaTime;
+            if (visual.sprite != Portrait) SetVisual(Portrait, 1.25f);
         }
-        else walkTime = 0f;
-        visual.sprite = frames[facing][moving ? (int)(walkTime * 9f) % 6 : 0];
-        visual.sortingOrder = 30 - Mathf.RoundToInt(transform.position.y * 4f);
+        else
+        {
+            Vector3 delta = transform.position - lastPosition;
+            bool moving = delta.sqrMagnitude > .000001f;
+            if (moving)
+            {
+                facing = Mathf.Abs(delta.x) > Mathf.Abs(delta.y) ? (delta.x > 0 ? 2 : 1) : (delta.y > 0 ? 3 : 0);
+                walkTime += Time.deltaTime;
+            }
+            else walkTime = 0f;
+            Sprite frame = frames[facing][moving ? (int)(walkTime * 9f) % 6 : 0];
+            if (frame != null && visual.sprite != frame) SetVisual(frame, chooseCustomerCharacter ? 1.25f : 1.35f);
+        }
+        visual.sortingLayerName = "Default";
+        int baseSortingOrder = chooseCustomerCharacter ? 80 : 30;
+        visual.sortingOrder = baseSortingOrder - Mathf.RoundToInt(transform.position.y * 4f);
         lastPosition = transform.position;
     }
 }

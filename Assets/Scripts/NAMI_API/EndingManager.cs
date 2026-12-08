@@ -8,23 +8,24 @@ public class EndingManager : MonoBehaviour
     [Header("Example thresholds; these are design defaults, NOT confirmed prototype rules")]
     [Range(0, 100)] [SerializeField] public int thirstyWaterBelow = 30;
     [Range(0, 100)] [SerializeField] public int frustratedHappinessBelow = 40;
+        [Range(0, 100)] [SerializeField] public int thirstyHappinessAtLeast = 60;
     [Range(0, 100)] [SerializeField] public int balancedSocialAtLeast = 50;
     [Range(0, 100)] [SerializeField] public int balancedHappinessAtLeast = 60;
-    [Range(0, 100)] [SerializeField] public int balancedWaterAtLeast = 30;
+    [Range(0, 100)] [SerializeField] public int balancedWaterAtLeast = 60;
     [Range(0, 1)] [SerializeField] public float minimumCompletionRate = 0.5f;
 
     public EndingType Evaluate(ResourceManager resources, int completed, int rejected, int timedOut)
     {
         if (resources.Water <= 0) return EndingType.Drought;
-        if (resources.Water < thirstyWaterBelow) return EndingType.ThirstyWorld;
-        if (resources.Happiness < frustratedHappinessBelow) return EndingType.FrustratedUsers;
+        if (resources.Water < thirstyWaterBelow && resources.Happiness >= thirstyHappinessAtLeast)
+            return EndingType.ThirstyWorld;
+        if (resources.Water >= balancedWaterAtLeast && resources.Happiness < frustratedHappinessBelow)
+            return EndingType.FrustratedUsers;
 
-        int total = completed + rejected + timedOut;
-        float completionRate = total == 0 ? 0f : (float)completed / total;
+        // Final outcomes are determined only by the three authored indicators.
         bool balanced = resources.Water >= balancedWaterAtLeast &&
                         resources.Happiness >= balancedHappinessAtLeast &&
-                        resources.Social >= balancedSocialAtLeast &&
-                        completionRate >= minimumCompletionRate;
+                        resources.Social >= balancedSocialAtLeast;
         return balanced ? EndingType.BalancedFuture : EndingType.WastedPotential;
     }
 
@@ -44,11 +45,11 @@ public class EndingManager : MonoBehaviour
     {
         switch (ending)
         {
-            case EndingType.Drought: return "The reservoir ran dry before the last shift.";
-            case EndingType.ThirstyWorld: return "Progress came at the cost of precious water.";
-            case EndingType.FrustratedUsers: return "Your service left too many customers unhappy.";
-            case EndingType.WastedPotential: return "Your choices left potential benefits unrealized.";
-            default: return "You balanced useful AI services with people and the environment.";
+            case EndingType.Drought: return "Peringatan suhu kritis berbunyi nyaring. Satu per satu lampu server padam dalam desis uap panas. Di balik jendela, sungai Lembah Veridian telah berubah menjadi hamparan tanah retak tanpa setetes pun air. Hari ini, para pengguna akhirnya belajar satu hal dengan cara paling pahit: kecerdasan buatan secanggih apa pun tidak akan pernah bisa meminum datanya sendiri.";
+            case EndingType.ThirstyWorld: return "User Happiness menembus rekor tertinggi dan Boss tersenyum puas melihat banjir pujian di layar laporan. Semua permintaan mulai dari karangan penting hingga lelucon tak berguna dikabulkan tanpa terkecuali. Namun di balik kaca ruang kerja, sungai nyaris musnah dan hutan di sekitarnya meranggas. Dunia mendapatkan semua jawaban instan yang diinginkannya, dengan harga kekeringan sumber kehidupan mereka sendiri.";
+            case EndingType.FrustratedUsers: return "Sungai di luar jendela tetap biru dan melimpah seolah tak pernah tersentuh mesin pendingin. Namun, layar utama ruang pemrosesan dipenuhi laporan keluhan dan peringatan malfungsi dari Boss. Karena Nami menolak terlalu banyak permintaan tanpa memilah mana yang benar-benar dibutuhkan masyarakat, sistem dianggap gagal menjalankan fungsinya. Penghematan tanpa kebijaksanaan membuat teknologi kehilangan manfaatnya bagi sesama.";
+            case EndingType.WastedPotential: return "Tujuh hari berlalu dan air sungai terkuras habis-habisan, namun dunia di luar tidak bergerak maju sedikit pun. Nami menghabiskan berliter-liter air pendingin yang berharga untuk meladeni kemalasan, hiburan kosong, dan pertanyaan remeh-remeh, sementara permintaan yang berdampak nyata bagi masyarakat justru terabaikan. Kekuatan komputasi terbesar di dunia berakhir menjadi sekadar mainan mahal yang mengeringkan bumi.";
+            default: return "Hari ketujuh ditutup dengan suara aliran sungai yang tetap jernih di balik kaca. Dengan memisahkan permintaan secara bijak, menggunakan daya secukupnya untuk kebutuhan wajar dan menolak pemborosan tak bermakna, Nami berhasil menjaga harmoni antara kemajuan sosial dan kelestarian alam. Pengguna di dunia luar perlahan menyadari bahwa AI terbaik bukanlah yang dipakai untuk setiap hal sepele, melainkan yang digunakan dengan akal sehat.";
         }
     }
 }

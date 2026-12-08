@@ -8,6 +8,8 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] public CustomerController customerPrefab;
     [SerializeField] public Transform spawnPoint;
     [SerializeField] public Transform waitingPoint;
+    [SerializeField] public Transform[] workstationSeats;
+    [SerializeField] public RoomPathfinder navigation;
     [Min(0f)] [SerializeField] public float intervalBetweenCustomers = 1.5f;
     [Min(1)] [SerializeField] public int maxConcurrentCustomers = 1;
     [SerializeField] public GameManager game;
@@ -21,6 +23,8 @@ public class CustomerSpawner : MonoBehaviour
     public int ActiveCount => active.Count;
     public int ScheduledCount => scheduled.Length;
     public int ResolvedCount => nextIndex - active.Count;
+    public int CurrentCustomerNumber => scheduled.Length == 0 ? 0 :
+        Mathf.Min(Mathf.Max(1, nextIndex), scheduled.Length);
     public IReadOnlyList<CustomerController> ActiveCustomers => active;
     public CustomerController FirstWaitingCustomer
     {
@@ -62,16 +66,22 @@ public class CustomerSpawner : MonoBehaviour
             while (active.Count >= maxConcurrentCustomers) yield return null;
             if (intervalBetweenCustomers > 0f) yield return new WaitForSeconds(intervalBetweenCustomers);
             if (!dayStarted) yield break;
-            PromptData prompt = scheduled[nextIndex++];
+            int promptIndex = nextIndex++;
+            PromptData prompt = scheduled[promptIndex];
             if (prompt == null) { Debug.LogWarning("Null PromptData in DaySchedule."); continue; }
             Vector3 spawn = spawnPoint != null ? spawnPoint.position : transform.position;
             Vector3 waiting = waitingPoint != null ? waitingPoint.position : spawn;
+            if (workstationSeats != null && workstationSeats.Length > 0)
+            {
+                Transform seat = workstationSeats[promptIndex % workstationSeats.Length];
+                if (seat != null) waiting = seat.position;
+            }
             CustomerController customer = Instantiate(customerPrefab, spawn, Quaternion.identity);
             customer.name = prompt.customerName;
             customer.Initialize(prompt, this, patienceMultiplier, waiting);
             active.Add(customer);
             customer.gameObject.SetActive(true);
-            game?.ShowStatus("New customer: " + prompt.title);
+            game?.ShowStatus("NEW CUSTOMER · " + prompt.customerName);
         }
         // Give the next Update a chance to process a customer completion.
         yield return null;

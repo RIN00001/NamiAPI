@@ -25,12 +25,12 @@ The current playable prototype uses the team's original handmade map. Review art
 - Return to the ready machine and press E to collect. Return to dispatch and press E to deliver.
 - The sidebar provides the same actions and still requires being near the relevant station.
 - Water is spent when processing starts. Customers can time out during processing; spent water is not refunded.
-- Complete seven days of four requests each. Days 2–7 replenish 28 water. Declining wasteful requests helps conserve resources and improve social value.
+- Complete seven days of four requests each. Days 2–7 replenish 30 water (up to 100). Declining wasteful requests helps conserve resources and improve social value.
 - Shift-end checkpoints let **Continue** resume at the next day's briefing. Mid-shift progress is not saved. Starting a new run resets the checkpoint.
 
 ## Editing the game
 
-The 28 request assets are under `Assets/NAMI_API/Prompts`. Select the scene's bootstrap object to edit daily schedules. Refreshing the scene preserves edits to existing request assets. `NamiCampaign.cs` contains fallback campaign text and defaults. The manager components are visible in the Hierarchy during Play mode.
+The 28 request assets are under `Assets/NAMI_API/Prompts`. Select the scene's bootstrap object to edit daily schedules. Refreshing the scene preserves edits to existing request assets. `NamiCampaign.cs` contains the seven-day Indonesian narrative, dialogue and defaults, including the mandatory Day 6 `Clinic Flood Flyer` card. The manager components are visible in the Hierarchy during Play mode.
 
 `UIManager.cs` builds the interface; `NamiWorld.cs` uses the supplied PNG artwork and creates room collisions and four-direction character animations. `NamiBootstrap.cs` connects all systems. The other scripts separate movement, customers, machines, resources, days, saves and endings.
 

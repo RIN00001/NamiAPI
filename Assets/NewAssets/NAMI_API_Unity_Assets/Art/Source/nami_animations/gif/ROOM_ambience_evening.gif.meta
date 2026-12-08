@@ -1,0 +1,845 @@
+fileFormatVersion: 2
+guid: 7a95d07ed39980841b01fcc6830c8f81
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6695176321883191325
+    second: ROOM_ambience_evening_0
+  - first:
+      213: 1046432101724064505
+    second: ROOM_ambience_evening_1
+  - first:
+      213: -7750948483711192756
+    second: ROOM_ambience_evening_2
+  - first:
+      213: 6437105260327393270
+    second: ROOM_ambience_evening_3
+  - first:
+      213: 8886642601377565400
+    second: ROOM_ambience_evening_4
+  - first:
+      213: 7933129532300911167
+    second: ROOM_ambience_evening_5
+  - first:
+      213: 1045951304215493740
+    second: ROOM_ambience_evening_6
+  - first:
+      213: 8694493465679598072
+    second: ROOM_ambience_evening_7
+  - first:
+      213: 4117702965333545045
+    second: ROOM_ambience_evening_8
+  - first:
+      213: 6411755629239587452
+    second: ROOM_ambience_evening_9
+  - first:
+      213: 4016806504902232073
+    second: ROOM_ambience_evening_10
+  - first:
+      213: -669748928690472732
+    second: ROOM_ambience_evening_11
+  - first:
+      213: -594996410328711187
+    second: ROOM_ambience_evening_12
+  - first:
+      213: 8808264564116328810
+    second: ROOM_ambience_evening_13
+  - first:
+      213: 2806614801043562250
+    second: ROOM_ambience_evening_14
+  - first:
+      213: 7734947147484807712
+    second: ROOM_ambience_evening_15
+  - first:
+      213: -7336949805642828666
+    second: ROOM_ambience_evening_16
+  - first:
+      213: 7857423559315951473
+    second: ROOM_ambience_evening_17
+  - first:
+      213: 8942506053105528366
+    second: ROOM_ambience_evening_18
+  - first:
+      213: 5968103978415509020
+    second: ROOM_ambience_evening_19
+  - first:
+      213: -8051800077412577630
+    second: ROOM_ambience_evening_20
+  - first:
+      213: -1006477242235508766
+    second: ROOM_ambience_evening_21
+  - first:
+      213: 5275494280670525102
+    second: ROOM_ambience_evening_22
+  - first:
+      213: -8347527433075438114
+    second: ROOM_ambience_evening_23
+  - first:
+      213: -3079832332152234989
+    second: ROOM_ambience_evening_24
+  - first:
+      213: 7479718852077254532
+    second: ROOM_ambience_evening_25
+  - first:
+      213: 1372308843024602106
+    second: ROOM_ambience_evening_26
+  - first:
+      213: 2213006611670111198
+    second: ROOM_ambience_evening_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_0
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1219
+        width: 77
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d183476646b0aec50800000000000000
+      internalID: 6695176321883191325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_1
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 1249
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fa04d8c37ca58e00800000000000000
+      internalID: 1046432101724064505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_2
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 1154
+        width: 152
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41ba0c9b691f6490800000000000000
+      internalID: -7750948483711192756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_3
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1164
+        width: 62
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f7dc970121355950800000000000000
+      internalID: 6437105260327393270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_4
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 1174
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da86fccc52b35b70800000000000000
+      internalID: 8886642601377565400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_5
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 1079
+        width: 32
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32e4f13743281e60800000000000000
+      internalID: 7933129532300911167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_6
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 1079
+        width: 27
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6cfe146b27f38e00800000000000000
+      internalID: 1045951304215493740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_7
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 1099
+        width: 67
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f199cbddbb09a870800000000000000
+      internalID: 8694493465679598072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1034
+        width: 26
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550574bc705052930800000000000000
+      internalID: 4117702965333545045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 854
+        width: 26
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72df6b16c12bf850800000000000000
+      internalID: 6411755629239587452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_10
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 764
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9080d28fb309eb730800000000000000
+      internalID: 4016806504902232073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_11
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 599
+        width: 66
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8b4b8d5e294b6f0800000000000000
+      internalID: -669748928690472732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_12
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 504
+        width: 27
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def79bfcae52eb7f0800000000000000
+      internalID: -594996410328711187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_13
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 504
+        width: 27
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6190dfe3fd3d3a70800000000000000
+      internalID: 8808264564116328810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_14
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 319
+        width: 77
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f1e8d9a4913f620800000000000000
+      internalID: 2806614801043562250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_15
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 354
+        width: 27
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022c04af27d085b60800000000000000
+      internalID: 7734947147484807712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_16
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 354
+        width: 27
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 684b9cb460bed2a90800000000000000
+      internalID: -7336949805642828666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_17
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 314
+        width: 77
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f00d6c81d2b0d60800000000000000
+      internalID: 7857423559315951473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_18
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 304
+        width: 67
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ea22930e92a1c70800000000000000
+      internalID: 8942506053105528366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_19
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 74
+        width: 77
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e4d00b2f6f2d250800000000000000
+      internalID: 5968103978415509020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_20
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 139
+        width: 27
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae4c576d72424090800000000000000
+      internalID: -8051800077412577630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_21
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 139
+        width: 27
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7a90ed7464802f0800000000000000
+      internalID: -1006477242235508766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_22
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 99
+        width: 112
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea6b8f5f812563940800000000000000
+      internalID: 5275494280670525102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_23
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 79
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eddc5b6d600a72c80800000000000000
+      internalID: -8347527433075438114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_24
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 79
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c9d42cfcc3245d0800000000000000
+      internalID: -3079832332152234989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_25
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 79
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4877bddaaac4dc760800000000000000
+      internalID: 7479718852077254532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_26
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 0
+        width: 27
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af3db963f9b6b0310800000000000000
+      internalID: 1372308843024602106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ROOM_ambience_evening_27
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 0
+        width: 27
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed3103ec9cd26be10800000000000000
+      internalID: 2213006611670111198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ROOM_ambience_evening_0: 6695176321883191325
+      ROOM_ambience_evening_1: 1046432101724064505
+      ROOM_ambience_evening_10: 4016806504902232073
+      ROOM_ambience_evening_11: -669748928690472732
+      ROOM_ambience_evening_12: -594996410328711187
+      ROOM_ambience_evening_13: 8808264564116328810
+      ROOM_ambience_evening_14: 2806614801043562250
+      ROOM_ambience_evening_15: 7734947147484807712
+      ROOM_ambience_evening_16: -7336949805642828666
+      ROOM_ambience_evening_17: 7857423559315951473
+      ROOM_ambience_evening_18: 8942506053105528366
+      ROOM_ambience_evening_19: 5968103978415509020
+      ROOM_ambience_evening_2: -7750948483711192756
+      ROOM_ambience_evening_20: -8051800077412577630
+      ROOM_ambience_evening_21: -1006477242235508766
+      ROOM_ambience_evening_22: 5275494280670525102
+      ROOM_ambience_evening_23: -8347527433075438114
+      ROOM_ambience_evening_24: -3079832332152234989
+      ROOM_ambience_evening_25: 7479718852077254532
+      ROOM_ambience_evening_26: 1372308843024602106
+      ROOM_ambience_evening_27: 2213006611670111198
+      ROOM_ambience_evening_3: 6437105260327393270
+      ROOM_ambience_evening_4: 8886642601377565400
+      ROOM_ambience_evening_5: 7933129532300911167
+      ROOM_ambience_evening_6: 1045951304215493740
+      ROOM_ambience_evening_7: 8694493465679598072
+      ROOM_ambience_evening_8: 4117702965333545045
+      ROOM_ambience_evening_9: 6411755629239587452
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

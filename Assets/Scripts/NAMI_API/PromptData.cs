@@ -24,4 +24,10 @@ public class PromptData : ScriptableObject
     public int rejectSocial = 0;
     public int timeoutHappiness = -8;
     public int timeoutSocial = -2;
+
+    public int SocialChangeForOutcome(bool successful)
+    {
+        int change = successful ? successSocial : failureSocial;
+        return isJunkPrompt ? -Mathf.Max(1, Mathf.Abs(change)) : change;
+    }
 }

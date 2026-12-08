@@ -1,0 +1,2821 @@
+fileFormatVersion: 2
+guid: e0055708aa682864b948eaae3c563275
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2732605496376403894
+    second: bg_office_ambience_day_strip_0
+  - first:
+      213: -4296724726604636979
+    second: bg_office_ambience_day_strip_1
+  - first:
+      213: 4850422839863181177
+    second: bg_office_ambience_day_strip_2
+  - first:
+      213: -588675436116241121
+    second: bg_office_ambience_day_strip_3
+  - first:
+      213: 2637033629123906497
+    second: bg_office_ambience_day_strip_4
+  - first:
+      213: 5629972508026156833
+    second: bg_office_ambience_day_strip_5
+  - first:
+      213: -616275372493655350
+    second: bg_office_ambience_day_strip_6
+  - first:
+      213: -2840360027255870007
+    second: bg_office_ambience_day_strip_7
+  - first:
+      213: 6904676719709476844
+    second: bg_office_ambience_day_strip_8
+  - first:
+      213: 70642172989027266
+    second: bg_office_ambience_day_strip_9
+  - first:
+      213: -9169771915675530188
+    second: bg_office_ambience_day_strip_10
+  - first:
+      213: -4528681512432600672
+    second: bg_office_ambience_day_strip_11
+  - first:
+      213: 4615411841911388431
+    second: bg_office_ambience_day_strip_12
+  - first:
+      213: -845325132864774078
+    second: bg_office_ambience_day_strip_13
+  - first:
+      213: 6339443508872142978
+    second: bg_office_ambience_day_strip_14
+  - first:
+      213: -5381844254591305855
+    second: bg_office_ambience_day_strip_15
+  - first:
+      213: -1697620793253712681
+    second: bg_office_ambience_day_strip_16
+  - first:
+      213: 7995863552002628938
+    second: bg_office_ambience_day_strip_17
+  - first:
+      213: 3260810945291692013
+    second: bg_office_ambience_day_strip_18
+  - first:
+      213: 4423459951873077677
+    second: bg_office_ambience_day_strip_19
+  - first:
+      213: 9082862689997310620
+    second: bg_office_ambience_day_strip_20
+  - first:
+      213: 314408030387522990
+    second: bg_office_ambience_day_strip_21
+  - first:
+      213: -5462882700541748696
+    second: bg_office_ambience_day_strip_22
+  - first:
+      213: -1039638184868372619
+    second: bg_office_ambience_day_strip_23
+  - first:
+      213: 808900001429030842
+    second: bg_office_ambience_day_strip_24
+  - first:
+      213: 5269762568383031935
+    second: bg_office_ambience_day_strip_25
+  - first:
+      213: 8548228434406907291
+    second: bg_office_ambience_day_strip_26
+  - first:
+      213: 9206516043656992094
+    second: bg_office_ambience_day_strip_27
+  - first:
+      213: -2314822777324746044
+    second: bg_office_ambience_day_strip_28
+  - first:
+      213: -5336086886335310433
+    second: bg_office_ambience_day_strip_29
+  - first:
+      213: -7798004301151800842
+    second: bg_office_ambience_day_strip_30
+  - first:
+      213: -1557734908563307556
+    second: bg_office_ambience_day_strip_31
+  - first:
+      213: 8436024274037132460
+    second: bg_office_ambience_day_strip_32
+  - first:
+      213: 3532105980322800175
+    second: bg_office_ambience_day_strip_33
+  - first:
+      213: -1158777821530894052
+    second: bg_office_ambience_day_strip_34
+  - first:
+      213: -171029894531693431
+    second: bg_office_ambience_day_strip_35
+  - first:
+      213: -458307914898776496
+    second: bg_office_ambience_day_strip_36
+  - first:
+      213: 6853915026004103172
+    second: bg_office_ambience_day_strip_37
+  - first:
+      213: 3775032370586249171
+    second: bg_office_ambience_day_strip_38
+  - first:
+      213: 6229590453161801558
+    second: bg_office_ambience_day_strip_39
+  - first:
+      213: -5647938027864999577
+    second: bg_office_ambience_day_strip_40
+  - first:
+      213: 3183074763663043665
+    second: bg_office_ambience_day_strip_41
+  - first:
+      213: 5401580318298729257
+    second: bg_office_ambience_day_strip_42
+  - first:
+      213: 197229425470174120
+    second: bg_office_ambience_day_strip_43
+  - first:
+      213: 8453539916167479320
+    second: bg_office_ambience_day_strip_44
+  - first:
+      213: -7746638633158374234
+    second: bg_office_ambience_day_strip_45
+  - first:
+      213: 6233816716402502716
+    second: bg_office_ambience_day_strip_46
+  - first:
+      213: 2292788966971198773
+    second: bg_office_ambience_day_strip_47
+  - first:
+      213: -159593291221186081
+    second: bg_office_ambience_day_strip_48
+  - first:
+      213: 2401621498212609536
+    second: bg_office_ambience_day_strip_49
+  - first:
+      213: -3354081057650698375
+    second: bg_office_ambience_day_strip_50
+  - first:
+      213: 8678633800276108319
+    second: bg_office_ambience_day_strip_51
+  - first:
+      213: 1482342589798190869
+    second: bg_office_ambience_day_strip_52
+  - first:
+      213: -3699434530446180663
+    second: bg_office_ambience_day_strip_53
+  - first:
+      213: -7873487850267936075
+    second: bg_office_ambience_day_strip_54
+  - first:
+      213: 8874011659444493697
+    second: bg_office_ambience_day_strip_55
+  - first:
+      213: -8652474108640073875
+    second: bg_office_ambience_day_strip_56
+  - first:
+      213: -9130106244907175140
+    second: bg_office_ambience_day_strip_57
+  - first:
+      213: 6500897459111419848
+    second: bg_office_ambience_day_strip_58
+  - first:
+      213: 6236425541702449081
+    second: bg_office_ambience_day_strip_59
+  - first:
+      213: 5750191741275832763
+    second: bg_office_ambience_day_strip_60
+  - first:
+      213: -1578446065272445933
+    second: bg_office_ambience_day_strip_61
+  - first:
+      213: 3423410523949459865
+    second: bg_office_ambience_day_strip_62
+  - first:
+      213: -8467973641162260899
+    second: bg_office_ambience_day_strip_63
+  - first:
+      213: -9205738283783873106
+    second: bg_office_ambience_day_strip_64
+  - first:
+      213: 5724164265381929500
+    second: bg_office_ambience_day_strip_65
+  - first:
+      213: 1698087534444079408
+    second: bg_office_ambience_day_strip_66
+  - first:
+      213: 3127772503085562070
+    second: bg_office_ambience_day_strip_67
+  - first:
+      213: 4915576314684265010
+    second: bg_office_ambience_day_strip_68
+  - first:
+      213: -5309260104164825182
+    second: bg_office_ambience_day_strip_69
+  - first:
+      213: 5158404881257494059
+    second: bg_office_ambience_day_strip_70
+  - first:
+      213: 2311858289579662487
+    second: bg_office_ambience_day_strip_71
+  - first:
+      213: -7371700099112300240
+    second: bg_office_ambience_day_strip_72
+  - first:
+      213: -6051027755292776725
+    second: bg_office_ambience_day_strip_73
+  - first:
+      213: 7356468144646240393
+    second: bg_office_ambience_day_strip_74
+  - first:
+      213: -5150863406025040382
+    second: bg_office_ambience_day_strip_75
+  - first:
+      213: -863846814939764473
+    second: bg_office_ambience_day_strip_76
+  - first:
+      213: 1780922125258297546
+    second: bg_office_ambience_day_strip_77
+  - first:
+      213: 4983146161582082475
+    second: bg_office_ambience_day_strip_78
+  - first:
+      213: 1403379187365752707
+    second: bg_office_ambience_day_strip_79
+  - first:
+      213: 7116642439870286981
+    second: bg_office_ambience_day_strip_80
+  - first:
+      213: -7896973399014903905
+    second: bg_office_ambience_day_strip_81
+  - first:
+      213: -8410009155826036761
+    second: bg_office_ambience_day_strip_82
+  - first:
+      213: -3680200380411979066
+    second: bg_office_ambience_day_strip_83
+  - first:
+      213: 3842692245945755583
+    second: bg_office_ambience_day_strip_84
+  - first:
+      213: -4974673990313023009
+    second: bg_office_ambience_day_strip_85
+  - first:
+      213: 6687356989570109503
+    second: bg_office_ambience_day_strip_86
+  - first:
+      213: 3403229262781219239
+    second: bg_office_ambience_day_strip_87
+  - first:
+      213: 4465786279481796666
+    second: bg_office_ambience_day_strip_88
+  - first:
+      213: 1687761149462038124
+    second: bg_office_ambience_day_strip_89
+  - first:
+      213: -5632854109749232536
+    second: bg_office_ambience_day_strip_90
+  - first:
+      213: -5106567682891543543
+    second: bg_office_ambience_day_strip_91
+  - first:
+      213: 7704556886946764837
+    second: bg_office_ambience_day_strip_92
+  - first:
+      213: 1693106816232008676
+    second: bg_office_ambience_day_strip_93
+  - first:
+      213: 4818369389693020040
+    second: bg_office_ambience_day_strip_94
+  - first:
+      213: 7885923775404557367
+    second: bg_office_ambience_day_strip_95
+  - first:
+      213: 3956199759226890517
+    second: bg_office_ambience_day_strip_96
+  - first:
+      213: 2940961240068173903
+    second: bg_office_ambience_day_strip_97
+  - first:
+      213: -8997529804628387774
+    second: bg_office_ambience_day_strip_98
+  - first:
+      213: -4315627805415644942
+    second: bg_office_ambience_day_strip_99
+  - first:
+      213: 8167514328369810374
+    second: bg_office_ambience_day_strip_100
+  - first:
+      213: 8785542089429804792
+    second: bg_office_ambience_day_strip_101
+  - first:
+      213: 4426582602977408530
+    second: bg_office_ambience_day_strip_102
+  - first:
+      213: -8167706544002064841
+    second: bg_office_ambience_day_strip_103
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48543d67c5d31ad0800000000000000
+      internalID: -2732605496376403894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dccd71d40a7fe54c0800000000000000
+      internalID: -4296724726604636979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f7c7ccfd9205340800000000000000
+      internalID: 4850422839863181177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_3
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f151b4e4fca94d7f0800000000000000
+      internalID: -588675436116241121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_4
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb80b43d10a89420800000000000000
+      internalID: 2637033629123906497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_5
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1273d1cca2ea12e40800000000000000
+      internalID: 5629972508026156833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_6
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac2b1ba50dc8277f0800000000000000
+      internalID: -616275372493655350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_7
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cde135aa930598d0800000000000000
+      internalID: -2840360027255870007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_8
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7513fd4e652df50800000000000000
+      internalID: 6904676719709476844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_9
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c33c2b9ea8faf000800000000000000
+      internalID: 70642172989027266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_10
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c8ec6b60d6eb080800000000000000
+      internalID: -9169771915675530188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_11
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9739e8824e621c0800000000000000
+      internalID: -4528681512432600672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_12
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f097241ed9c3d0040800000000000000
+      internalID: 4615411841911388431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_13
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240a2e7354dc444f0800000000000000
+      internalID: -845325132864774078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_14
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 280eaf3984a3af750800000000000000
+      internalID: 6339443508872142978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_15
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187bb982a29df45b0800000000000000
+      internalID: -5381844254591305855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_16
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dcabc602e6d078e0800000000000000
+      internalID: -1697620793253712681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_17
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4d1c91698307fe60800000000000000
+      internalID: 7995863552002628938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_18
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de721d9374ab04d20800000000000000
+      internalID: 3260810945291692013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_19
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1bf85c369436d30800000000000000
+      internalID: 4423459951873077677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_20
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9a40f45e7fcc0e70800000000000000
+      internalID: 9082862689997310620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_21
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead47c510700d5400800000000000000
+      internalID: 314408030387522990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_22
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a1590a021ff24b0800000000000000
+      internalID: -5462882700541748696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_23
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f1dff34967291f0800000000000000
+      internalID: -1039638184868372619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_24
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab78dfbf34ac93b00800000000000000
+      internalID: 808900001429030842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_25
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7aee13b225f12940800000000000000
+      internalID: 5269762568383031935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_26
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d97bb787861a670800000000000000
+      internalID: 8548228434406907291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_27
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e551c11409d14cf70800000000000000
+      internalID: 9206516043656992094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_28
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 215
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca439fc2f810efd0800000000000000
+      internalID: -2314822777324746044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_29
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 217
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f951d59af3962f5b0800000000000000
+      internalID: -5336086886335310433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_30
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 228
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1f0e8576ce7c390800000000000000
+      internalID: -7798004301151800842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_31
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 219
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3cbd89a50d16ae0800000000000000
+      internalID: -1557734908563307556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 191
+        width: 38
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac4e8a9167c21570800000000000000
+      internalID: 8436024274037132460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_33
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f226c2adcaf840130800000000000000
+      internalID: 3532105980322800175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_34
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c11dc06f5b13befe0800000000000000
+      internalID: -1158777821530894052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_35
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9844772973160adf0800000000000000
+      internalID: -171029894531693431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_36
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e55be2163c3a9f0800000000000000
+      internalID: -458307914898776496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_37
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 400dfad076ffd1f50800000000000000
+      internalID: 6853915026004103172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_38
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7e468a0fb936430800000000000000
+      internalID: 3775032370586249171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_39
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 657bfd8e283f37650800000000000000
+      internalID: 6229590453161801558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_40
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 769bfa7a94e7e91b0800000000000000
+      internalID: -5647938027864999577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_41
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c65a502ad8c2c20800000000000000
+      internalID: 3183074763663043665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_42
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92befe14ea446fa40800000000000000
+      internalID: 5401580318298729257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_43
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a377641e13bcb200800000000000000
+      internalID: 197229425470174120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_44
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8108fb5d3c1015570800000000000000
+      internalID: 8453539916167479320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_45
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac0743e4396e7490800000000000000
+      internalID: -7746638633158374234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_46
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c20108647f28650800000000000000
+      internalID: 6233816716402502716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_47
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53dc041fa6f91df10800000000000000
+      internalID: 2292788966971198773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_48
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9c9384fb209cdf0800000000000000
+      internalID: -159593291221186081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_49
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e67ed3706445120800000000000000
+      internalID: 2401621498212609536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_50
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9771dda7c09e371d0800000000000000
+      internalID: -3354081057650698375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_51
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14e721c573b07870800000000000000
+      internalID: 8678633800276108319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_52
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f8a5c4bb6529410800000000000000
+      internalID: 1482342589798190869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_53
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 191
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cef0fe15e7f8acc0800000000000000
+      internalID: -3699434530446180663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_54
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 200
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bafc650480cbb290800000000000000
+      internalID: -7873487850267936075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_55
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 204
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d1dd57692d62b70800000000000000
+      internalID: 8874011659444493697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 137
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d676e3614ac3ce780800000000000000
+      internalID: -8652474108640073875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_57
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c137bbe5eb85b4180800000000000000
+      internalID: -9130106244907175140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_58
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf539bbbc3d73a50800000000000000
+      internalID: 6500897459111419848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_59
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b7f859fcfb3c8650800000000000000
+      internalID: 6236425541702449081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_60
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb181214ce8cccf40800000000000000
+      internalID: 5750191741275832763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_61
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 314a256aaab381ae0800000000000000
+      internalID: -1578446065272445933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_62
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9996758cbb5628f20800000000000000
+      internalID: 3423410523949459865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_63
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 137
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ef62fa6d6bb7a80800000000000000
+      internalID: -8467973641162260899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_64
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead19d31ec5ae3080800000000000000
+      internalID: -9205738283783873106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_65
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12231a4211507f40800000000000000
+      internalID: 5724164265381929500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_66
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039ee00ad91d09710800000000000000
+      internalID: 1698087534444079408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_67
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d836a81584186b20800000000000000
+      internalID: 3127772503085562070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_68
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23254174d92a73440800000000000000
+      internalID: 4915576314684265010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_69
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a72a1f9018b156b0800000000000000
+      internalID: -5309260104164825182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_70
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 104
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b267efab8e5569740800000000000000
+      internalID: 5158404881257494059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_71
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 104
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c10799dde551020800000000000000
+      internalID: 2311858289579662487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_72
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03113b911d572b990800000000000000
+      internalID: -7371700099112300240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_73
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6aeb7f05e660ca0800000000000000
+      internalID: -6051027755292776725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_74
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988bd132dcc671660800000000000000
+      internalID: 7356468144646240393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_75
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e915dc5057488b0800000000000000
+      internalID: -5150863406025040382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_76
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709a92f06eff204f0800000000000000
+      internalID: -863846814939764473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_77
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac097a8bc3b17b810800000000000000
+      internalID: 1780922125258297546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_78
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba983f83801b72540800000000000000
+      internalID: 4983146161582082475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_79
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38fac1c7fedc97310800000000000000
+      internalID: 1403379187365752707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_80
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c00fde79463c260800000000000000
+      internalID: 7116642439870286981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_81
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9fe1079880586290800000000000000
+      internalID: -7896973399014903905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_82
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7efc43d1b35a94b80800000000000000
+      internalID: -8410009155826036761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_83
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca5947a04d4decc0800000000000000
+      internalID: -3680200380411979066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_84
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7aebcfc3cf35530800000000000000
+      internalID: 3842692245945755583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_85
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9640edc5866fab0800000000000000
+      internalID: -4974673990313023009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_86
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 45
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f305d8930c34ecc50800000000000000
+      internalID: 6687356989570109503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_87
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 12
+        width: 100
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a10a41cbf2ba3f20800000000000000
+      internalID: 3403229262781219239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_88
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38635fd5f8a9fd30800000000000000
+      internalID: 4465786279481796666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_89
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c66c363c2d12c6710800000000000000
+      internalID: 1687761149462038124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_90
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86c3cc4080514d1b0800000000000000
+      internalID: -5632854109749232536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_91
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c82c78fb3d129b0800000000000000
+      internalID: -5106567682891543543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_92
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528504e0ba51cea60800000000000000
+      internalID: 7704556886946764837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_93
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eb2d4ccdaf1f7710800000000000000
+      internalID: 1693106816232008676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_94
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887a44d5e694ed240800000000000000
+      internalID: 4818369389693020040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_95
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734cbce64ed607d60800000000000000
+      internalID: 7885923775404557367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_96
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519643d58be37e630800000000000000
+      internalID: 3956199759226890517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_97
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f40b47c7aa460d820800000000000000
+      internalID: 2940961240068173903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_98
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248922b405a522380800000000000000
+      internalID: -8997529804628387774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_99
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0e66b406fcb14c0800000000000000
+      internalID: -4315627805415644942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_100
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb45602207d85170800000000000000
+      internalID: 8167514328369810374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_101
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6e4b78bf38ce970800000000000000
+      internalID: 8785542089429804792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_102
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2167463ac616e6d30800000000000000
+      internalID: 4426582602977408530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_day_strip_103
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 0
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73e9f1f2c2a76ae80800000000000000
+      internalID: -8167706544002064841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_office_ambience_day_strip_0: -2732605496376403894
+      bg_office_ambience_day_strip_1: -4296724726604636979
+      bg_office_ambience_day_strip_10: -9169771915675530188
+      bg_office_ambience_day_strip_100: 8167514328369810374
+      bg_office_ambience_day_strip_101: 8785542089429804792
+      bg_office_ambience_day_strip_102: 4426582602977408530
+      bg_office_ambience_day_strip_103: -8167706544002064841
+      bg_office_ambience_day_strip_11: -4528681512432600672
+      bg_office_ambience_day_strip_12: 4615411841911388431
+      bg_office_ambience_day_strip_13: -845325132864774078
+      bg_office_ambience_day_strip_14: 6339443508872142978
+      bg_office_ambience_day_strip_15: -5381844254591305855
+      bg_office_ambience_day_strip_16: -1697620793253712681
+      bg_office_ambience_day_strip_17: 7995863552002628938
+      bg_office_ambience_day_strip_18: 3260810945291692013
+      bg_office_ambience_day_strip_19: 4423459951873077677
+      bg_office_ambience_day_strip_2: 4850422839863181177
+      bg_office_ambience_day_strip_20: 9082862689997310620
+      bg_office_ambience_day_strip_21: 314408030387522990
+      bg_office_ambience_day_strip_22: -5462882700541748696
+      bg_office_ambience_day_strip_23: -1039638184868372619
+      bg_office_ambience_day_strip_24: 808900001429030842
+      bg_office_ambience_day_strip_25: 5269762568383031935
+      bg_office_ambience_day_strip_26: 8548228434406907291
+      bg_office_ambience_day_strip_27: 9206516043656992094
+      bg_office_ambience_day_strip_28: -2314822777324746044
+      bg_office_ambience_day_strip_29: -5336086886335310433
+      bg_office_ambience_day_strip_3: -588675436116241121
+      bg_office_ambience_day_strip_30: -7798004301151800842
+      bg_office_ambience_day_strip_31: -1557734908563307556
+      bg_office_ambience_day_strip_32: 8436024274037132460
+      bg_office_ambience_day_strip_33: 3532105980322800175
+      bg_office_ambience_day_strip_34: -1158777821530894052
+      bg_office_ambience_day_strip_35: -171029894531693431
+      bg_office_ambience_day_strip_36: -458307914898776496
+      bg_office_ambience_day_strip_37: 6853915026004103172
+      bg_office_ambience_day_strip_38: 3775032370586249171
+      bg_office_ambience_day_strip_39: 6229590453161801558
+      bg_office_ambience_day_strip_4: 2637033629123906497
+      bg_office_ambience_day_strip_40: -5647938027864999577
+      bg_office_ambience_day_strip_41: 3183074763663043665
+      bg_office_ambience_day_strip_42: 5401580318298729257
+      bg_office_ambience_day_strip_43: 197229425470174120
+      bg_office_ambience_day_strip_44: 8453539916167479320
+      bg_office_ambience_day_strip_45: -7746638633158374234
+      bg_office_ambience_day_strip_46: 6233816716402502716
+      bg_office_ambience_day_strip_47: 2292788966971198773
+      bg_office_ambience_day_strip_48: -159593291221186081
+      bg_office_ambience_day_strip_49: 2401621498212609536
+      bg_office_ambience_day_strip_5: 5629972508026156833
+      bg_office_ambience_day_strip_50: -3354081057650698375
+      bg_office_ambience_day_strip_51: 8678633800276108319
+      bg_office_ambience_day_strip_52: 1482342589798190869
+      bg_office_ambience_day_strip_53: -3699434530446180663
+      bg_office_ambience_day_strip_54: -7873487850267936075
+      bg_office_ambience_day_strip_55: 8874011659444493697
+      bg_office_ambience_day_strip_56: -8652474108640073875
+      bg_office_ambience_day_strip_57: -9130106244907175140
+      bg_office_ambience_day_strip_58: 6500897459111419848
+      bg_office_ambience_day_strip_59: 6236425541702449081
+      bg_office_ambience_day_strip_6: -616275372493655350
+      bg_office_ambience_day_strip_60: 5750191741275832763
+      bg_office_ambience_day_strip_61: -1578446065272445933
+      bg_office_ambience_day_strip_62: 3423410523949459865
+      bg_office_ambience_day_strip_63: -8467973641162260899
+      bg_office_ambience_day_strip_64: -9205738283783873106
+      bg_office_ambience_day_strip_65: 5724164265381929500
+      bg_office_ambience_day_strip_66: 1698087534444079408
+      bg_office_ambience_day_strip_67: 3127772503085562070
+      bg_office_ambience_day_strip_68: 4915576314684265010
+      bg_office_ambience_day_strip_69: -5309260104164825182
+      bg_office_ambience_day_strip_7: -2840360027255870007
+      bg_office_ambience_day_strip_70: 5158404881257494059
+      bg_office_ambience_day_strip_71: 2311858289579662487
+      bg_office_ambience_day_strip_72: -7371700099112300240
+      bg_office_ambience_day_strip_73: -6051027755292776725
+      bg_office_ambience_day_strip_74: 7356468144646240393
+      bg_office_ambience_day_strip_75: -5150863406025040382
+      bg_office_ambience_day_strip_76: -863846814939764473
+      bg_office_ambience_day_strip_77: 1780922125258297546
+      bg_office_ambience_day_strip_78: 4983146161582082475
+      bg_office_ambience_day_strip_79: 1403379187365752707
+      bg_office_ambience_day_strip_8: 6904676719709476844
+      bg_office_ambience_day_strip_80: 7116642439870286981
+      bg_office_ambience_day_strip_81: -7896973399014903905
+      bg_office_ambience_day_strip_82: -8410009155826036761
+      bg_office_ambience_day_strip_83: -3680200380411979066
+      bg_office_ambience_day_strip_84: 3842692245945755583
+      bg_office_ambience_day_strip_85: -4974673990313023009
+      bg_office_ambience_day_strip_86: 6687356989570109503
+      bg_office_ambience_day_strip_87: 3403229262781219239
+      bg_office_ambience_day_strip_88: 4465786279481796666
+      bg_office_ambience_day_strip_89: 1687761149462038124
+      bg_office_ambience_day_strip_9: 70642172989027266
+      bg_office_ambience_day_strip_90: -5632854109749232536
+      bg_office_ambience_day_strip_91: -5106567682891543543
+      bg_office_ambience_day_strip_92: 7704556886946764837
+      bg_office_ambience_day_strip_93: 1693106816232008676
+      bg_office_ambience_day_strip_94: 4818369389693020040
+      bg_office_ambience_day_strip_95: 7885923775404557367
+      bg_office_ambience_day_strip_96: 3956199759226890517
+      bg_office_ambience_day_strip_97: 2940961240068173903
+      bg_office_ambience_day_strip_98: -8997529804628387774
+      bg_office_ambience_day_strip_99: -4315627805415644942
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

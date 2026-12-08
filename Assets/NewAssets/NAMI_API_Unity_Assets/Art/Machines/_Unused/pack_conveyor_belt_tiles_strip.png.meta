@@ -1,0 +1,845 @@
+fileFormatVersion: 2
+guid: 97404fc3389f7e64c8ed009360cf1015
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9096956664466262933
+    second: pack_conveyor_belt_tiles_strip_0
+  - first:
+      213: -7367535162233614457
+    second: pack_conveyor_belt_tiles_strip_1
+  - first:
+      213: -97548309761184692
+    second: pack_conveyor_belt_tiles_strip_2
+  - first:
+      213: 1494207622111571452
+    second: pack_conveyor_belt_tiles_strip_3
+  - first:
+      213: 5954765851932652409
+    second: pack_conveyor_belt_tiles_strip_4
+  - first:
+      213: -4109817619181448557
+    second: pack_conveyor_belt_tiles_strip_5
+  - first:
+      213: 3475367226492862203
+    second: pack_conveyor_belt_tiles_strip_6
+  - first:
+      213: -3563868768858211485
+    second: pack_conveyor_belt_tiles_strip_7
+  - first:
+      213: -7025824197340966494
+    second: pack_conveyor_belt_tiles_strip_8
+  - first:
+      213: 9165427433974940740
+    second: pack_conveyor_belt_tiles_strip_9
+  - first:
+      213: -7661019343814997892
+    second: pack_conveyor_belt_tiles_strip_10
+  - first:
+      213: -600518754855880800
+    second: pack_conveyor_belt_tiles_strip_11
+  - first:
+      213: 7985315959660379750
+    second: pack_conveyor_belt_tiles_strip_12
+  - first:
+      213: 7597766301334962247
+    second: pack_conveyor_belt_tiles_strip_13
+  - first:
+      213: 7626846171945397438
+    second: pack_conveyor_belt_tiles_strip_14
+  - first:
+      213: -7135425643762306171
+    second: pack_conveyor_belt_tiles_strip_15
+  - first:
+      213: -6029135765650197038
+    second: pack_conveyor_belt_tiles_strip_16
+  - first:
+      213: 2609873177638748250
+    second: pack_conveyor_belt_tiles_strip_17
+  - first:
+      213: 7569272764255663423
+    second: pack_conveyor_belt_tiles_strip_18
+  - first:
+      213: 5126608222700717390
+    second: pack_conveyor_belt_tiles_strip_19
+  - first:
+      213: 2130314445432906604
+    second: pack_conveyor_belt_tiles_strip_20
+  - first:
+      213: -2015188418119969581
+    second: pack_conveyor_belt_tiles_strip_21
+  - first:
+      213: 9190711423064161196
+    second: pack_conveyor_belt_tiles_strip_22
+  - first:
+      213: -8236857054105172532
+    second: pack_conveyor_belt_tiles_strip_23
+  - first:
+      213: 4529406594068631942
+    second: pack_conveyor_belt_tiles_strip_24
+  - first:
+      213: -5854526104372648010
+    second: pack_conveyor_belt_tiles_strip_25
+  - first:
+      213: -5446643410234884207
+    second: pack_conveyor_belt_tiles_strip_26
+  - first:
+      213: -927112450014938893
+    second: pack_conveyor_belt_tiles_strip_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 127
+        width: 96
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b42aa73e1ee3e70800000000000000
+      internalID: 9096956664466262933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_1
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 127
+        width: 97
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f8dd80ec141c990800000000000000
+      internalID: -7367535162233614457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_2
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 127
+        width: 97
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4cae30445075aef0800000000000000
+      internalID: -97548309761184692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_3
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 127
+        width: 97
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd24a86aed7cb410800000000000000
+      internalID: 1494207622111571452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_4
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 127
+        width: 97
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973721d1ef393a250800000000000000
+      internalID: 5954765851932652409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_5
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 127
+        width: 97
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3925c0d66aef6f6c0800000000000000
+      internalID: -4109817619181448557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_6
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 127
+        width: 97
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfe3427441cfa3030800000000000000
+      internalID: 3475367226492862203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_7
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 127
+        width: 97
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36bf816ac389a8ec0800000000000000
+      internalID: -3563868768858211485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 97
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1d52fed124f7e90800000000000000
+      internalID: -7025824197340966494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 97
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44442b0d0b3223f70800000000000000
+      internalID: 9165427433974940740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_10
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 0
+        width: 33
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78c2822f779ea590800000000000000
+      internalID: -7661019343814997892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_11
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 0
+        width: 33
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a7fad7cf578aa7f0800000000000000
+      internalID: -600518754855880800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_12
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 0
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66e70daae8a81de60800000000000000
+      internalID: 7985315959660379750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_13
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 31
+        width: 98
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74001854230b07960800000000000000
+      internalID: 7597766301334962247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_14
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 0
+        width: 98
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc6a534f2008d960800000000000000
+      internalID: 7626846171945397438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_15
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 0
+        width: 33
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583b55e9e20e9fc90800000000000000
+      internalID: -7135425643762306171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_16
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 0
+        width: 33
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d531d107f4345ca0800000000000000
+      internalID: -6029135765650197038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_17
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 0
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a504afdc3d1283420800000000000000
+      internalID: 2609873177638748250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_18
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 31
+        width: 98
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f357f71b9757b0960800000000000000
+      internalID: 7569272764255663423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_19
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 0
+        width: 98
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e454ca0440f552740800000000000000
+      internalID: 5126608222700717390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_20
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 0
+        width: 33
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6369e383b5609d10800000000000000
+      internalID: 2130314445432906604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_21
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 0
+        width: 33
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d45a768fcc9804e0800000000000000
+      internalID: -2015188418119969581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_22
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 0
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cab3dd44857fb8f70800000000000000
+      internalID: 9190711423064161196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_23
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 31
+        width: 98
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc50468662ec0bd80800000000000000
+      internalID: -8236857054105172532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_24
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 0
+        width: 98
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681d5caac4fabde30800000000000000
+      internalID: 4529406594068631942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_25
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 0
+        width: 33
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b7ed94d68b80cea0800000000000000
+      internalID: -5854526104372648010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_26
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 0
+        width: 33
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f3aba0da2a964b0800000000000000
+      internalID: -5446643410234884207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pack_conveyor_belt_tiles_strip_27
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 0
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f87406832c3223f0800000000000000
+      internalID: -927112450014938893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pack_conveyor_belt_tiles_strip_0: 9096956664466262933
+      pack_conveyor_belt_tiles_strip_1: -7367535162233614457
+      pack_conveyor_belt_tiles_strip_10: -7661019343814997892
+      pack_conveyor_belt_tiles_strip_11: -600518754855880800
+      pack_conveyor_belt_tiles_strip_12: 7985315959660379750
+      pack_conveyor_belt_tiles_strip_13: 7597766301334962247
+      pack_conveyor_belt_tiles_strip_14: 7626846171945397438
+      pack_conveyor_belt_tiles_strip_15: -7135425643762306171
+      pack_conveyor_belt_tiles_strip_16: -6029135765650197038
+      pack_conveyor_belt_tiles_strip_17: 2609873177638748250
+      pack_conveyor_belt_tiles_strip_18: 7569272764255663423
+      pack_conveyor_belt_tiles_strip_19: 5126608222700717390
+      pack_conveyor_belt_tiles_strip_2: -97548309761184692
+      pack_conveyor_belt_tiles_strip_20: 2130314445432906604
+      pack_conveyor_belt_tiles_strip_21: -2015188418119969581
+      pack_conveyor_belt_tiles_strip_22: 9190711423064161196
+      pack_conveyor_belt_tiles_strip_23: -8236857054105172532
+      pack_conveyor_belt_tiles_strip_24: 4529406594068631942
+      pack_conveyor_belt_tiles_strip_25: -5854526104372648010
+      pack_conveyor_belt_tiles_strip_26: -5446643410234884207
+      pack_conveyor_belt_tiles_strip_27: -927112450014938893
+      pack_conveyor_belt_tiles_strip_3: 1494207622111571452
+      pack_conveyor_belt_tiles_strip_4: 5954765851932652409
+      pack_conveyor_belt_tiles_strip_5: -4109817619181448557
+      pack_conveyor_belt_tiles_strip_6: 3475367226492862203
+      pack_conveyor_belt_tiles_strip_7: -3563868768858211485
+      pack_conveyor_belt_tiles_strip_8: -7025824197340966494
+      pack_conveyor_belt_tiles_strip_9: 9165427433974940740
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

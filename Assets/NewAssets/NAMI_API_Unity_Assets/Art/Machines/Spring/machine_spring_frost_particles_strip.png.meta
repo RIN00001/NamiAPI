@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: 3ea462d46a5bdd747bb63a1ace6bb048
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8425479448514112563
+    second: machine_spring_frost_particles_strip_0
+  - first:
+      213: 7290111209665412551
+    second: machine_spring_frost_particles_strip_1
+  - first:
+      213: -4684405369338034557
+    second: machine_spring_frost_particles_strip_2
+  - first:
+      213: 1738586897654388875
+    second: machine_spring_frost_particles_strip_3
+  - first:
+      213: -2702047443690567245
+    second: machine_spring_frost_particles_strip_4
+  - first:
+      213: 6799240646166136547
+    second: machine_spring_frost_particles_strip_5
+  - first:
+      213: 8181256232983121582
+    second: machine_spring_frost_particles_strip_6
+  - first:
+      213: -1914666101926336773
+    second: machine_spring_frost_particles_strip_7
+  - first:
+      213: -2849035718613050670
+    second: machine_spring_frost_particles_strip_8
+  - first:
+      213: -3641421166694963506
+    second: machine_spring_frost_particles_strip_9
+  - first:
+      213: -6847189811540581769
+    second: machine_spring_frost_particles_strip_10
+  - first:
+      213: 1589865138547596683
+    second: machine_spring_frost_particles_strip_11
+  - first:
+      213: 1419002073164662661
+    second: machine_spring_frost_particles_strip_12
+  - first:
+      213: 4545005345411152977
+    second: machine_spring_frost_particles_strip_13
+  - first:
+      213: -7505323708841859878
+    second: machine_spring_frost_particles_strip_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_0
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 8
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc356f8e41fa21b80800000000000000
+      internalID: -8425479448514112563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_1
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 8
+        width: 38
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd3331458dab2560800000000000000
+      internalID: 7290111209665412551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_2
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 21
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3868ca8b226adfeb0800000000000000
+      internalID: -4684405369338034557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 19
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8896dd6293b02810800000000000000
+      internalID: 1738586897654388875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_4
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 23
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b942908a26608ad0800000000000000
+      internalID: -2702047443690567245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_5
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 10
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e641210851cb5e50800000000000000
+      internalID: 6799240646166136547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_6
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 10
+        width: 51
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaec86f9239a98170800000000000000
+      internalID: 8181256232983121582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_7
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 8
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf6e23b135dbd65e0800000000000000
+      internalID: -1914666101926336773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_8
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 8
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2da5ba7db113678d0800000000000000
+      internalID: -2849035718613050670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_9
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 10
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6ee81fdb2177dc0800000000000000
+      internalID: -3641421166694963506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_10
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 8
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7722375f425e9f0a0800000000000000
+      internalID: -6847189811540581769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_11
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 8
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d18e78be5501610800000000000000
+      internalID: 1589865138547596683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_12
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 8
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 587c58a0ede41b310800000000000000
+      internalID: 1419002073164662661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_13
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15cbb7bf74a131f30800000000000000
+      internalID: 4545005345411152977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: machine_spring_frost_particles_strip_14
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 13
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad4e92a0adbb7d790800000000000000
+      internalID: -7505323708841859878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      machine_spring_frost_particles_strip_0: -8425479448514112563
+      machine_spring_frost_particles_strip_1: 7290111209665412551
+      machine_spring_frost_particles_strip_10: -6847189811540581769
+      machine_spring_frost_particles_strip_11: 1589865138547596683
+      machine_spring_frost_particles_strip_12: 1419002073164662661
+      machine_spring_frost_particles_strip_13: 4545005345411152977
+      machine_spring_frost_particles_strip_14: -7505323708841859878
+      machine_spring_frost_particles_strip_2: -4684405369338034557
+      machine_spring_frost_particles_strip_3: 1738586897654388875
+      machine_spring_frost_particles_strip_4: -2702047443690567245
+      machine_spring_frost_particles_strip_5: 6799240646166136547
+      machine_spring_frost_particles_strip_6: 8181256232983121582
+      machine_spring_frost_particles_strip_7: -1914666101926336773
+      machine_spring_frost_particles_strip_8: -2849035718613050670
+      machine_spring_frost_particles_strip_9: -3641421166694963506
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

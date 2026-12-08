@@ -50,6 +50,31 @@ public static class NamiLogicTests
                 days.ApplyDayStart(resources);
                 var prompts = days.PromptsForCurrentDay();
                 Check(prompts.Length == 4, "Four scheduled requests on day " + day);
+                if (day == 1)
+                {
+                    Check(NamiCampaign.LocalizedCustomerContext(prompts[0], false) == "Student · biology notes",
+                        "Student prompt has a relevant English customer context");
+                    Check(NamiCampaign.LocalizedCustomerContext(prompts[0], true) == "Pelajar · catatan biologi",
+                        "Student prompt has a localized Indonesian customer context");
+                }
+                if (day == 6)
+                {
+                    Check(NamiCampaign.LocalizedCustomerContext(prompts[3], false) == "Health clinic · urgent community aid",
+                        "Clinic prompt has a relevant English customer context");
+                    Check(NamiCampaign.LocalizedCustomerContext(prompts[3], true) == "Klinik kesehatan · bantuan warga mendesak",
+                        "Clinic prompt has a localized Indonesian customer context");
+                }
+                if (day == 5)
+                {
+                    PromptData fakeReviews = prompts[2];
+                    Check(fakeReviews.isJunkPrompt && fakeReviews.SocialChangeForOutcome(true) < 0,
+                        "Harmful completed requests reduce social progress");
+                    int configuredSocial = fakeReviews.successSocial;
+                    fakeReviews.successSocial = 8;
+                    Check(fakeReviews.SocialChangeForOutcome(true) == -8,
+                        "Harmful prompt data cannot award positive social progress");
+                    fakeReviews.successSocial = configuredSocial;
+                }
                 foreach (var prompt in prompts)
                 {
                     Check(prompt != null && prompt.patienceSeconds * days.PatienceMultiplier > 35f,
@@ -70,14 +95,14 @@ public static class NamiLogicTests
                     }
                 }
             }
-            Check(completed == 21 && rejected == 7 && resources.Water == 58, "Seven-day campaign balance");
+            Check(completed == 21 && rejected == 7 && resources.Water == 70, "Seven-day campaign balance");
             Check(endings.Evaluate(resources, completed, rejected, 0) == EndingType.BalancedFuture, "Balanced ending attainable");
             Check(!days.MoveToNextDay(), "Day seven is terminal");
 
             var checkpoint = new SaveManager.SaveData { nextDay = 4, resources = resources.Snapshot(),
                 promptsAccepted = completed, promptsCompleted = completed, promptsRejected = rejected };
             Check(saves.TrySave(checkpoint), "Checkpoint writes");
-            Check(saves.TryLoad(out var restored) && restored.nextDay == 4 && restored.resources.water == 58,
+            Check(saves.TryLoad(out var restored) && restored.nextDay == 4 && restored.resources.water == 70,
                 "Checkpoint round trip");
             checkpoint.nextDay = 5;
             Check(saves.TrySave(checkpoint) && saves.TryLoad(out restored) && restored.nextDay == 5,

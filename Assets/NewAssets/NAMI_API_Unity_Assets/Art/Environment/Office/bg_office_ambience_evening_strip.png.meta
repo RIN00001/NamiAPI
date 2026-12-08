@@ -1,0 +1,2821 @@
+fileFormatVersion: 2
+guid: 206e6904177bf57408abaa801c4b8426
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1722866431410260135
+    second: bg_office_ambience_evening_strip_0
+  - first:
+      213: 3259756264560643000
+    second: bg_office_ambience_evening_strip_1
+  - first:
+      213: 8182158313291619628
+    second: bg_office_ambience_evening_strip_2
+  - first:
+      213: -907167900761766267
+    second: bg_office_ambience_evening_strip_3
+  - first:
+      213: 447432102312954144
+    second: bg_office_ambience_evening_strip_4
+  - first:
+      213: 4142204364725158224
+    second: bg_office_ambience_evening_strip_5
+  - first:
+      213: -6324931544915068968
+    second: bg_office_ambience_evening_strip_6
+  - first:
+      213: -4178943263170868024
+    second: bg_office_ambience_evening_strip_7
+  - first:
+      213: -1736831916934511192
+    second: bg_office_ambience_evening_strip_8
+  - first:
+      213: 4680355416593763883
+    second: bg_office_ambience_evening_strip_9
+  - first:
+      213: 7234226275126043288
+    second: bg_office_ambience_evening_strip_10
+  - first:
+      213: -4409606696796062018
+    second: bg_office_ambience_evening_strip_11
+  - first:
+      213: 1198118045718912357
+    second: bg_office_ambience_evening_strip_12
+  - first:
+      213: 949031332156934160
+    second: bg_office_ambience_evening_strip_13
+  - first:
+      213: 9064397907677122489
+    second: bg_office_ambience_evening_strip_14
+  - first:
+      213: -5569681877938428492
+    second: bg_office_ambience_evening_strip_15
+  - first:
+      213: 8787071322057008887
+    second: bg_office_ambience_evening_strip_16
+  - first:
+      213: -537196630668272342
+    second: bg_office_ambience_evening_strip_17
+  - first:
+      213: 8974654970777671037
+    second: bg_office_ambience_evening_strip_18
+  - first:
+      213: -7492123652949745364
+    second: bg_office_ambience_evening_strip_19
+  - first:
+      213: -6542024251792970453
+    second: bg_office_ambience_evening_strip_20
+  - first:
+      213: -503750968828367886
+    second: bg_office_ambience_evening_strip_21
+  - first:
+      213: 3730178654057322883
+    second: bg_office_ambience_evening_strip_22
+  - first:
+      213: 1964371276058448361
+    second: bg_office_ambience_evening_strip_23
+  - first:
+      213: -3683568734334315970
+    second: bg_office_ambience_evening_strip_24
+  - first:
+      213: -7230631646312302913
+    second: bg_office_ambience_evening_strip_25
+  - first:
+      213: 1529223937509518080
+    second: bg_office_ambience_evening_strip_26
+  - first:
+      213: 1899036841646589314
+    second: bg_office_ambience_evening_strip_27
+  - first:
+      213: 1661879973235796059
+    second: bg_office_ambience_evening_strip_28
+  - first:
+      213: 335671035051205425
+    second: bg_office_ambience_evening_strip_29
+  - first:
+      213: 6663115239376653226
+    second: bg_office_ambience_evening_strip_30
+  - first:
+      213: -8692384277410537809
+    second: bg_office_ambience_evening_strip_31
+  - first:
+      213: -6132684903107828370
+    second: bg_office_ambience_evening_strip_32
+  - first:
+      213: 5617387113201135486
+    second: bg_office_ambience_evening_strip_33
+  - first:
+      213: 502825386137226691
+    second: bg_office_ambience_evening_strip_34
+  - first:
+      213: 7407609833929596119
+    second: bg_office_ambience_evening_strip_35
+  - first:
+      213: 2145994796768671320
+    second: bg_office_ambience_evening_strip_36
+  - first:
+      213: -1116089678144783985
+    second: bg_office_ambience_evening_strip_37
+  - first:
+      213: -7482992626150989068
+    second: bg_office_ambience_evening_strip_38
+  - first:
+      213: 4222658562216792773
+    second: bg_office_ambience_evening_strip_39
+  - first:
+      213: 8230707069970802513
+    second: bg_office_ambience_evening_strip_40
+  - first:
+      213: -6382063784592454282
+    second: bg_office_ambience_evening_strip_41
+  - first:
+      213: -1019514190355918581
+    second: bg_office_ambience_evening_strip_42
+  - first:
+      213: 228415851097259498
+    second: bg_office_ambience_evening_strip_43
+  - first:
+      213: 5264149351888985958
+    second: bg_office_ambience_evening_strip_44
+  - first:
+      213: 5171817332078018032
+    second: bg_office_ambience_evening_strip_45
+  - first:
+      213: -5039403815436701377
+    second: bg_office_ambience_evening_strip_46
+  - first:
+      213: -165729850849827281
+    second: bg_office_ambience_evening_strip_47
+  - first:
+      213: -4514784864912061732
+    second: bg_office_ambience_evening_strip_48
+  - first:
+      213: 4845333614360748359
+    second: bg_office_ambience_evening_strip_49
+  - first:
+      213: 8235349635289737396
+    second: bg_office_ambience_evening_strip_50
+  - first:
+      213: -1281470018087789572
+    second: bg_office_ambience_evening_strip_51
+  - first:
+      213: -3091445708304361507
+    second: bg_office_ambience_evening_strip_52
+  - first:
+      213: 2333079343081126747
+    second: bg_office_ambience_evening_strip_53
+  - first:
+      213: 6744108025180694374
+    second: bg_office_ambience_evening_strip_54
+  - first:
+      213: 5925306223501472882
+    second: bg_office_ambience_evening_strip_55
+  - first:
+      213: -8762751272290672612
+    second: bg_office_ambience_evening_strip_56
+  - first:
+      213: 4254792361867729219
+    second: bg_office_ambience_evening_strip_57
+  - first:
+      213: 908695640924655715
+    second: bg_office_ambience_evening_strip_58
+  - first:
+      213: -685537600400121560
+    second: bg_office_ambience_evening_strip_59
+  - first:
+      213: -35454517517945208
+    second: bg_office_ambience_evening_strip_60
+  - first:
+      213: 4521211991083943516
+    second: bg_office_ambience_evening_strip_61
+  - first:
+      213: -2655972466107900368
+    second: bg_office_ambience_evening_strip_62
+  - first:
+      213: -2708898283374818791
+    second: bg_office_ambience_evening_strip_63
+  - first:
+      213: 7927515487412254413
+    second: bg_office_ambience_evening_strip_64
+  - first:
+      213: -7487701427156701285
+    second: bg_office_ambience_evening_strip_65
+  - first:
+      213: -8552748980095531557
+    second: bg_office_ambience_evening_strip_66
+  - first:
+      213: -6132971539079305330
+    second: bg_office_ambience_evening_strip_67
+  - first:
+      213: -7385887958279488927
+    second: bg_office_ambience_evening_strip_68
+  - first:
+      213: -7180392745037392036
+    second: bg_office_ambience_evening_strip_69
+  - first:
+      213: 8292009949779335198
+    second: bg_office_ambience_evening_strip_70
+  - first:
+      213: -6943533921393862493
+    second: bg_office_ambience_evening_strip_71
+  - first:
+      213: -4048303703743382702
+    second: bg_office_ambience_evening_strip_72
+  - first:
+      213: 7523751707901894920
+    second: bg_office_ambience_evening_strip_73
+  - first:
+      213: -6880447462905219869
+    second: bg_office_ambience_evening_strip_74
+  - first:
+      213: -7929239710329350434
+    second: bg_office_ambience_evening_strip_75
+  - first:
+      213: -8368499796630967136
+    second: bg_office_ambience_evening_strip_76
+  - first:
+      213: 75702484800931430
+    second: bg_office_ambience_evening_strip_77
+  - first:
+      213: 8222686519967086331
+    second: bg_office_ambience_evening_strip_78
+  - first:
+      213: 6998505949168713582
+    second: bg_office_ambience_evening_strip_79
+  - first:
+      213: 6270867195644570528
+    second: bg_office_ambience_evening_strip_80
+  - first:
+      213: -842694818691323168
+    second: bg_office_ambience_evening_strip_81
+  - first:
+      213: 3990793405504351190
+    second: bg_office_ambience_evening_strip_82
+  - first:
+      213: 976361528640125357
+    second: bg_office_ambience_evening_strip_83
+  - first:
+      213: -7388051202088321838
+    second: bg_office_ambience_evening_strip_84
+  - first:
+      213: 1135991675097656276
+    second: bg_office_ambience_evening_strip_85
+  - first:
+      213: -6877416545008833196
+    second: bg_office_ambience_evening_strip_86
+  - first:
+      213: -3493872648240470418
+    second: bg_office_ambience_evening_strip_87
+  - first:
+      213: 8266712654964563352
+    second: bg_office_ambience_evening_strip_88
+  - first:
+      213: 3006725417281504060
+    second: bg_office_ambience_evening_strip_89
+  - first:
+      213: 5202504336931628469
+    second: bg_office_ambience_evening_strip_90
+  - first:
+      213: -5487147849934070547
+    second: bg_office_ambience_evening_strip_91
+  - first:
+      213: 3049276803310082459
+    second: bg_office_ambience_evening_strip_92
+  - first:
+      213: 3248598776744701686
+    second: bg_office_ambience_evening_strip_93
+  - first:
+      213: -4321342092656128700
+    second: bg_office_ambience_evening_strip_94
+  - first:
+      213: -1493635348914296421
+    second: bg_office_ambience_evening_strip_95
+  - first:
+      213: -5152367916689906850
+    second: bg_office_ambience_evening_strip_96
+  - first:
+      213: -5274320529552503415
+    second: bg_office_ambience_evening_strip_97
+  - first:
+      213: -7704651891495271161
+    second: bg_office_ambience_evening_strip_98
+  - first:
+      213: -3056062132085769433
+    second: bg_office_ambience_evening_strip_99
+  - first:
+      213: -4280956457521612258
+    second: bg_office_ambience_evening_strip_100
+  - first:
+      213: -3089013183974618024
+    second: bg_office_ambience_evening_strip_101
+  - first:
+      213: -7003767294921555486
+    second: bg_office_ambience_evening_strip_102
+  - first:
+      213: -3137395845357881002
+    second: bg_office_ambience_evening_strip_103
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 230
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957b858db162718e0800000000000000
+      internalID: -1722866431410260135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 232
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bbcd7b3d0bfc3d20800000000000000
+      internalID: 3259756264560643000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 243
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d91cf82addc8170800000000000000
+      internalID: 8182158313291619628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_3
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 234
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5864573c9971963f0800000000000000
+      internalID: -907167900761766267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_4
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 230
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029487f5029953600800000000000000
+      internalID: 447432102312954144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_5
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 232
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05104826ce01c7930800000000000000
+      internalID: 4142204364725158224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_6
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 243
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7bca455445938a0800000000000000
+      internalID: -6324931544915068968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_7
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 234
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc403e3e396106c0800000000000000
+      internalID: -4178943263170868024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_8
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 230
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a5ce8cd29885e7e0800000000000000
+      internalID: -1736831916934511192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_9
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 232
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e85ac2476f3f040800000000000000
+      internalID: 4680355416593763883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_10
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 243
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8926fa9f772256460800000000000000
+      internalID: 7234226275126043288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_11
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 234
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe7946821eedc2c0800000000000000
+      internalID: -4409606696796062018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_12
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 230
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d9f02c30290a010800000000000000
+      internalID: 1198118045718912357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_13
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 232
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0180ee9e7f2ab2d00800000000000000
+      internalID: 949031332156934160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_14
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 243
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf83ed2fd53bcd70800000000000000
+      internalID: 9064397907677122489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_15
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 234
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5ac8967d384b2b0800000000000000
+      internalID: -5569681877938428492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_16
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 230
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f6ea3fbfc2f1f970800000000000000
+      internalID: 8787071322057008887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_17
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 232
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d1b76b28e7b88f0800000000000000
+      internalID: -537196630668272342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_18
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 243
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7595ea65216c8c70800000000000000
+      internalID: 8974654970777671037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_19
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 234
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21e0ac8b31a60890800000000000000
+      internalID: -7492123652949745364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_20
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 230
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2da3e7aa9f0635a0800000000000000
+      internalID: -6542024251792970453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_21
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 232
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbe9bfa9215209f0800000000000000
+      internalID: -503750968828367886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_22
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 243
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389d4d7f8b144c330800000000000000
+      internalID: 3730178654057322883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_23
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 234
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e1d1749449d24b10800000000000000
+      internalID: 1964371276058448361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_24
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 230
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e329444a0c551ecc0800000000000000
+      internalID: -3683568734334315970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_25
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 232
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb67bd3c3d2a7ab90800000000000000
+      internalID: -7230631646312302913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_26
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 243
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b6749a115e83510800000000000000
+      internalID: 1529223937509518080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_27
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 234
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28589b922fbba5a10800000000000000
+      internalID: 1899036841646589314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_28
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 230
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b582e08d70f201710800000000000000
+      internalID: 1661879973235796059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_29
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 232
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1336d95270b88a400800000000000000
+      internalID: 335671035051205425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_30
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 243
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab898ce104287c50800000000000000
+      internalID: 6663115239376653226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_31
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 234
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae11cdcd827e5780800000000000000
+      internalID: -8692384277410537809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 206
+        width: 38
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e656bdea29354eaa0800000000000000
+      internalID: -6132684903107828370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_33
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 215
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fe53831d7f4fd40800000000000000
+      internalID: 5617387113201135486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_34
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 219
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd02cc46056af600800000000000000
+      internalID: 502825386137226691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_35
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 206
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc501295ed1dc660800000000000000
+      internalID: 7407609833929596119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_36
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 215
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856bb3fc5ea18cd10800000000000000
+      internalID: 2145994796768671320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_37
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 219
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8933bcd95ad280f0800000000000000
+      internalID: -1116089678144783985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_38
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 206
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f227656ad1172890800000000000000
+      internalID: -7482992626150989068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_39
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 215
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c291b8f695e99a30800000000000000
+      internalID: 4222658562216792773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_40
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 219
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157e7e3d878593270800000000000000
+      internalID: 8230707069970802513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_41
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 206
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d4b713dca5e67a0800000000000000
+      internalID: -6382063784592454282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_42
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 215
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b019d58de35f9d1f0800000000000000
+      internalID: -1019514190355918581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_43
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 219
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed78b1a10f7b2300800000000000000
+      internalID: 228415851097259498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_44
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 206
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66f12f3e1f30e0940800000000000000
+      internalID: 5264149351888985958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_45
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 215
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdf7b9467cf5c740800000000000000
+      internalID: 5171817332078018032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_46
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 219
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f31b5250ee0701ab0800000000000000
+      internalID: -5039403815436701377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_47
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 206
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f26ea67249533bdf0800000000000000
+      internalID: -165729850849827281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_48
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 215
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cda4b91f5134851c0800000000000000
+      internalID: -4514784864912061732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_49
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 219
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7416b3620451e3340800000000000000
+      internalID: 4845333614360748359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_50
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 206
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8669c4cd6d94270800000000000000
+      internalID: 8235349635289737396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_51
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 215
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfb509ddecd473ee0800000000000000
+      internalID: -1281470018087789572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_52
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 219
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7dc1ae18af815d0800000000000000
+      internalID: -3091445708304361507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_53
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 206
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5bf6252d43c06020800000000000000
+      internalID: 2333079343081126747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_54
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 215
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667a1cf5482e79d50800000000000000
+      internalID: 6744108025180694374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_55
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 219
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274773ddd9aea3250800000000000000
+      internalID: 5925306223501472882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 152
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1023081524746680800000000000000
+      internalID: -8762751272290672612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_57
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 152
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349db2a3c1f0c0b30800000000000000
+      internalID: 4254792361867729219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_58
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 152
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3609246fed55c9c00800000000000000
+      internalID: 908695640924655715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_59
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 152
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8212aff3f2b7c76f0800000000000000
+      internalID: -685537600400121560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_60
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 152
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 886f8addd4a028ff0800000000000000
+      internalID: -35454517517945208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_61
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 152
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c568bcaf9529ebe30800000000000000
+      internalID: 4521211991083943516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_62
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 152
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e9b603d17142bd0800000000000000
+      internalID: -2655972466107900368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_63
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 152
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a47c61d5f086ad0800000000000000
+      internalID: -2708898283374818791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_64
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 119
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc67d928551340e60800000000000000
+      internalID: 7927515487412254413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_65
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 119
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9fa32a3937561890800000000000000
+      internalID: -7487701427156701285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_66
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 119
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd54254fd188e4980800000000000000
+      internalID: -8552748980095531557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_67
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 119
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e87e89b01ee43eaa0800000000000000
+      internalID: -6132971539079305330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_68
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 119
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16a7ae7b80e008990800000000000000
+      internalID: -7385887958279488927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_69
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 119
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57114c77de1a5c90800000000000000
+      internalID: -7180392745037392036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_70
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 119
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e181a9acd13231370800000000000000
+      internalID: 8292009949779335198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_71
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 119
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a89179dfac93af90800000000000000
+      internalID: -6943533921393862493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_72
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 60
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b3a73fa3981d7c0800000000000000
+      internalID: -4048303703743382702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_73
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 100
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8012bb7d05cb96860800000000000000
+      internalID: 7523751707901894920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_74
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 60
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4fbc59c7db380a0800000000000000
+      internalID: -6880447462905219869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_75
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 0
+        width: 100
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed6d5ee8e7ea5f190800000000000000
+      internalID: -7929239710329350434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_76
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 60
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ace1eee5cd1ddb80800000000000000
+      internalID: -8368499796630967136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_77
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 0
+        width: 100
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6668c234203fc0100800000000000000
+      internalID: 75702484800931430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_78
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 60
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf6f70203d9dc1270800000000000000
+      internalID: 8222686519967086331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_79
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 0
+        width: 100
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6fb8a2c410bf1160800000000000000
+      internalID: 6998505949168713582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_80
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 60
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab6b0e6d78960750800000000000000
+      internalID: 6270867195644570528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_81
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 0
+        width: 100
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea67d5f6852e44f0800000000000000
+      internalID: -842694818691323168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_82
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 60
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dbee0b4575226730800000000000000
+      internalID: 3990793405504351190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_83
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 0
+        width: 100
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9b3f623abbc8d00800000000000000
+      internalID: 976361528640125357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_84
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 60
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dcb025439e587990800000000000000
+      internalID: -7388051202088321838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_85
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 0
+        width: 100
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4db2ff5e86ad3cf00800000000000000
+      internalID: 1135991675097656276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_86
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 60
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45daa5627128e80a0800000000000000
+      internalID: -6877416545008833196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_87
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 0
+        width: 100
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e666c277655438fc0800000000000000
+      internalID: -3493872648240470418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_88
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 14
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d936b5c5349b270800000000000000
+      internalID: 8266712654964563352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_89
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 15
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33c33236d80ab920800000000000000
+      internalID: 3006725417281504060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_90
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 14
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b52d316122033840800000000000000
+      internalID: 5202504336931628469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_91
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 15
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec91a64a1cb9d3b0800000000000000
+      internalID: -5487147849934070547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_92
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 14
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b99d22bc815315a20800000000000000
+      internalID: 3049276803310082459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_93
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 15
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fee2a92067551d20800000000000000
+      internalID: 3248598776744701686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_94
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 14
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44dc94e13428704c0800000000000000
+      internalID: -4321342092656128700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_95
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 15
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b992ff3509a854be0800000000000000
+      internalID: -1493635348914296421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_96
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 14
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e53249d9dac1f78b0800000000000000
+      internalID: -5152367916689906850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_97
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 15
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d09744c69ddc6b0800000000000000
+      internalID: -5274320529552503415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_98
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 14
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7050269fce3931590800000000000000
+      internalID: -7704651891495271161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_99
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 15
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b318dbeafa695d0800000000000000
+      internalID: -3056062132085769433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_100
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 14
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a728a88ccf694c0800000000000000
+      internalID: -4280956457521612258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_101
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 15
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85cc1be10ee9125d0800000000000000
+      internalID: -3089013183974618024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_102
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 14
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1c3b8b0ce9dce90800000000000000
+      internalID: -7003767294921555486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_office_ambience_evening_strip_103
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 15
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65938ade91bb574d0800000000000000
+      internalID: -3137395845357881002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_office_ambience_evening_strip_0: -1722866431410260135
+      bg_office_ambience_evening_strip_1: 3259756264560643000
+      bg_office_ambience_evening_strip_10: 7234226275126043288
+      bg_office_ambience_evening_strip_100: -4280956457521612258
+      bg_office_ambience_evening_strip_101: -3089013183974618024
+      bg_office_ambience_evening_strip_102: -7003767294921555486
+      bg_office_ambience_evening_strip_103: -3137395845357881002
+      bg_office_ambience_evening_strip_11: -4409606696796062018
+      bg_office_ambience_evening_strip_12: 1198118045718912357
+      bg_office_ambience_evening_strip_13: 949031332156934160
+      bg_office_ambience_evening_strip_14: 9064397907677122489
+      bg_office_ambience_evening_strip_15: -5569681877938428492
+      bg_office_ambience_evening_strip_16: 8787071322057008887
+      bg_office_ambience_evening_strip_17: -537196630668272342
+      bg_office_ambience_evening_strip_18: 8974654970777671037
+      bg_office_ambience_evening_strip_19: -7492123652949745364
+      bg_office_ambience_evening_strip_2: 8182158313291619628
+      bg_office_ambience_evening_strip_20: -6542024251792970453
+      bg_office_ambience_evening_strip_21: -503750968828367886
+      bg_office_ambience_evening_strip_22: 3730178654057322883
+      bg_office_ambience_evening_strip_23: 1964371276058448361
+      bg_office_ambience_evening_strip_24: -3683568734334315970
+      bg_office_ambience_evening_strip_25: -7230631646312302913
+      bg_office_ambience_evening_strip_26: 1529223937509518080
+      bg_office_ambience_evening_strip_27: 1899036841646589314
+      bg_office_ambience_evening_strip_28: 1661879973235796059
+      bg_office_ambience_evening_strip_29: 335671035051205425
+      bg_office_ambience_evening_strip_3: -907167900761766267
+      bg_office_ambience_evening_strip_30: 6663115239376653226
+      bg_office_ambience_evening_strip_31: -8692384277410537809
+      bg_office_ambience_evening_strip_32: -6132684903107828370
+      bg_office_ambience_evening_strip_33: 5617387113201135486
+      bg_office_ambience_evening_strip_34: 502825386137226691
+      bg_office_ambience_evening_strip_35: 7407609833929596119
+      bg_office_ambience_evening_strip_36: 2145994796768671320
+      bg_office_ambience_evening_strip_37: -1116089678144783985
+      bg_office_ambience_evening_strip_38: -7482992626150989068
+      bg_office_ambience_evening_strip_39: 4222658562216792773
+      bg_office_ambience_evening_strip_4: 447432102312954144
+      bg_office_ambience_evening_strip_40: 8230707069970802513
+      bg_office_ambience_evening_strip_41: -6382063784592454282
+      bg_office_ambience_evening_strip_42: -1019514190355918581
+      bg_office_ambience_evening_strip_43: 228415851097259498
+      bg_office_ambience_evening_strip_44: 5264149351888985958
+      bg_office_ambience_evening_strip_45: 5171817332078018032
+      bg_office_ambience_evening_strip_46: -5039403815436701377
+      bg_office_ambience_evening_strip_47: -165729850849827281
+      bg_office_ambience_evening_strip_48: -4514784864912061732
+      bg_office_ambience_evening_strip_49: 4845333614360748359
+      bg_office_ambience_evening_strip_5: 4142204364725158224
+      bg_office_ambience_evening_strip_50: 8235349635289737396
+      bg_office_ambience_evening_strip_51: -1281470018087789572
+      bg_office_ambience_evening_strip_52: -3091445708304361507
+      bg_office_ambience_evening_strip_53: 2333079343081126747
+      bg_office_ambience_evening_strip_54: 6744108025180694374
+      bg_office_ambience_evening_strip_55: 5925306223501472882
+      bg_office_ambience_evening_strip_56: -8762751272290672612
+      bg_office_ambience_evening_strip_57: 4254792361867729219
+      bg_office_ambience_evening_strip_58: 908695640924655715
+      bg_office_ambience_evening_strip_59: -685537600400121560
+      bg_office_ambience_evening_strip_6: -6324931544915068968
+      bg_office_ambience_evening_strip_60: -35454517517945208
+      bg_office_ambience_evening_strip_61: 4521211991083943516
+      bg_office_ambience_evening_strip_62: -2655972466107900368
+      bg_office_ambience_evening_strip_63: -2708898283374818791
+      bg_office_ambience_evening_strip_64: 7927515487412254413
+      bg_office_ambience_evening_strip_65: -7487701427156701285
+      bg_office_ambience_evening_strip_66: -8552748980095531557
+      bg_office_ambience_evening_strip_67: -6132971539079305330
+      bg_office_ambience_evening_strip_68: -7385887958279488927
+      bg_office_ambience_evening_strip_69: -7180392745037392036
+      bg_office_ambience_evening_strip_7: -4178943263170868024
+      bg_office_ambience_evening_strip_70: 8292009949779335198
+      bg_office_ambience_evening_strip_71: -6943533921393862493
+      bg_office_ambience_evening_strip_72: -4048303703743382702
+      bg_office_ambience_evening_strip_73: 7523751707901894920
+      bg_office_ambience_evening_strip_74: -6880447462905219869
+      bg_office_ambience_evening_strip_75: -7929239710329350434
+      bg_office_ambience_evening_strip_76: -8368499796630967136
+      bg_office_ambience_evening_strip_77: 75702484800931430
+      bg_office_ambience_evening_strip_78: 8222686519967086331
+      bg_office_ambience_evening_strip_79: 6998505949168713582
+      bg_office_ambience_evening_strip_8: -1736831916934511192
+      bg_office_ambience_evening_strip_80: 6270867195644570528
+      bg_office_ambience_evening_strip_81: -842694818691323168
+      bg_office_ambience_evening_strip_82: 3990793405504351190
+      bg_office_ambience_evening_strip_83: 976361528640125357
+      bg_office_ambience_evening_strip_84: -7388051202088321838
+      bg_office_ambience_evening_strip_85: 1135991675097656276
+      bg_office_ambience_evening_strip_86: -6877416545008833196
+      bg_office_ambience_evening_strip_87: -3493872648240470418
+      bg_office_ambience_evening_strip_88: 8266712654964563352
+      bg_office_ambience_evening_strip_89: 3006725417281504060
+      bg_office_ambience_evening_strip_9: 4680355416593763883
+      bg_office_ambience_evening_strip_90: 5202504336931628469
+      bg_office_ambience_evening_strip_91: -5487147849934070547
+      bg_office_ambience_evening_strip_92: 3049276803310082459
+      bg_office_ambience_evening_strip_93: 3248598776744701686
+      bg_office_ambience_evening_strip_94: -4321342092656128700
+      bg_office_ambience_evening_strip_95: -1493635348914296421
+      bg_office_ambience_evening_strip_96: -5152367916689906850
+      bg_office_ambience_evening_strip_97: -5274320529552503415
+      bg_office_ambience_evening_strip_98: -7704651891495271161
+      bg_office_ambience_evening_strip_99: -3056062132085769433
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

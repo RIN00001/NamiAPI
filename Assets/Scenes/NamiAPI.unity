@@ -219,6 +219,34 @@ MonoBehaviour:
     happinessChange: 0
     socialChange: 0
     patienceMultiplier: 0.79
+  pixelFont: {fileID: 0}
+  pixelTMPFont: {fileID: 0}
+  officePreview: {fileID: 0}
+  officeEvening: {fileID: 0}
+  riverHealthy: {fileID: 0}
+  riverDrying: {fileID: 0}
+  riverDrought: {fileID: 0}
+  namiIdle: {fileID: 0}
+  waterIcon: {fileID: 0}
+  happinessIcon: {fileID: 0}
+  socialIcon: {fileID: 0}
+  logo: {fileID: 0}
+  languageEnglish: {fileID: 0}
+  languageIndonesian: {fileID: 0}
+  namiWalkDown: []
+  namiWalkLeft: []
+  namiWalkRight: []
+  namiWalkUp: []
+  npcBlondeSit: {fileID: 0}
+  npcPinkSit: {fileID: 0}
+  npcBlondeWalkDown: []
+  npcBlondeWalkLeft: []
+  npcBlondeWalkRight: []
+  npcBlondeWalkUp: []
+  npcPinkWalkDown: []
+  npcPinkWalkLeft: []
+  npcPinkWalkRight: []
+  npcPinkWalkUp: []
 --- !u!4 &1106456582
 Transform:
   m_ObjectHideFlags: 0

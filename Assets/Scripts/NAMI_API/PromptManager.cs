@@ -39,6 +39,7 @@ public class PromptManager : MonoBehaviour
         if (customer.Status != CustomerStatus.Waiting) return false;
         CurrentCustomer = customer;
         CurrentPrompt = customer.Prompt;
+        if (dispatchPoint != null) dispatchPoint.position = customer.transform.position;
         SetState(PromptState.Offered);
         ui?.ShowPromptDetail(CurrentPrompt);
         return true;
@@ -52,7 +53,7 @@ public class PromptManager : MonoBehaviour
         SetState(PromptState.CarryingPrompt);
         ui?.HidePromptDetail();
         game?.RegisterPromptAccepted();
-        ui?.ShowMessage("Prompt in hands. Use SPRING or TIDAL.");
+        ui?.ShowMessage("HANDS FULL. Tap SPRING -8 or TIDAL -14.");
         return true;
     }
 
@@ -82,7 +83,7 @@ public class PromptManager : MonoBehaviour
         }
         if (machine == null || !machine.TryBegin(this)) return false;
         ui?.HideMachineSelection();
-        ui?.ShowMessage("Processing with " + machine.Type + "...");
+        ui?.ShowMessage("Water deducted -" + machine.WaterCost + " · Processing with " + machine.Type + "...");
         return true;
     }
 
@@ -102,7 +103,7 @@ public class PromptManager : MonoBehaviour
             return;
         }
         SetState(PromptState.ReadyAtMachine);
-        ui?.ShowMessage(machine.Type + " is READY. Collect the result.");
+        ui?.ShowMessage(machine.Type.ToString().ToUpperInvariant() + " READY! Tap the machine to collect.");
     }
 
     public bool TryCollectResult(MachineController machine)
@@ -116,7 +117,8 @@ public class PromptManager : MonoBehaviour
         machine.ClearResult();
         // Keep CurrentMachine reference to read quality during delivery.
         SetState(PromptState.CarryingResult);
-        ui?.ShowMessage("Result in hands. Deliver it to the customer or dispatch.");
+        CurrentCustomer?.SetDeliveryIndicator(true);
+        ui?.ShowMessage("RESULT IN HANDS. Tap the seated customer to deliver.");
         return true;
     }
 
@@ -129,24 +131,25 @@ public class PromptManager : MonoBehaviour
             return false;
         }
         if (customer != null && customer != CurrentCustomer) return false;
-        if (dispatchPoint != null)
+        if (dispatchPoint != null && (player == null || Vector2.Distance(player.position, dispatchPoint.position) > deliveryRadius))
         {
-            if (player == null || Vector2.Distance(player.position, dispatchPoint.position) > deliveryRadius)
-            {
-                ui?.ShowMessage("Move to the dispatch point to deliver.");
-                return false;
-            }
+            ui?.ShowMessage("Move closer to the customer to deliver.");
+            return false;
         }
+
         bool satisfied = CurrentMachine != null && CurrentMachine.OutputQuality >= CurrentPrompt.requiredQuality;
+        int waterCost = CurrentMachine != null ? CurrentMachine.WaterCost : 8;
         PromptData prompt = CurrentPrompt;
         CustomerController recipient = CurrentCustomer;
+        int happinessChange = satisfied ? prompt.successHappiness : prompt.failureHappiness;
+        int socialChange = prompt.SocialChangeForOutcome(satisfied);
         ResetJob();
         if (resources != null)
         {
-            resources.ChangeHappiness(satisfied ? prompt.successHappiness : prompt.failureHappiness);
-            resources.ChangeSocial(satisfied ? prompt.successSocial : prompt.failureSocial);
+            resources.ChangeHappiness(happinessChange);
+            resources.ChangeSocial(socialChange);
         }
-        recipient.FinishCompleted(satisfied);
+        recipient.FinishCompleted(satisfied, waterCost, happinessChange, socialChange, prompt.isJunkPrompt);
         return true;
     }
 
@@ -171,11 +174,13 @@ public class PromptManager : MonoBehaviour
     {
         if (customer == null || customer != CurrentCustomer) return;
         ResetJob(); // Machine work is aborted, but spent water is NOT refunded.
+        if (player != null) player.GetComponent<PlayerMovement>()?.CancelAutoWalk();
     }
 
     public void ResetJob()
     {
         if (CurrentMachine != null) CurrentMachine.ResetMachine();
+        if (CurrentCustomer != null) CurrentCustomer.SetDeliveryIndicator(false);
         CurrentPrompt = null;
         CurrentCustomer = null;
         CurrentMachine = null;
