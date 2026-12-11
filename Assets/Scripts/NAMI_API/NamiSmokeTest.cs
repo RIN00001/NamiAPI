@@ -69,20 +69,34 @@ public sealed class NamiSmokeTest : MonoBehaviour
         Check(game != null && prompts != null && days != null && spawner != null && resources != null && saves != null,
             "All gameplay systems loaded");
         Check(machines.Length == 2, "Both machines loaded");
+        Check(spawner.workstationSeats != null && spawner.workstationSeats.Length >= 4 &&
+            spawner.workstationDropPoints != null && spawner.workstationDropPoints.Length == spawner.workstationSeats.Length,
+            "All workstation targets have matching seats and drop points");
         originalFilename = saves.filename;
         saves.filename = "nami_smoke_" + Guid.NewGuid().ToString("N") + ".json";
-        // Keep the real flow and coroutines; compress waiting time for automated validation.
+        // Keep the real flow and coroutines; compress shift scheduling for automated validation.
+        game.shiftDurationSeconds = 1f;
         spawner.intervalBetweenCustomers = .02f;
         spawner.customerPrefab.walkingSpeed = 100f;
         foreach (var machine in machines) machine.processSeconds = .15f;
 
+        Check(saves.TrySave(new SaveManager.SaveData { nextDay = 4, resources = resources.Snapshot() }),
+            "Tutorial preservation checkpoint is prepared");
+        Check(game.StartTutorialRun(), "Interactive tutorial starts independently");
+        spawner.BeginDay(Array.Empty<PromptData>(), days.PatienceMultiplier);
+        game.CheckShiftComplete();
+        Check(game.IsTutorialRun && game.Phase == GamePhase.Playing &&
+            saves.TryLoad(out var tutorialCheckpoint) && tutorialCheckpoint.nextDay == 4,
+            "Tutorial completion cannot open a summary or alter the main save");
+        game.EndTutorialRun();
         game.NewRun();
-        Check(game.Phase == GamePhase.Briefing && game.CurrentDay == 1, "New run enters day-one briefing");
+        Check(game.Phase == GamePhase.VisualNovel && game.CurrentDay == 1 && !saves.HasSave,
+            "New game clears progress and enters day one");
         if (capture)
         {
             yield return null;
             yield return null;
-            Capture("Briefing");
+            Capture("VisualNovel");
             yield return null;
             yield return null;
         }
@@ -90,25 +104,57 @@ public sealed class NamiSmokeTest : MonoBehaviour
         int expectedCompleted = 0, expectedRejected = 0;
         for (int day = 1; day <= 7; day++)
         {
-            Check(game.CurrentDay == day && game.Phase == GamePhase.Briefing, "Briefing sequence day " + day);
+            Check(game.CurrentDay == day && game.Phase == GamePhase.VisualNovel, "Visual novel sequence day " + day);
+            game.OpenBriefing();
+            Check(game.Phase == GamePhase.Briefing, "Visual novel advances to briefing day " + day);
+            if (capture && day == 1)
+            {
+                yield return null;
+                yield return null;
+                Capture("Briefing");
+                yield return null;
+                yield return null;
+            }
+            int briefingWater = resources.Water;
             game.StartShift();
             Check(game.IsGameplayActive, "Shift starts");
+            Check(resources.Water == briefingWater, "Starting a shift does not consume water before a machine is used");
             var schedule = days.PromptsForCurrentDay();
             for (int request = 0; request < schedule.Length; request++)
             {
                 float deadline = Time.realtimeSinceStartup + 8f;
-                while (spawner.FirstWaitingCustomer == null)
+                while (spawner.FirstCustomerAtEntrance == null)
                 {
                     Check(Time.realtimeSinceStartup < deadline && game.Phase == GamePhase.Playing, "Customer arrives in time");
                     yield return null;
                 }
-                var customer = spawner.FirstWaitingCustomer;
+                var customer = spawner.FirstCustomerAtEntrance;
                 if (capture && !requestCaptured)
                 {
                     yield return null;
                     yield return null;
                     Capture("Gameplay");
                     yield return null;
+                    yield return null;
+                }
+                bool seated = false;
+                int workstationIndex = request % spawner.workstationDropPoints.Length;
+                if (customer.BeginWorkstationDrag())
+                {
+                    Transform dropPoint = spawner.workstationDropPoints[workstationIndex];
+                    if (dropPoint != null)
+                    {
+                        customer.MoveDuringWorkstationDrag(dropPoint.position);
+                        seated = spawner.TryDropCustomerAt(customer, dropPoint.position);
+                    }
+                    if (!seated) customer.CancelWorkstationDrag();
+                }
+                Check(seated && customer.WorkstationIndex == workstationIndex,
+                    "Customer can reach workstation " + workstationIndex);
+                deadline = Time.realtimeSinceStartup + 3f;
+                while (customer.Status != CustomerStatus.Waiting)
+                {
+                    Check(Time.realtimeSinceStartup < deadline && game.IsGameplayActive, "Customer reaches the assigned workstation");
                     yield return null;
                 }
                 Check(prompts.TryOffer(customer), "Customer request opens");
@@ -209,8 +255,8 @@ public sealed class NamiSmokeTest : MonoBehaviour
                 Check(saves.TryLoad(out var checkpoint) && checkpoint.nextDay == 2, "Day one checkpoint targets day two");
                 game.BackToMainMenu();
                 game.ContinueRun();
-                Check(game.Phase == GamePhase.Briefing && game.CurrentDay == 2 && resources.Water == before.water &&
-                    game.PromptsCompleted == expectedCompleted, "Continue restores resources and progress at next briefing");
+                Check(game.Phase == GamePhase.VisualNovel && game.CurrentDay == 2 && resources.Water == before.water &&
+                    game.PromptsCompleted == expectedCompleted, "Continue restores resources and enters next visual novel");
             }
             else game.NextDayOrEnding();
         }

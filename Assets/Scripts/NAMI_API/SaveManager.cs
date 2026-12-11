@@ -68,7 +68,7 @@ public class SaveManager : MonoBehaviour
 
     public void DeleteSave()
     {
-        try { if (HasSave) File.Delete(SavePath); }
+        try { if (File.Exists(SavePath)) File.Delete(SavePath); }
         catch (Exception ex) { Debug.LogError("Could not delete save: " + ex.Message); }
     }
 }

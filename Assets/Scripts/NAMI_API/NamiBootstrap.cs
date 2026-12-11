@@ -17,6 +17,7 @@ public class NamiBootstrap : MonoBehaviour
     public Sprite riverDrying;
     public Sprite riverDrought;
     public Sprite namiIdle;
+    public Sprite bossPortrait;
     public Sprite waterIcon;
     public Sprite happinessIcon;
     public Sprite socialIcon;
@@ -67,9 +68,10 @@ public class NamiBootstrap : MonoBehaviour
             NamiCampaign.ApplyNarrative(Game.days);
         }
         else NamiCampaign.Configure(Game.days);
+        Game.shiftDurationSeconds = 90f;
         Game.spawner.game = Game;
-        Game.spawner.maxConcurrentCustomers = 1;
-        Game.spawner.intervalBetweenCustomers = 1.5f;
+        Game.spawner.maxConcurrentCustomers = 2;
+        Game.spawner.intervalBetweenCustomers = 2f;
         Game.prompts.game = Game;
         Game.prompts.resources = Game.resources;
         Game.prompts.ui = Game.ui;
@@ -100,7 +102,7 @@ public class NamiBootstrap : MonoBehaviour
             npcBlondeSit,
             new[] { npcBlondeWalkDown, npcBlondeWalkLeft, npcBlondeWalkRight, npcBlondeWalkUp },
             npcPinkSit,
-            new[] { npcPinkWalkDown, npcPinkWalkLeft, npcPinkWalkRight, npcPinkWalkUp });
+            new[] { npcPinkWalkDown, npcPinkWalkLeft, npcPinkWalkRight, npcPinkWalkUp }, bossPortrait);
         Game.ui.ConfigureArtwork(pixelFont, pixelTMPFont, officePreview, riverHealthy, riverDrying, riverDrought,
             waterIcon, happinessIcon, socialIcon, logo, languageEnglish, languageIndonesian);
         NamiWorld world = NamiWorld.Build(worldRoot.transform, Player, Game.spawner, Spring, Tidal);
@@ -135,6 +137,7 @@ public class NamiBootstrap : MonoBehaviour
         Game.PhaseChanged += HandlePhase;
         systems.SetActive(true);
         worldRoot.SetActive(true);
+        world.SetLanguage(Game.ui.UseIndonesian);
     }
 
 #if UNITY_EDITOR
@@ -154,6 +157,7 @@ public class NamiBootstrap : MonoBehaviour
         languageEnglish = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/UI/Toggles/ui_language_switch_en_selected.png", 100f, new Vector2(.5f, .5f));
         languageIndonesian = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/UI/Toggles/ui_language_switch_id_selected.png", 100f, new Vector2(.5f, .5f));
         namiIdle = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/Characters/Nami/nami_idle_down_00.png", 224f, new Vector2(.5f, .28f));
+        bossPortrait = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/Characters/Boss User/Boss_User_Sprite.png", 224f, new Vector2(.5f, .28f));
         namiWalkDown = LoadNamiFrames("down");
         namiWalkLeft = LoadNamiFrames("left");
         namiWalkRight = LoadNamiFrames("right");
@@ -237,7 +241,8 @@ public class NamiBootstrap : MonoBehaviour
 
     private void HandlePhase(GamePhase phase)
     {
-        if (phase != GamePhase.Briefing || Player == null) return;
+        bool resetForTutorial = phase == GamePhase.Playing && Game != null && Game.IsTutorialRun;
+        if ((phase != GamePhase.VisualNovel && phase != GamePhase.Briefing && !resetForTutorial) || Player == null) return;
         Player.transform.position = playerStart;
         Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
     }

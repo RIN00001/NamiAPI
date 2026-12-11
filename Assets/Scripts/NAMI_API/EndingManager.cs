@@ -41,8 +41,22 @@ public class EndingManager : MonoBehaviour
         }
     }
 
-    public string GetDescription(EndingType ending)
+    public string GetDescription(EndingType ending) => GetDescription(ending, true);
+
+    public string GetDescription(EndingType ending, bool indonesian)
     {
+        if (!indonesian)
+        {
+            switch (ending)
+            {
+                case EndingType.Drought: return "A critical-temperature alarm blares. One by one, the server lights go dark with a hiss of steam. Beyond the window, the Veridian Valley river has become cracked earth with not a drop of water left. Today, users learn the hardest lesson: even the most advanced artificial intelligence cannot drink its own data.";
+                case EndingType.ThirstyWorld: return "User Happiness reaches a record high, and the Boss smiles at the flood of praise on the report screen. Every request—from important writing to pointless jokes—is granted without exception. But beyond the office glass, the river is nearly gone and the surrounding forest is withering. The world gets every instant answer it wanted at the cost of drying up the source of life.";
+                case EndingType.FrustratedUsers: return "The river outside remains blue and abundant, seemingly untouched by the cooling machines. But the processing room's main screen fills with complaints and malfunction alerts from the Boss. By rejecting too many requests without distinguishing what the community truly needs, Nami is judged to have failed. Saving resources without wisdom has stripped the technology of its ability to help people.";
+                case EndingType.WastedPotential: return "Seven days pass, and the river's water is drained in vast amounts, yet the world outside has made no progress. Nami spends precious cooling water on laziness, empty entertainment, and trivial questions, while requests with real value to the community go unanswered. The world's greatest computing power ends up as an expensive toy that dries out the Earth.";
+                default: return "The seventh day ends with the river still flowing clearly beyond the glass. By choosing requests wisely, using only the energy needed for genuine needs, and rejecting meaningless waste, Nami preserves a balance between social progress and the natural world. People outside slowly realize that the best AI is not used for every trivial task, but with good judgment.";
+            }
+        }
+
         switch (ending)
         {
             case EndingType.Drought: return "Peringatan suhu kritis berbunyi nyaring. Satu per satu lampu server padam dalam desis uap panas. Di balik jendela, sungai Lembah Veridian telah berubah menjadi hamparan tanah retak tanpa setetes pun air. Hari ini, para pengguna akhirnya belajar satu hal dengan cara paling pahit: kecerdasan buatan secanggih apa pun tidak akan pernah bisa meminum datanya sendiri.";

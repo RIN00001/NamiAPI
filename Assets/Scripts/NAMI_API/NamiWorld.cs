@@ -16,6 +16,7 @@ public class NamiWorld : MonoBehaviour
     private SpriteRenderer springLight, springLightBackground;
     private SpriteRenderer tidalLight, tidalLightBackground;
     private GameObject springReadyBadge, tidalReadyBadge;
+    private TMP_Text springReadyText, tidalReadyText, discardLabel;
     public RoomPathfinder Navigation { get; private set; }
     private static readonly Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
     private static Sprite solid;
@@ -25,19 +26,21 @@ public class NamiWorld : MonoBehaviour
     private static readonly Sprite[] customerPortraits = new Sprite[2];
     private static readonly Sprite[][][] customerWalkFrames = new Sprite[2][][];
     internal static Sprite namiPortrait;
+    internal static Sprite bossPortrait;
     internal static Sprite[][] namiWalkFrames;
     internal static Font PixelFont => uiFont;
     internal static TMP_FontAsset PixelTMPFont => uiTmpFont;
 
     public static void ConfigureArtwork(Font font, TMP_FontAsset tmpFont, Sprite office, Sprite officeEvening,
         Sprite idle, Sprite[] down, Sprite[] left, Sprite[] right, Sprite[] up,
-        Sprite blondeSit, Sprite[][] blondeWalk, Sprite pinkSit, Sprite[][] pinkWalk)
+        Sprite blondeSit, Sprite[][] blondeWalk, Sprite pinkSit, Sprite[][] pinkWalk, Sprite boss)
     {
         uiFont = font;
         uiTmpFont = tmpFont;
         officeArtwork = office;
         officeEveningArtwork = officeEvening;
         namiPortrait = idle;
+        bossPortrait = boss;
         namiWalkFrames = new[] { down, left, right, up };
         customerPortraits[0] = blondeSit;
         customerPortraits[1] = pinkSit;
@@ -84,6 +87,8 @@ public class NamiWorld : MonoBehaviour
         world.Blocker("Horizontal counter west", -1.65f, .25f, 3.7f, .36f);
         world.Blocker("Horizontal counter east", 2.1f, .25f, 1.4f, .36f);
         world.Blocker("White server rack west and workstation", -1.85f, 1.75f, 1.1f, 1.9f);
+        world.Blocker("Upper left workstation desk north", -.55f, 2.55f, .9f, .5f);
+        world.Blocker("Upper left workstation desk south", -.55f, 1.35f, .9f, .5f);
         world.Blocker("Lower left desk", -1.9f, -1.62f, 1.05f, .7f);
         world.Blocker("Lower right desk", 2.15f, -1.62f, 1.05f, .7f);
         world.Blocker("Lower left chair", -2.05f, -3.23f, .65f, .8f);
@@ -118,18 +123,42 @@ public class NamiWorld : MonoBehaviour
         world.tidalLight = world.Light("TIDAL progress bar", new Vector2(1.95f, 1.74f), new Color(.3f, .9f, .45f));
         world.springReadyBadge = world.StatusBadge("SPRING READY badge", new Vector2(1.95f, 2.72f));
         world.tidalReadyBadge = world.StatusBadge("TIDAL READY badge", new Vector2(1.95f, 1.74f));
+        world.springReadyText = world.springReadyBadge.GetComponentInChildren<TMP_Text>();
+        world.tidalReadyText = world.tidalReadyBadge.GetComponentInChildren<TMP_Text>();
         world.StationLabel("SPRING -8", new Vector2(1.95f, 3.08f), 130f, new Color(.5f, 1f, .9f));
         world.StationLabel("TIDAL -14", new Vector2(1.95f, .42f), 130f, new Color(.8f, .7f, 1f));
 
         world.CreateDiscardStation(worldRoot.transform, new Vector2(3.4f, 2.55f));
 
-        spawner.spawnPoint = world.Point("Customer entrance", new Vector2(3.7f, .8f));
-        spawner.waitingPoint = world.Point("Customer workstation seat right", new Vector2(1.55f, -2.65f));
+        spawner.spawnPoint = world.Point("Customer entrance", new Vector2(3.45f, .8f));
+        spawner.waitingPoint = world.Point("Customer entrance waiting area", new Vector2(3.45f, .8f));
         spawner.workstationSeats = new[]
         {
-            spawner.waitingPoint,
-            world.Point("Customer workstation seat left", new Vector2(-1.55f, -2.65f))
+            world.Point("Customer workstation seat right", new Vector2(1.55f, -2.65f)),
+            world.Point("Customer workstation seat left", new Vector2(-1.55f, -2.65f)),
+            world.Point("Customer workstation seat upper left north", new Vector2(-.55f, 1.92f)),
+            world.Point("Customer workstation seat upper left south", new Vector2(-.55f, .72f))
         };
+        spawner.workstationDropPoints = new[]
+        {
+            world.Point("Right workstation drop target", new Vector2(2.15f, -2.1f)),
+            world.Point("Left workstation drop target", new Vector2(-1.9f, -2.1f)),
+            world.Point("Upper left north workstation drop target", new Vector2(-.55f, 2.08f)),
+            world.Point("Upper left south workstation drop target", new Vector2(-.55f, .86f))
+        };
+        // Screen-space outlines are projected from these bounds each frame. The lower zones
+        // include both the desk and chair; upper-left zones include each desk and its seat.
+        spawner.workstationHighlightCenters = new[]
+        {
+            new Vector2(2.15f, -2.45f), new Vector2(-1.9f, -2.45f),
+            new Vector2(-.55f, 2.16f), new Vector2(-.55f, .96f)
+        };
+        spawner.workstationHighlightSizes = new[]
+        {
+            new Vector2(1.05f, 2.36f), new Vector2(1.05f, 2.36f),
+            new Vector2(.9f, 1.28f), new Vector2(.9f, 1.28f)
+        };
+        spawner.workstationHighlights = new LineRenderer[spawner.workstationHighlightCenters.Length];
         world.DispatchPoint = world.Point("Dispatch point", new Vector2(2.15f, -3.0f));
         var template = new GameObject("Customer template (inactive)");
         template.SetActive(false);
@@ -142,7 +171,7 @@ public class NamiWorld : MonoBehaviour
         customerCollider.isTrigger = true;
         NamiCharacterAnimation.Attach(template, "Blonde office Worker User", true);
         spawner.customerPrefab = customer;
-        spawner.intervalBetweenCustomers = 1.2f;
+        spawner.intervalBetweenCustomers = 2f;
         return world;
     }
 
@@ -178,7 +207,7 @@ public class NamiWorld : MonoBehaviour
         return point;
     }
 
-    private void StationLabel(string title, Vector2 position, float width, Color ink)
+    private TMP_Text StationLabel(string title, Vector2 position, float width, Color ink)
     {
         var sign = new GameObject(title + " sign", typeof(RectTransform), typeof(Canvas), typeof(Image));
         sign.transform.SetParent(transform, false);
@@ -191,6 +220,7 @@ public class NamiWorld : MonoBehaviour
         canvas.sortingOrder = 100;
         var backing = sign.GetComponent<Image>();
         backing.color = new Color(.035f, .055f, .1f, .94f);
+        backing.preserveAspect = true;
         backing.raycastTarget = false;
         var letters = new GameObject("Station name", typeof(RectTransform), typeof(TextMeshProUGUI));
         letters.transform.SetParent(sign.transform, false);
@@ -210,6 +240,14 @@ public class NamiWorld : MonoBehaviour
         text.raycastTarget = false;
         text.textWrappingMode = TextWrappingModes.NoWrap;
         text.overflowMode = TextOverflowModes.Overflow;
+        return text;
+    }
+
+    public void SetLanguage(bool indonesian)
+    {
+        if (springReadyText != null) springReadyText.text = indonesian ? "SIAP!" : "READY!";
+        if (tidalReadyText != null) tidalReadyText.text = indonesian ? "SIAP!" : "READY!";
+        if (discardLabel != null) discardLabel.text = indonesian ? "BUANG" : "DISCARD";
     }
 
     private GameObject StatusBadge(string label, Vector2 position)
@@ -225,6 +263,7 @@ public class NamiWorld : MonoBehaviour
         canvas.sortingOrder = 110;
         var background = badge.GetComponent<Image>();
         background.color = new Color(.12f, .65f, .28f, .98f);
+        background.preserveAspect = true;
         background.raycastTarget = false;
         var textObject = new GameObject("READY label", typeof(RectTransform), typeof(TextMeshProUGUI));
         textObject.transform.SetParent(badge.transform, false);
@@ -256,7 +295,7 @@ public class NamiWorld : MonoBehaviour
         var collider = station.AddComponent<BoxCollider2D>();
         collider.size = new Vector2(1.25f, .9f);
         collider.isTrigger = true;
-        StationLabel("DISCARD", position + Vector2.up * .52f, 100f, new Color(1f, .45f, .45f));
+        discardLabel = StationLabel("DISCARD", position + Vector2.up * .52f, 100f, new Color(1f, .45f, .45f));
     }
 
     private void ConfigureMachine(MachineController machine, string label, Vector2 position)
@@ -267,6 +306,34 @@ public class NamiWorld : MonoBehaviour
         if (collider == null) collider = machine.gameObject.AddComponent<BoxCollider2D>();
         collider.size = new Vector2(1.45f, .95f);
         collider.isTrigger = false;
+    }
+
+    private LineRenderer WorkstationHighlight(string label, Vector2 center, float width, float height)
+    {
+        var frame = new GameObject(label);
+        frame.transform.SetParent(transform, false);
+        var line = frame.AddComponent<LineRenderer>();
+        line.useWorldSpace = true;
+        line.positionCount = 5;
+        line.startWidth = .055f;
+        line.endWidth = .055f;
+        line.startColor = new Color(.22f, .95f, 1f, .98f);
+        line.endColor = new Color(.22f, .95f, 1f, .98f);
+        line.numCapVertices = 0;
+        line.sortingLayerName = "Default";
+        line.sortingOrder = 95;
+        Shader shader = Shader.Find("Sprites/Default");
+        if (shader != null) line.material = new Material(shader);
+        float halfWidth = width * .5f;
+        float halfHeight = height * .5f;
+        float z = -.15f;
+        line.SetPosition(0, new Vector3(center.x - halfWidth, center.y - halfHeight, z));
+        line.SetPosition(1, new Vector3(center.x - halfWidth, center.y + halfHeight, z));
+        line.SetPosition(2, new Vector3(center.x + halfWidth, center.y + halfHeight, z));
+        line.SetPosition(3, new Vector3(center.x + halfWidth, center.y - halfHeight, z));
+        line.SetPosition(4, new Vector3(center.x - halfWidth, center.y - halfHeight, z));
+        line.enabled = false;
+        return line;
     }
 
     private void Blocker(string label, float x, float y, float width, float height)

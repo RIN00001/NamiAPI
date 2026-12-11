@@ -42,6 +42,22 @@ public static class NamiLogicTests
             AssertEnding(resources, endings, 60, 80, 80, 0, 20, EndingType.WastedPotential);
 
             NamiCampaign.Configure(days);
+            for (int day = 1; day <= 7; day++)
+            {
+                Check(NamiCampaign.LocalizedBriefing(day, true) == NamiCampaign.Briefings[day - 1],
+                    "Indonesian briefing remains available for day " + day);
+                Check(NamiCampaign.LocalizedBriefing(day, false) != NamiCampaign.Briefings[day - 1],
+                    "English briefing is localized for day " + day);
+                Check(NamiCampaign.DialogueCount(day, true) == NamiCampaign.DialogueCount(day, false),
+                    "Both languages have complete dialogue for day " + day);
+                for (int line = 0; line < NamiCampaign.DialogueCount(day, true); line++)
+                    Check(NamiCampaign.LocalizedDialogue(day, line, true).text !=
+                        NamiCampaign.LocalizedDialogue(day, line, false).text,
+                        "Dialogue is translated for day " + day + ", line " + line);
+            }
+            foreach (EndingType ending in Enum.GetValues(typeof(EndingType)))
+                Check(endings.GetDescription(ending, false) != endings.GetDescription(ending, true),
+                    "Ending narrative is localized: " + ending);
             resources.ResetResources();
             int completed = 0, rejected = 0;
             for (int day = 1; day <= 7; day++)
@@ -59,10 +75,11 @@ public static class NamiLogicTests
                 }
                 if (day == 6)
                 {
-                    Check(NamiCampaign.LocalizedCustomerContext(prompts[3], false) == "Health clinic · urgent community aid",
-                        "Clinic prompt has a relevant English customer context");
-                    Check(NamiCampaign.LocalizedCustomerContext(prompts[3], true) == "Klinik kesehatan · bantuan warga mendesak",
-                        "Clinic prompt has a localized Indonesian customer context");
+                    Check(prompts[3].customerName == "Dewi", "Clinic prompt uses its named customer profile");
+                    Check(NamiCampaign.LocalizedCustomerContext(prompts[3], false) == "Nurse at the village clinic",
+                        "Clinic prompt has a specific English customer profession");
+                    Check(NamiCampaign.LocalizedCustomerContext(prompts[3], true) == "Perawat di klinik desa",
+                        "Clinic prompt has a localized customer profession");
                 }
                 if (day == 5)
                 {

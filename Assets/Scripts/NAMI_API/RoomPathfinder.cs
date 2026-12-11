@@ -91,6 +91,16 @@ public sealed class RoomPathfinder : MonoBehaviour
         return reversed.ToArray();
     }
 
+    public static Vector3[] WorkstationRoute(Vector3 destination)
+    {
+        if (destination.x >= 0f || destination.y <= 0f) return null;
+        return new[]
+        {
+            new Vector3(1f, 2.95f),
+            new Vector3(.2f, 2.95f)
+        };
+    }
+
     public Vector3[] FindPathThrough(Vector3 start, Vector3 destination, float radius, Transform mover,
         params Vector3[] waypoints)
     {

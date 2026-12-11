@@ -21,6 +21,9 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] public RoomPathfinder navigation;
 
     private PlayerMovement movement;
+    private CustomerController draggedCustomer;
+    private int dragPointerId = -1;
+    private Vector3 dragOffset;
 
     private void Awake()
     {
@@ -36,32 +39,89 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (game == null || !game.IsGameplayActive) return;
 #if ENABLE_INPUT_SYSTEM
-        if (TryReadPointer(out Vector2 screenPosition, out int pointerId))
-            TapScreen(screenPosition, pointerId);
+        bool touchHandled = false;
+        if (Touchscreen.current != null)
+        {
+            var touch = Touchscreen.current.primaryTouch;
+            bool down = touch.press.wasPressedThisFrame;
+            bool pressed = touch.press.isPressed;
+            bool up = touch.press.wasReleasedThisFrame;
+            if (down || pressed || up)
+            {
+                HandlePointer(touch.position.ReadValue(), touch.touchId.ReadValue(), down, pressed, up);
+                touchHandled = true;
+            }
+        }
+        if (!touchHandled && Pointer.current != null)
+        {
+            var pointer = Pointer.current;
+            bool down = pointer.press.wasPressedThisFrame;
+            bool pressed = pointer.press.isPressed;
+            bool up = pointer.press.wasReleasedThisFrame;
+            if (down || pressed || up)
+                HandlePointer(pointer.position.ReadValue(), -1, down, pressed, up);
+        }
 #elif ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetMouseButtonDown(0)) TapScreen(Input.mousePosition, -1);
+        if (Input.touchCount > 0)
+        {
+            Touch touch = Input.GetTouch(0);
+            HandlePointer(touch.position, touch.fingerId, touch.phase == TouchPhase.Began,
+                touch.phase == TouchPhase.Began || touch.phase == TouchPhase.Moved || touch.phase == TouchPhase.Stationary,
+                touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled);
+        }
+        else
+        {
+            bool down = Input.GetMouseButtonDown(0);
+            bool pressed = Input.GetMouseButton(0);
+            bool up = Input.GetMouseButtonUp(0);
+            if (down || pressed || up) HandlePointer(Input.mousePosition, -1, down, pressed, up);
+        }
 #endif
     }
 
-#if ENABLE_INPUT_SYSTEM
-    private static bool TryReadPointer(out Vector2 position, out int pointerId)
+    private void HandlePointer(Vector2 screenPosition, int pointerId, bool down, bool pressed, bool up)
     {
-        position = default;
-        pointerId = -1;
-        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
+        if (draggedCustomer != null)
         {
-            position = Touchscreen.current.primaryTouch.position.ReadValue();
-            pointerId = Touchscreen.current.primaryTouch.touchId.ReadValue();
-            return true;
+            if (pointerId != dragPointerId) return;
+            Vector3 dragWorld = PointerWorldPosition(screenPosition);
+            if (pressed && !up) draggedCustomer.MoveDuringWorkstationDrag(dragWorld + dragOffset);
+            if (up)
+            {
+                CustomerController customer = draggedCustomer;
+                customer.MoveDuringWorkstationDrag(dragWorld + dragOffset);
+                bool dropped = game.spawner.TryDropCustomerAt(customer, dragWorld);
+                if (!dropped) customer.CancelWorkstationDrag();
+                game.spawner.SetDropHighlights(false);
+                draggedCustomer = null;
+                dragPointerId = -1;
+                if (!dropped) ui?.ShowMessage("Drop the customer onto an available workstation.");
+            }
+            return;
         }
-        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
+
+        if (!down || EventSystemIsOverUI(screenPosition, pointerId) || worldCamera == null) return;
+        Vector3 worldPosition = PointerWorldPosition(screenPosition);
+        Collider2D hit = Physics2D.OverlapPoint(worldPosition, interactableLayers);
+        CustomerController arrivingCustomer = hit != null ? hit.GetComponentInParent<CustomerController>() : null;
+        if (arrivingCustomer != null && arrivingCustomer.BeginWorkstationDrag())
         {
-            position = Pointer.current.position.ReadValue();
-            return true;
+            draggedCustomer = arrivingCustomer;
+            dragPointerId = pointerId;
+            dragOffset = arrivingCustomer.transform.position - worldPosition;
+            game.spawner.SetDropHighlights(true, arrivingCustomer);
+            return;
         }
-        return false;
+        TapScreen(screenPosition, pointerId);
     }
-#endif
+
+    private Vector3 PointerWorldPosition(Vector2 screenPosition)
+    {
+        Vector3 world = worldCamera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y,
+            -worldCamera.transform.position.z));
+        world.z = 0f;
+        return world;
+    }
 
     private void TapScreen(Vector2 screenPosition, int pointerId)
     {
@@ -88,6 +148,11 @@ public class PlayerInteraction : MonoBehaviour
     public void QueueCustomer(CustomerController customer)
     {
         if (customer == null || !customer.CanInteract) return;
+        if (game != null && game.IsTutorialRun && prompts != null && prompts.State == PromptState.None)
+        {
+            ui?.ShowMessage("Tap the customer's order card on the CONVEYOR first.");
+            return;
+        }
         System.Action interact = () =>
         {
             if (prompts.State == PromptState.CarryingResult) prompts.TryDeliver(customer);
@@ -100,6 +165,7 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         Vector3 approach = customer.transform.position;
+        bool upperLeftWorkstation = customer.WorkstationIndex >= 2;
         bool rightLowerWorkstation = approach.x > 0f && approach.y < -1f;
         if (rightLowerWorkstation)
         {
@@ -107,7 +173,9 @@ public class PlayerInteraction : MonoBehaviour
             approach.y = LowerLaneY;
         }
         bool crossingToLowerWorkstation = rightLowerWorkstation && transform.position.y > .5f;
-        if (crossingToLowerWorkstation)
+        if (upperLeftWorkstation)
+            MoveSafelyTo(approach, .18f, interact, .45f, RoomPathfinder.WorkstationRoute(approach));
+        else if (crossingToLowerWorkstation)
             MoveSafelyTo(approach, .18f, interact, .45f,
                 new Vector3(CenterLaneX, UpperLaneY), new Vector3(CenterLaneX, LowerLaneY));
         else
@@ -128,6 +196,11 @@ public class PlayerInteraction : MonoBehaviour
 
     public void QueueDiscard()
     {
+        if (game != null && game.IsTutorialRun)
+        {
+            ui?.ShowMessage("Follow the highlighted tutorial step to finish this request.");
+            return;
+        }
         DiscardStation station = FindFirstObjectByType<DiscardStation>();
         if (station != null) MoveSafelyTo(station.transform.position, .18f, () => prompts.DiscardJob(), .8f);
         else prompts?.DiscardJob();

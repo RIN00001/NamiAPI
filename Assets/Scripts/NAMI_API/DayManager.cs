@@ -6,7 +6,7 @@ public class DaySchedule
 {
     [Range(1, 7)] public int dayNumber = 1;
     public PromptData[] prompts;
-    [Tooltip("Resources restored or changed when the shift STARTS.")]
+    [Tooltip("Resources restored or changed when this day's briefing opens.")]
     public int waterChange;
     public int happinessChange;
     public int socialChange;

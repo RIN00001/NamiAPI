@@ -12,11 +12,15 @@ public class CustomerController : MonoBehaviour
     [SerializeField] public float despawnDelay = 0.15f;
 
     public PromptData Prompt { get; private set; }
+    public int QueueNumber { get; private set; }
+    public int WorkstationIndex { get; private set; } = -1;
     public CustomerStatus Status { get; private set; }
     public float PatienceRemaining { get; private set; }
     public float PatienceTotal { get; private set; }
     public Vector2 MovementDirection { get; private set; }
-    public bool CanInteract => Status == CustomerStatus.Waiting || Status == CustomerStatus.BeingServed;
+    public bool CanInteract => Status == CustomerStatus.BeingServed ||
+        (Status == CustomerStatus.Waiting && WorkstationIndex >= 0);
+    public bool IsAtEntrance => WorkstationIndex < 0 && Status == CustomerStatus.Waiting;
     public Sprite Portrait => characterAnimation != null
         ? characterAnimation.Portrait
         : NamiWorld.CustomerPortraitFor(Prompt != null ? Prompt.customerName : "");
@@ -31,10 +35,15 @@ public class CustomerController : MonoBehaviour
     private UIManager ui;
     private NamiCharacterAnimation characterAnimation;
     private GameObject deliveryIndicator;
+    private bool workstationDragActive;
+    private Vector3 workstationDragStart;
 
-    public void Initialize(PromptData data, CustomerSpawner owner, float patienceMultiplier, Vector3 waitAt)
+    public void Initialize(PromptData data, CustomerSpawner owner, float patienceMultiplier, Vector3 waitAt,
+        int queueNumber = 1)
     {
         Prompt = data;
+        QueueNumber = Mathf.Max(1, queueNumber);
+        WorkstationIndex = -1;
         spawner = owner;
         waitingPosition = waitAt;
         navigation = owner != null ? owner.navigation : null;
@@ -42,12 +51,7 @@ public class CustomerController : MonoBehaviour
         PatienceTotal = PatienceRemaining;
         Status = (transform.position - waitingPosition).sqrMagnitude <= 0.01f
             ? CustomerStatus.Waiting : CustomerStatus.Arriving;
-        if (Status == CustomerStatus.Arriving && navigation != null)
-        {
-            arrivalPath = navigation.FindPath(transform.position, waitingPosition, .2f, transform);
-            if (arrivalPath == null)
-                Debug.LogError("Customer could not find a clear route from the entrance to its workstation seat.");
-        }
+        if (Status == CustomerStatus.Arriving) RebuildArrivalPath();
         prompts = FindFirstObjectByType<PromptManager>();
         resources = FindFirstObjectByType<ResourceManager>();
         ui = FindFirstObjectByType<UIManager>();
@@ -57,7 +61,7 @@ public class CustomerController : MonoBehaviour
 
     private void Update()
     {
-        if (Prompt == null || Status == CustomerStatus.Leaving) return;
+        if (Prompt == null || Status == CustomerStatus.Leaving || workstationDragActive) return;
         if (GameManager.Instance == null || !GameManager.Instance.IsGameplayActive) return;
         MovementDirection = Vector2.zero;
         if (Status == CustomerStatus.Arriving)
@@ -79,14 +83,76 @@ public class CustomerController : MonoBehaviour
             }
             return;
         }
-        // Unity timeScale pauses the customer's timer when game is paused.
+        // Patience starts only after the customer reaches an assigned workstation, then
+        // continues while their prompt is being processed.
+        if (WorkstationIndex < 0 ||
+            (Status != CustomerStatus.Waiting && Status != CustomerStatus.BeingServed)) return;
         PatienceRemaining -= Time.deltaTime;
         if (PatienceRemaining <= 0f) Timeout();
     }
 
     public void MarkAccepted()
     {
-        if (Status == CustomerStatus.Waiting) Status = CustomerStatus.BeingServed;
+        if (Status == CustomerStatus.Waiting && WorkstationIndex >= 0)
+            Status = CustomerStatus.BeingServed;
+    }
+
+    public bool BeginWorkstationDrag()
+    {
+        if (!IsAtEntrance || workstationDragActive || spawner == null) return false;
+        workstationDragActive = true;
+        workstationDragStart = transform.position;
+        return true;
+    }
+
+    public void MoveDuringWorkstationDrag(Vector3 position)
+    {
+        if (!workstationDragActive) return;
+        position.z = transform.position.z;
+        transform.position = position;
+        MovementDirection = Vector2.zero;
+    }
+
+    public bool TrySetWorkstation(int index, Transform seat)
+    {
+        if (seat == null || navigation == null || !workstationDragActive) return false;
+        Vector3[] waypoints = RoomPathfinder.WorkstationRoute(seat.position);
+        Vector3[] newPath = navigation.FindPathThrough(transform.position, seat.position, .2f, transform, waypoints);
+        if (newPath == null)
+        {
+            transform.position = workstationDragStart;
+            newPath = navigation.FindPathThrough(transform.position, seat.position, .2f, transform, waypoints);
+        }
+        if (newPath == null) return false;
+        WorkstationIndex = index;
+        waitingPosition = seat.position;
+        arrivalPath = newPath;
+        arrivalPathIndex = 0;
+        Status = CustomerStatus.Arriving;
+        workstationDragActive = false;
+        return true;
+    }
+
+    public void CancelWorkstationDrag()
+    {
+        if (!workstationDragActive) return;
+        transform.position = workstationDragStart;
+        workstationDragActive = false;
+        RebuildArrivalPath();
+    }
+
+    private void RebuildArrivalPath()
+    {
+        if (navigation == null)
+        {
+            arrivalPath = null;
+            arrivalPathIndex = 0;
+            return;
+        }
+        arrivalPath = navigation.FindPath(transform.position, waitingPosition, .2f, transform);
+        arrivalPathIndex = 0;
+        if (arrivalPath == null)
+            Debug.LogError("Customer could not find a clear route from the entrance to its workstation seat.");
     }
 
     public void SetDeliveryIndicator(bool visible)
@@ -96,7 +162,7 @@ public class CustomerController : MonoBehaviour
             if (deliveryIndicator != null) return;
             var indicator = new GameObject("DELIVER! indicator", typeof(RectTransform), typeof(Canvas), typeof(Image));
             indicator.transform.SetParent(transform, false);
-            indicator.transform.localPosition = Vector3.up * 1.55f;
+            indicator.transform.localPosition = Vector3.up * 1.1f;
             indicator.transform.localScale = Vector3.one * .01f;
             var rect = indicator.GetComponent<RectTransform>();
             rect.sizeDelta = new Vector2(150f, 32f);
@@ -105,6 +171,7 @@ public class CustomerController : MonoBehaviour
             canvas.sortingOrder = 100;
             var background = indicator.GetComponent<Image>();
             background.color = new Color(.95f, .78f, .12f, .96f);
+            background.preserveAspect = true;
             background.raycastTarget = false;
             var labelObject = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
             labelObject.transform.SetParent(indicator.transform, false);
@@ -115,7 +182,7 @@ public class CustomerController : MonoBehaviour
             labelRect.offsetMax = Vector2.zero;
             var label = labelObject.GetComponent<TextMeshProUGUI>();
             label.font = NamiWorld.PixelTMPFont;
-            label.text = "DELIVER!";
+            label.text = ui != null && ui.UseIndonesian ? "ANTARKAN!" : "DELIVER!";
             label.fontSize = 18;
             label.fontStyle = FontStyles.Bold;
             label.characterSpacing = 5f;
@@ -137,7 +204,7 @@ public class CustomerController : MonoBehaviour
         if (Status == CustomerStatus.Leaving) return;
         Status = CustomerStatus.Leaving;
         ui?.ShowReaction(satisfied ? "Customer satisfied!" : "Customer disappointed with the result.",
-            Portrait, waterCost, happinessChange, socialChange, isJunkPrompt);
+            Portrait, waterCost, happinessChange, socialChange, isJunkPrompt, Prompt);
         spawner?.NotifyCustomerFinished(this, CustomerOutcome.Completed);
         Destroy(gameObject, despawnDelay);
     }

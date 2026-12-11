@@ -27,7 +27,7 @@ public static class NamiCampaign
         {
             "Turn these biology notes into a one-page revision sheet, keeping the key terms and examples.",
             "Draft a practical planting plan for the neighborhood garden using the residents' tools and available sunlight.",
-            "Draft a throwaway social-media status about lunch; it gives no useful information to anyone.",
+            "Draft a throwaway social media status about lunch; it gives no useful information to anyone.",
             "Explain this research paper's findings and limitations in plain language for a community meeting."
         },
         {
@@ -153,15 +153,29 @@ public static class NamiCampaign
     public static string LocalizedPromptDescription(PromptData prompt, bool indonesian)
     {
         if (prompt == null) return "";
-        return indonesian && TryGetPromptIndex(prompt, out int day, out int request)
+        string description = indonesian && TryGetPromptIndex(prompt, out int day, out int request)
             ? PromptDescriptionsIndonesian[day, request] : prompt.description;
+        return FixPromptSpacing(description);
+    }
+
+    static string FixPromptSpacing(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+        return text.Replace("socialmedia", "social media")
+            .Replace("Socialmedia", "Social media")
+            .Replace("usefulinformation", "useful information")
+            .Replace("Usefulinformation", "Useful information");
     }
 
     public static string LocalizedCustomerContext(PromptData prompt, bool indonesian)
     {
         if (prompt == null) return indonesian ? "Warga · permintaan khusus" : "Community member · specific request";
         if (TryGetPromptIndex(prompt, out int day, out int request))
+        {
+            if (day == 5 && request == 3)
+                return indonesian ? "Perawat di klinik desa" : "Nurse at the village clinic";
             return indonesian ? CustomerContextsIndonesian[day, request] : CustomerContextsEnglish[day, request];
+        }
 
         string identity = (prompt.customerName ?? "") + " " + (prompt.title ?? "");
         if (identity.IndexOf("clinic", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -194,6 +208,12 @@ public static class NamiCampaign
         "Masa depan seperti apa yang akan kamu tinggalkan?"
     };
 
+    static readonly string[] HeadlinesEnglish = {
+        "Every answer comes at a cost.", "Convenience is not free.", "Put real needs first.",
+        "The river is beginning to dry up.", "Efficiency is a responsibility.", "One reservoir for everyone.",
+        "What kind of future will you leave behind?"
+    };
+
     public static readonly string[] Briefings = {
         "Baca setiap permintaan, pilih mesin yang sesuai, lalu antarkan hasilnya. SPRING menghemat air; TIDAL menangani pekerjaan sulit.",
         "Pergantian hari menambah 30 unit air hingga maksimum 100. Perhatikan kebutuhan pengguna dan biaya setiap jawaban.",
@@ -203,6 +223,28 @@ public static class NamiCampaign
         "Cadangan air kritis. Kartu klinik adalah prioritas: dampak sosialnya jauh lebih besar daripada permintaan main-main.",
         "Shift terakhir. Lindungi reservoir, bantu pengguna, dan tentukan masa depan yang akan kamu ciptakan."
     };
+
+    static readonly string[] BriefingsEnglish = {
+        "Read each request, choose the right machine, then deliver the result. SPRING saves water; TIDAL handles tougher jobs.",
+        "Each new day restores 30 water, up to a maximum of 100. Consider what users need and the cost of every answer.",
+        "Today's requests mix community needs with trivial distractions. Think about the impact before spending water.",
+        "Pressure is rising. Every machine spends water immediately, so choose quality and speed wisely.",
+        "Important needs are getting mixed with empty entertainment. Spend resources on requests that genuinely help.",
+        "Water reserves are critical. The clinic card is a priority: its social impact far outweighs frivolous requests.",
+        "The final shift. Protect the reservoir, help people, and decide what kind of future you will create."
+    };
+
+    public static string LocalizedHeadline(int day, bool indonesian)
+    {
+        int index = Mathf.Clamp(day - 1, 0, 6);
+        return indonesian ? Headlines[index] : HeadlinesEnglish[index];
+    }
+
+    public static string LocalizedBriefing(int day, bool indonesian)
+    {
+        int index = Mathf.Clamp(day - 1, 0, 6);
+        return indonesian ? Briefings[index] : BriefingsEnglish[index];
+    }
 
     public static readonly DialogueLine[][] Dialogues = {
         new [] {
@@ -248,6 +290,64 @@ public static class NamiCampaign
         }
     };
 
+    static readonly DialogueLine[][] DialoguesEnglish = {
+        new [] {
+            new DialogueLine("Nami", "Hello! I'm Nami, an API built to process your prompts. It's nice to meet you!"),
+            new DialogueLine("Boss", "Good morning, Nami. Today, the public gateway officially opens. Your job is simple: pick up cards from the conveyor, run them through the Spring or Tidal machine, and keep users happy."),
+            new DialogueLine("Nami", "Understood, Boss. But... the panel on the right shows the actual river outside the facility, doesn't it? Why does the water gauge drop whenever a machine runs?"),
+            new DialogueLine("Boss", "Oh, that's just the standard server-cooling system. Don't worry about it. We have plenty of water. Just focus on speed and user satisfaction!")
+        },
+        new [] {
+            new DialogueLine("System", "[DAY 02 LOG]: Request traffic is up 140%. Conveyor belt online."),
+            new DialogueLine("Nami", "Requests are arriving faster than yesterday. Many users are asking for Tidal even when their questions are very simple..."),
+            new DialogueLine("Nami", "Wait. This user wants me to write, 'I've arrived outside your house' for a message to their sibling? They started our cooling servers for a five-word sentence?")
+        },
+        new [] {
+            new DialogueLine("Nami", "This is strange. Fewer people seem to be thinking for themselves today. Someone asked me to guess whether they should drink water, and someone else asked me to make up an excuse to skip work."),
+            new DialogueLine("Nami", "Whenever Tidal runs, I can see the shoreline outside recede by a few centimeters. Is a joke really worth all that evaporating river water?")
+        },
+        new [] {
+            new DialogueLine("Boss", "Nami, can you explain why you rejected most of yesterday's incoming requests? We've received a lot of complaints."),
+            new DialogueLine("Nami", "I screened them, Boss. Most were just small talk and empty entertainment. If we processed everything, our water reserves would keep shrinking."),
+            new DialogueLine("Boss", "Listen carefully, Nami. You're an API, not a moral teacher. If a user wants a poem about their shoes, your job is to process it! Lower user happiness means a worse reputation."),
+            new DialogueLine("Nami", "But look out the window, Boss. The river in the valley is receding. If the water runs out, every server here will shut down too."),
+            new DialogueLine("Boss", "That's next month's infrastructure team's problem. Today, your job is to make sure there are no more customer complaints. Understood?")
+        },
+        new [] {
+            new DialogueLine("System", "[ENVIRONMENTAL ALERT]: Cooling water is below the optimal threshold."),
+            new DialogueLine("Nami", "Boss said it wasn't my concern... but the water outside has turned murky. The fish along the riverbank have disappeared."),
+            new DialogueLine("Nami", "On the conveyor, important community requests are starting to mix with careless ones. I have to choose very carefully today.")
+        },
+        new [] {
+            new DialogueLine("System", "[LOW WATER!]: Reserves are critical. Strictly prioritize computing resources."),
+            new DialogueLine("Nami", "We're almost out of water... and the conveyor queue is still full. Look at card number four—the request from the health clinic!"),
+            new DialogueLine("Nami", "If I waste our last water on frivolous requests today, the clinic won't be able to print its flood-warning flyers in time!"),
+            new DialogueLine("Boss (Intercom)", "Nami! Request traffic is peaking! Don't you dare discard another card. Process every prompt in the queue!"),
+            new DialogueLine("Nami", "I'm sorry, Boss. This time, I won't let the river die just to indulge human laziness.")
+        },
+        new [] {
+            new DialogueLine("System", "[SHIFT 07 / 07]: Final evaluation cycle started. All indicators will be locked at shift end."),
+            new DialogueLine("Boss", "This is the deciding day, Nami. The board will review tonight's final report: user satisfaction, social impact, and the facility's remaining water reserves."),
+            new DialogueLine("Nami", "For seven days, I've stood before this AI. I've seen how powerful it can be when it helps a clinic save lives—and how harmful it can be when used without thought."),
+            new DialogueLine("Nami", "One last shift. Let's show that true intelligence isn't about how many answers we produce, but how wisely we protect the world that sustains us."),
+            new DialogueLine("System", "[SHIFT COMPLETE]: Calculating the impact of seven operating days... Evaluating Water, User Happiness, and Social Progress...")
+        }
+    };
+
+    public static int DialogueCount(int day, bool indonesian)
+    {
+        DialogueLine[][] localized = indonesian ? Dialogues : DialoguesEnglish;
+        return localized[Mathf.Clamp(day - 1, 0, localized.Length - 1)].Length;
+    }
+
+    public static DialogueLine LocalizedDialogue(int day, int line, bool indonesian)
+    {
+        DialogueLine[][] localized = indonesian ? Dialogues : DialoguesEnglish;
+        int dayIndex = Mathf.Clamp(day - 1, 0, localized.Length - 1);
+        DialogueLine[] lines = localized[dayIndex];
+        return lines[Mathf.Clamp(line, 0, lines.Length - 1)];
+    }
+
     public static void Configure(DayManager days)
     {
         days.maxDays = 7;
@@ -266,7 +366,7 @@ public static class NamiCampaign
                 prompt.promptId = "D" + (d + 1) + "P" + (p + 1);
                 prompt.title = PromptTitles[d, p];
                 bool clinicPrompt = d == 5 && p == 3;
-                prompt.customerName = clinicPrompt ? "Klinik Kesehatan" : CustomerNames[(d + p) % CustomerNames.Length];
+                prompt.customerName = clinicPrompt ? "Dewi" : CustomerNames[(d + p) % CustomerNames.Length];
                 prompt.isJunkPrompt = clinicPrompt ? false : junk;
                 prompt.requiredQuality = clinicPrompt ? 90 : demanding ? 90 : junk ? 20 : 60;
                 prompt.patienceSeconds = demanding ? 85f : 70f;
@@ -301,7 +401,7 @@ public static class NamiCampaign
                 prompt.description = PromptDescriptions[day, index];
                 bool clinicPrompt = day == 5 && index == 3;
                 prompt.customerName = clinicPrompt
-                    ? "Klinik Kesehatan" : CustomerNames[(day + index) % CustomerNames.Length];
+                    ? "Dewi" : CustomerNames[(day + index) % CustomerNames.Length];
                 if (day == 5 && index == 0)
                 {
                     prompt.isJunkPrompt = false;

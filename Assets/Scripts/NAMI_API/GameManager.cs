@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public enum GamePhase { MainMenu, Briefing, Playing, ShiftSummary, Ending }
+public enum GamePhase { MainMenu, VisualNovel, Briefing, Playing, ShiftSummary, Ending }
 
 /// <summary>Coordinates the entire seven-day run. Uses one Gameplay Scene for simplicity.</summary>
 public class GameManager : MonoBehaviour
@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
     public EndingType CurrentEnding { get; private set; }
     public bool IsPaused { get; private set; }
     public bool IsGameplayActive => Phase == GamePhase.Playing && !IsPaused;
+    public bool IsTutorialRun { get; private set; }
     public int PromptsAccepted { get; private set; }
     public int PromptsRejected { get; private set; }
     public int PromptsCompleted { get; private set; }
@@ -31,6 +32,8 @@ public class GameManager : MonoBehaviour
     public int CurrentDay => days != null ? days.CurrentDay : 1;
     public bool HasSave => saves != null && saves.HasSave;
     public ResourceManager Resources => resources;
+    public float ShiftElapsedSeconds => shiftElapsedSeconds;
+    public float ShiftDurationSeconds => Mathf.Max(1f, shiftDurationSeconds);
     public string ShiftClock
     {
         get
@@ -86,13 +89,14 @@ public class GameManager : MonoBehaviour
     {
         if (!ManagersReady()) return;
         StopAllCoroutines();
-        IsPaused = false; Time.timeScale = 1f; finishingShift = false;
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false; IsTutorialRun = false;
         prompts.ResetJob(); spawner.StopAndClear();
         resources.ResetResources();
         PromptsAccepted = PromptsRejected = PromptsCompleted = CustomersTimedOut = 0;
+        shiftElapsedSeconds = 0f;
         days.SetDay(1);
         saves.DeleteSave();
-        SetPhase(GamePhase.Briefing);
+        SetPhase(GamePhase.VisualNovel);
         environment?.Refresh();
     }
 
@@ -105,7 +109,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         StopAllCoroutines();
-        IsPaused = false; Time.timeScale = 1f; finishingShift = false;
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false; IsTutorialRun = false;
         prompts.ResetJob(); spawner.StopAndClear();
         resources.Restore(data.resources);
         days.SetDay(data.nextDay);
@@ -113,8 +117,45 @@ public class GameManager : MonoBehaviour
         PromptsRejected = data.promptsRejected;
         PromptsCompleted = data.promptsCompleted;
         CustomersTimedOut = data.customersTimedOut;
-        SetPhase(GamePhase.Briefing);
+        SetPhase(GamePhase.VisualNovel);
         environment?.Refresh();
+    }
+
+    public void OpenBriefing()
+    {
+        if (Phase != GamePhase.VisualNovel || !ManagersReady()) return;
+        days.ApplyDayStart(resources);
+        SetPhase(GamePhase.Briefing);
+    }
+
+    public bool StartTutorialRun()
+    {
+        if (!ManagersReady()) return false;
+        StopAllCoroutines();
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false; IsTutorialRun = true;
+        prompts.ResetJob(); spawner.StopAndClear();
+        resources.ResetResources();
+        PromptsAccepted = PromptsRejected = PromptsCompleted = CustomersTimedOut = 0;
+        days.SetDay(1);
+        days.ApplyDayStart(resources);
+        shiftElapsedSeconds = 0f;
+        environment?.Refresh();
+        SetPhase(GamePhase.Playing);
+        SnapshotShiftStart();
+        PromptData[] dayPrompts = days.PromptsForCurrentDay();
+        spawner.BeginDay(dayPrompts != null && dayPrompts.Length > 0
+            ? new[] { dayPrompts[0] } : Array.Empty<PromptData>(), days.PatienceMultiplier);
+        return true;
+    }
+
+    public void EndTutorialRun()
+    {
+        if (!IsTutorialRun) return;
+        StopAllCoroutines();
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false; IsTutorialRun = false;
+        prompts?.ResetJob(); spawner?.StopAndClear();
+        environment?.Refresh();
+        SetPhase(GamePhase.MainMenu);
     }
 
     public void StartShift()
@@ -122,8 +163,6 @@ public class GameManager : MonoBehaviour
         if (Phase != GamePhase.Briefing || !ManagersReady()) return;
         shiftElapsedSeconds = 0f;
         SetPhase(GamePhase.Playing);
-        days.ApplyDayStart(resources);
-        if (Phase != GamePhase.Playing) return; // Drought may have fired during day start.
         SnapshotShiftStart();
         spawner.BeginDay(days.PromptsForCurrentDay(), days.PatienceMultiplier);
     }
@@ -135,7 +174,7 @@ public class GameManager : MonoBehaviour
         IsPaused = false; Time.timeScale = 1f; finishingShift = false;
         prompts.ResetJob(); spawner.StopAndClear();
         // A summary may have saved the NEXT day; invalidate it while replaying this day.
-        saves?.DeleteSave();
+        if (!IsTutorialRun) saves?.DeleteSave();
         resources.Restore(shiftStartStats);
         shiftElapsedSeconds = 0f;
         PromptsAccepted = shiftStartAccepted;
@@ -143,7 +182,9 @@ public class GameManager : MonoBehaviour
         PromptsCompleted = shiftStartCompleted;
         CustomersTimedOut = shiftStartTimedOut;
         SetPhase(GamePhase.Playing);
-        spawner.BeginDay(days.PromptsForCurrentDay(), days.PatienceMultiplier);
+        PromptData[] shiftPrompts = days.PromptsForCurrentDay();
+        spawner.BeginDay(IsTutorialRun && shiftPrompts != null && shiftPrompts.Length > 0
+            ? new[] { shiftPrompts[0] } : shiftPrompts, days.PatienceMultiplier);
     }
 
     public void RegisterPromptAccepted() { PromptsAccepted++; ui?.Refresh(); }
@@ -162,7 +203,7 @@ public class GameManager : MonoBehaviour
 
     public void CheckShiftComplete()
     {
-        if (Phase != GamePhase.Playing || finishingShift || spawner == null || !spawner.IsDayComplete) return;
+        if (Phase != GamePhase.Playing || IsTutorialRun || finishingShift || spawner == null || !spawner.IsDayComplete) return;
         finishingShift = true;
         StartCoroutine(FinishAfterReaction());
     }
@@ -170,7 +211,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator FinishAfterReaction()
     {
         yield return new WaitForSeconds(1f);
-        if (Phase != GamePhase.Playing) yield break;
+        if (Phase != GamePhase.Playing || IsTutorialRun) yield break;
         SetPhase(GamePhase.ShiftSummary);
         if (!days.IsLastDay && saves != null)
         {
@@ -196,7 +237,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         days.MoveToNextDay();
-        SetPhase(GamePhase.Briefing);
+        SetPhase(GamePhase.VisualNovel);
     }
 
     private void HandleStatsChanged(ResourceSnapshot stats)
@@ -233,7 +274,7 @@ public class GameManager : MonoBehaviour
     public void BackToMainMenu()
     {
         StopAllCoroutines();
-        IsPaused = false; Time.timeScale = 1f; finishingShift = false;
+        IsPaused = false; Time.timeScale = 1f; finishingShift = false; IsTutorialRun = false;
         prompts?.ResetJob(); spawner?.StopAndClear();
         SetPhase(GamePhase.MainMenu);
     }
