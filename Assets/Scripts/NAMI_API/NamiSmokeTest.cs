@@ -15,7 +15,10 @@ public sealed class NamiSmokeTest : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()
     {
-        if (Array.IndexOf(Environment.GetCommandLineArgs(), "--nami-smoke-test") < 0) return;
+        bool smoke = Array.IndexOf(Environment.GetCommandLineArgs(), "--nami-smoke-test") >= 0;
+        bool showcase = Array.IndexOf(Environment.GetCommandLineArgs(), "--nami-showcase") >= 0;
+        if (!smoke && !showcase) return;
+        Application.runInBackground = true;
         var driver = new GameObject("NAMI automated playthrough");
         DontDestroyOnLoad(driver);
         driver.AddComponent<NamiSmokeTest>();
@@ -23,7 +26,7 @@ public sealed class NamiSmokeTest : MonoBehaviour
 
     private IEnumerator Start()
     {
-        var test = Run();
+        var test = Array.IndexOf(Environment.GetCommandLineArgs(), "--nami-showcase") >= 0 ? Showcase() : Run();
         while (true)
         {
             bool next;
@@ -59,13 +62,13 @@ public sealed class NamiSmokeTest : MonoBehaviour
             yield return null;
             yield return null;
         }
-        var game = FindFirstObjectByType<GameManager>();
-        var prompts = FindFirstObjectByType<PromptManager>();
-        var days = FindFirstObjectByType<DayManager>();
-        var spawner = FindFirstObjectByType<CustomerSpawner>();
-        var resources = FindFirstObjectByType<ResourceManager>();
-        saves = FindFirstObjectByType<SaveManager>();
-        var machines = FindObjectsByType<MachineController>(FindObjectsSortMode.None);
+        var game = FindAnyObjectByType<GameManager>();
+        var prompts = FindAnyObjectByType<PromptManager>();
+        var days = FindAnyObjectByType<DayManager>();
+        var spawner = FindAnyObjectByType<CustomerSpawner>();
+        var resources = FindAnyObjectByType<ResourceManager>();
+        saves = FindAnyObjectByType<SaveManager>();
+        var machines = FindObjectsByType<MachineController>();
         Check(game != null && prompts != null && days != null && spawner != null && resources != null && saves != null,
             "All gameplay systems loaded");
         Check(machines.Length == 2, "Both machines loaded");
@@ -100,8 +103,12 @@ public sealed class NamiSmokeTest : MonoBehaviour
             yield return null;
             yield return null;
         }
-        bool testedPauseAndRestart = false;
+        bool testedPauseAndRestart = false, testedRedo = false, testedParallel = false;
         int expectedCompleted = 0, expectedRejected = 0;
+        player = prompts.player;
+        interaction = player.GetComponent<PlayerInteraction>();
+        Check(interaction != null, "Player has tap-to-interact control");
+        foreach (var machine in machines) if (machine.Type == MachineType.Spring) spring = machine; else tidal = machine;
         for (int day = 1; day <= 7; day++)
         {
             Check(game.CurrentDay == day && game.Phase == GamePhase.VisualNovel, "Visual novel sequence day " + day);
@@ -120,15 +127,21 @@ public sealed class NamiSmokeTest : MonoBehaviour
             Check(game.IsGameplayActive, "Shift starts");
             Check(resources.Water == briefingWater, "Starting a shift does not consume water before a machine is used");
             var schedule = days.PromptsForCurrentDay();
-            for (int request = 0; request < schedule.Length; request++)
+            int handled = 0;
+            while (handled < schedule.Length)
             {
-                float deadline = Time.realtimeSinceStartup + 8f;
-                while (spawner.FirstCustomerAtEntrance == null)
+                if (day == 2 && !testedParallel)
                 {
-                    Check(Time.realtimeSinceStartup < deadline && game.Phase == GamePhase.Playing, "Customer arrives in time");
-                    yield return null;
+                    yield return ParallelJobs(game, spawner, prompts, resources);
+                    testedParallel = true;
+                    game.RestartShift();
+                    Check(prompts.Jobs.Count == 0 && spring.State == MachineState.Idle && tidal.State == MachineState.Idle,
+                        "Restart after parallel work clears every job and machine");
+                    handled = 0;
+                    continue;
                 }
-                var customer = spawner.FirstCustomerAtEntrance;
+                CustomerController customer = null;
+                yield return NextSeatedCustomer(spawner, handled, c => customer = c);
                 if (capture && !requestCaptured)
                 {
                     yield return null;
@@ -137,28 +150,8 @@ public sealed class NamiSmokeTest : MonoBehaviour
                     yield return null;
                     yield return null;
                 }
-                bool seated = false;
-                int workstationIndex = request % spawner.workstationDropPoints.Length;
-                if (customer.BeginWorkstationDrag())
-                {
-                    Transform dropPoint = spawner.workstationDropPoints[workstationIndex];
-                    if (dropPoint != null)
-                    {
-                        customer.MoveDuringWorkstationDrag(dropPoint.position);
-                        seated = spawner.TryDropCustomerAt(customer, dropPoint.position);
-                    }
-                    if (!seated) customer.CancelWorkstationDrag();
-                }
-                Check(seated && customer.WorkstationIndex == workstationIndex,
-                    "Customer can reach workstation " + workstationIndex);
-                deadline = Time.realtimeSinceStartup + 3f;
-                while (customer.Status != CustomerStatus.Waiting)
-                {
-                    Check(Time.realtimeSinceStartup < deadline && game.IsGameplayActive, "Customer reaches the assigned workstation");
-                    yield return null;
-                }
                 Check(prompts.TryOffer(customer), "Customer request opens");
-                Check(!prompts.TryOffer(customer), "Second request blocked while holding a request");
+                Check(!prompts.TryOffer(customer), "The same request cannot be opened twice");
                 if (capture && !requestCaptured)
                 {
                     yield return null;
@@ -172,6 +165,7 @@ public sealed class NamiSmokeTest : MonoBehaviour
                 {
                     Check(prompts.RejectPrompt() && prompts.State == PromptState.None, "Wasteful request rejected");
                     expectedRejected++;
+                    handled++;
                     continue;
                 }
 
@@ -183,65 +177,43 @@ public sealed class NamiSmokeTest : MonoBehaviour
                     yield return new WaitForSecondsRealtime(.18f);
                     Check(Mathf.Abs(customer.PatienceRemaining - patience) < .001f, "Pause freezes customer patience");
                     game.Resume();
-                }
-
-                Check(prompts.AcceptPrompt(), "Request accepted");
-                MachineController selected = null;
-                foreach (var machine in machines)
-                    if (machine.OutputQuality >= customer.Prompt.requiredQuality &&
-                        (selected == null || machine.WaterCost < selected.WaterCost)) selected = machine;
-                Check(selected != null, "A suitable machine exists");
-                int waterBefore = resources.Water;
-                Check(prompts.TryStartProcessing(selected), "Machine starts");
-                Check(resources.Water == waterBefore - selected.WaterCost, "Water charged exactly once");
-                Check(!prompts.TryStartProcessing(selected) && resources.Water == waterBefore - selected.WaterCost,
-                    "Duplicate machine use does not charge twice");
-                if (!testedPauseAndRestart)
-                {
-                    float machineTime = selected.SecondsRemaining;
+                    Check(prompts.AcceptPrompt(PromptStyle.Clear, spring) != null, "Request accepted with a clear prompt");
+                    int waterBefore = resources.Water;
+                    Check(prompts.TryStartProcessing(spring), "Machine starts");
+                    Check(resources.Water == waterBefore - spring.WaterCost, "Water charged exactly once");
+                    Check(!prompts.TryStartProcessing(spring) && resources.Water == waterBefore - spring.WaterCost,
+                        "Duplicate machine use does not charge twice");
+                    float machineTime = spring.SecondsRemaining;
                     game.Pause();
                     yield return new WaitForSecondsRealtime(.18f);
-                    Check(Mathf.Abs(machineTime - selected.SecondsRemaining) < .001f, "Pause freezes machine processing");
+                    Check(Mathf.Abs(machineTime - spring.SecondsRemaining) < .001f, "Pause freezes machine processing");
                     game.Resume();
                     game.RestartShift();
-                    Check(prompts.State == PromptState.None && selected.State == MachineState.Idle &&
+                    Check(prompts.State == PromptState.None && spring.State == MachineState.Idle &&
                         resources.Water == game.ShiftStartStats.water && game.PromptsAccepted == 0,
                         "Restart cancels work and restores shift resources/counters");
                     testedPauseAndRestart = true;
-                    request--;
+                    handled = 0;
                     continue;
                 }
-                deadline = Time.realtimeSinceStartup + 3f;
-                while (prompts.State != PromptState.ReadyAtMachine)
+
+                MachineController best = PromptCraft.IsComplex(customer.Prompt) ? tidal : spring;
+                if (!testedRedo)
                 {
-                    Check(Time.realtimeSinceStartup < deadline && game.IsGameplayActive, "Processing reaches ready state");
-                    yield return null;
+                    // A vague prompt on SPRING misses the mark: the customer stays and asks for a redo.
+                    yield return Serve(prompts, customer, PromptStyle.Vague, spring, false, resources);
+                    Check(!customer.IsLeaving && customer.NeedsRetry && customer.Attempts == 1 && prompts.ShiftStats.redos == 1,
+                        "A vague prompt misses and the customer asks for a redo");
+                    Check(prompts.TryOffer(customer), "The redo request can be reopened");
+                    testedRedo = true;
                 }
-                Check(prompts.TryCollectResult(selected) && prompts.State == PromptState.CarryingResult, "Result collected");
-                if (prompts.dispatchPoint != null)
-                {
-                    Check(prompts.player != null, "Dispatch has player reference");
-                    prompts.player.position = prompts.dispatchPoint.position + Vector3.up * (prompts.deliveryRadius + 2f);
-                    Check(!prompts.TryDeliver(customer) && prompts.State == PromptState.CarryingResult,
-                        "Delivery rejects an out-of-range player");
-                    prompts.player.position = prompts.dispatchPoint.position;
-                    var body = prompts.player.GetComponent<Rigidbody2D>();
-                    if (body != null) { body.position = prompts.dispatchPoint.position; body.linearVelocity = Vector2.zero; }
-                }
-                var interaction = prompts.player.GetComponent<PlayerInteraction>();
-                Check(interaction != null, "Player has tap-to-interact control");
-                interaction.QueueCustomer(customer);
-                float deliveryDeadline = Time.realtimeSinceStartup + 2f;
-                while (prompts.State != PromptState.None)
-                {
-                    Check(Time.realtimeSinceStartup < deliveryDeadline && game.IsGameplayActive,
-                        "Tap interaction reaches the customer and delivers");
-                    yield return null;
-                }
-                Check(prompts.State == PromptState.None, "Tap interaction delivers at dispatch");
+                else Check(prompts.TryOffer(customer) || prompts.OfferedCustomer == customer, "Request stays open for a decision");
+                yield return Serve(prompts, customer, PromptStyle.Clear, best, true, resources);
+                Check(customer == null || customer.IsLeaving, "A clear prompt on the right machine satisfies the customer");
                 expectedCompleted++;
+                handled++;
             }
-            float summaryDeadline = Time.realtimeSinceStartup + 4f;
+            float summaryDeadline = Time.realtimeSinceStartup + 5f;
             while (game.Phase != GamePhase.ShiftSummary)
             {
                 Check(Time.realtimeSinceStartup < summaryDeadline && game.Phase == GamePhase.Playing, "Shift reaches summary");
@@ -272,6 +244,211 @@ public sealed class NamiSmokeTest : MonoBehaviour
             yield return null;
             yield return new WaitForSecondsRealtime(.3f);
         }
+    }
+
+    private Transform player;
+    private PlayerInteraction interaction;
+    private MachineController spring, tidal;
+
+    /// <summary>Real-time play with real walking and two parallel jobs, captured at calm moments (--nami-showcase).</summary>
+    private IEnumerator Showcase()
+    {
+        yield return null;
+        yield return null;
+        Directory.CreateDirectory(Path.Combine(Environment.CurrentDirectory, "Logs"));
+        var game = FindAnyObjectByType<GameManager>();
+        var prompts = FindAnyObjectByType<PromptManager>();
+        var spawner = FindAnyObjectByType<CustomerSpawner>();
+        saves = FindAnyObjectByType<SaveManager>();
+        originalFilename = saves.filename;
+        saves.filename = "nami_showcase_" + Guid.NewGuid().ToString("N") + ".json";
+        foreach (var machine in FindObjectsByType<MachineController>()) if (machine.Type == MachineType.Spring) spring = machine; else tidal = machine;
+        player = prompts.player;
+        interaction = player.GetComponent<PlayerInteraction>();
+        PlayerPrefs.SetInt("NamiTutorialComplete", 1);
+        typeof(UIManager).GetMethod("FinishTutorial", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+            ?.Invoke(game.ui, null);
+        yield return new WaitForSecondsRealtime(1f);
+        Capture("Showcase-0-Menu");
+        yield return null;
+        yield return null;
+        game.NewRun();
+        yield return new WaitForSecondsRealtime(1.2f);
+        Capture("Showcase-1-Story");
+        yield return null;
+        yield return null;
+        game.OpenBriefing();
+        yield return new WaitForSecondsRealtime(1f);
+        Capture("Showcase-2-Briefing");
+        yield return null;
+        yield return null;
+        spawner.intervalBetweenCustomers = .4f;
+        game.StartShift();
+        yield return new WaitForSecondsRealtime(1.4f);
+        Capture("Showcase-3-ShiftBanner");
+        yield return null;
+        yield return null;
+        var seated = new System.Collections.Generic.List<CustomerController>();
+        float deadline = Time.realtimeSinceStartup + 25f;
+        while (seated.Count < 3 && Time.realtimeSinceStartup < deadline)
+        {
+            var waiting = spawner.FirstCustomerAtEntrance;
+            if (waiting != null && spawner.TryAutoSeat(waiting)) seated.Add(waiting);
+            yield return null;
+        }
+        while (Time.realtimeSinceStartup < deadline && !seated.TrueForAll(c => c == null || c.IsSeated)) yield return null;
+        yield return new WaitForSecondsRealtime(1.2f);
+        Capture("Showcase-4-Seated");
+        yield return null;
+        yield return null;
+        CustomerController first = seated[0], second = seated.Count > 1 ? seated[1] : null;
+        Check(prompts.TryOffer(first), "Showcase request opens");
+        yield return new WaitForSecondsRealtime(1f);
+        Capture("Showcase-5-Workbench");
+        yield return null;
+        yield return null;
+        MachineController firstMachine = PromptCraft.IsComplex(first.Prompt) ? tidal : spring;
+        Check(prompts.AcceptPrompt(PromptStyle.Clear, firstMachine) != null, "Showcase first card");
+        if (second != null && !second.Prompt.isJunkPrompt && prompts.TryOffer(second))
+            prompts.AcceptPrompt(PromptStyle.Rambling, firstMachine == spring ? tidal : spring);
+        else prompts.CloseOffer();
+        interaction.QueueMachine(spring);
+        interaction.QueueMachine(tidal);
+        yield return new WaitForSecondsRealtime(.7f);
+        Capture("Showcase-6-WalkingToMachines");
+        yield return null;
+        yield return null;
+        deadline = Time.realtimeSinceStartup + 15f;
+        while (Time.realtimeSinceStartup < deadline && prompts.HeldCount > 0) yield return null;
+        yield return new WaitForSecondsRealtime(.6f);
+        Capture("Showcase-7-BothMachinesRunning");
+        yield return null;
+        yield return null;
+        deadline = Time.realtimeSinceStartup + 20f;
+        while (Time.realtimeSinceStartup < deadline && spring.State != MachineState.Ready && tidal.State != MachineState.Ready) yield return null;
+        yield return new WaitForSecondsRealtime(.3f);
+        Capture("Showcase-8-Ready");
+        yield return null;
+        yield return null;
+        foreach (var machine in new[] { spring, tidal })
+        {
+            deadline = Time.realtimeSinceStartup + 15f;
+            while (Time.realtimeSinceStartup < deadline && machine.State == MachineState.Processing) yield return null;
+            if (machine.State == MachineState.Ready) interaction.QueueMachine(machine);
+        }
+        deadline = Time.realtimeSinceStartup + 15f;
+        while (Time.realtimeSinceStartup < deadline && !(prompts.HeldCount == 2 || (prompts.IsHoldingResult && spring.State != MachineState.Ready && tidal.State != MachineState.Ready))) yield return null;
+        yield return new WaitForSecondsRealtime(.5f);
+        Capture("Showcase-9-CarryingResults");
+        yield return null;
+        yield return null;
+        interaction.QueueCustomer(first);
+        if (second != null) interaction.QueueCustomer(second);
+        yield return new WaitForSecondsRealtime(.8f);
+        Capture("Showcase-10-Delivering");
+        yield return null;
+        yield return null;
+        deadline = Time.realtimeSinceStartup + 15f;
+        while (Time.realtimeSinceStartup < deadline && !first.IsLeaving) yield return null;
+        yield return new WaitForSecondsRealtime(.6f);
+        Capture("Showcase-11-Reaction");
+        yield return null;
+        yield return null;
+        yield return new WaitForSecondsRealtime(1.2f);
+        Capture("Showcase-12-WalkingOut");
+        yield return null;
+        yield return null;
+        PlayerPrefs.DeleteKey("NamiTutorialComplete");
+    }
+
+    private IEnumerator NextSeatedCustomer(CustomerSpawner spawner, int index, Action<CustomerController> found)
+    {
+        float deadline = Time.realtimeSinceStartup + 8f;
+        CustomerController customer = null;
+        while (customer == null)
+        {
+            Check(Time.realtimeSinceStartup < deadline, "Customer arrives in time");
+            foreach (var active in spawner.ActiveCustomers)
+                if (active != null && active.CanInteract && FindAnyObjectByType<PromptManager>().JobFor(active) == null) { customer = active; break; }
+            if (customer == null && spawner.FirstCustomerAtEntrance != null)
+            {
+                var waiting = spawner.FirstCustomerAtEntrance;
+                if (index % 2 == 0) Check(spawner.TryAutoSeat(waiting), "Tapping a customer seats them at a free desk");
+                else
+                {
+                    int target = -1;
+                    for (int i = 0; i < spawner.workstationDropPoints.Length; i++)
+                        if (spawner.IsWorkstationFree(i)) { target = i; break; }
+                    Check(target >= 0 && waiting.BeginWorkstationDrag(), "Customer can be picked up from the door");
+                    waiting.MoveDuringWorkstationDrag(spawner.workstationDropPoints[target].position);
+                    bool seated = spawner.TryDropCustomerAt(waiting, spawner.workstationDropPoints[target].position);
+                    if (!seated) waiting.CancelWorkstationDrag();
+                    Check(seated && waiting.WorkstationIndex == target, "Customer can be dragged to workstation " + target);
+                }
+            }
+            yield return null;
+        }
+        found(customer);
+    }
+
+    private IEnumerator Serve(PromptManager prompts, CustomerController customer, PromptStyle style, MachineController machine,
+        bool expectSatisfied, ResourceManager resources)
+    {
+        PromptJob job = prompts.AcceptPrompt(style, machine);
+        Check(job != null, "Request accepted (" + style + ")");
+        int waterBefore = resources.Water;
+        Check(prompts.TryStartProcessing(machine), "Machine starts (" + machine.Type + ")");
+        Check(resources.Water == waterBefore - machine.CostFor(style), "Water matches the prompt style and machine");
+        float deadline = Time.realtimeSinceStartup + 3f;
+        while (job.Stage != JobStage.Ready)
+        {
+            Check(Time.realtimeSinceStartup < deadline, "Processing reaches ready state");
+            yield return null;
+        }
+        Check(prompts.TryCollectResult(machine) && job.Stage == JobStage.ResultInHand, "Result collected");
+        Vector3 deliveryPoint = prompts.DeliveryPoint(customer);
+        var body = player.GetComponent<Rigidbody2D>();
+        player.position = deliveryPoint + Vector3.up * (prompts.deliveryRadius + 2f);
+        if (body != null) { body.position = player.position; body.linearVelocity = Vector2.zero; }
+        Check(!prompts.TryDeliver(customer) && job.Stage == JobStage.ResultInHand, "Delivery rejects an out-of-range player");
+        player.position = deliveryPoint;
+        if (body != null) { body.position = deliveryPoint; body.linearVelocity = Vector2.zero; }
+        yield return null;
+        interaction.QueueCustomer(customer);
+        deadline = Time.realtimeSinceStartup + 2f;
+        while (prompts.JobFor(customer) != null)
+        {
+            Check(Time.realtimeSinceStartup < deadline, "Tap interaction reaches the customer and delivers");
+            yield return null;
+        }
+        if (expectSatisfied) Check(customer.IsLeaving, "Customer leaves satisfied");
+    }
+
+    /// <summary>Two hands, two machines at once, and a third card blocked while both hands are full.</summary>
+    private IEnumerator ParallelJobs(GameManager game, CustomerSpawner spawner, PromptManager prompts, ResourceManager resources)
+    {
+        CustomerController first = null, second = null, third = null;
+        yield return NextSeatedCustomer(spawner, 0, c => first = c);
+        Check(prompts.TryOffer(first) && prompts.AcceptPrompt(PromptStyle.Clear, spring) != null, "First card in hand");
+        yield return NextSeatedCustomer(spawner, 1, c => second = c);
+        Check(prompts.TryOffer(second), "A second request can be read while holding a card");
+        Check(prompts.AcceptPrompt(PromptStyle.Clear, tidal) != null && prompts.HeldCount == 2, "Second card in the other hand");
+        yield return NextSeatedCustomer(spawner, 2, c => third = c);
+        Check(prompts.TryOffer(third) && prompts.AcceptPrompt(PromptStyle.Clear, spring) == null, "Full hands block a third card");
+        prompts.CloseOffer();
+        Check(prompts.TryStartProcessing(spring) && prompts.TryStartProcessing(tidal), "Both machines start");
+        Check(spring.State == MachineState.Processing && tidal.State == MachineState.Processing && prompts.HeldCount == 0,
+            "SPRING and TIDAL process in parallel");
+        Check(prompts.JobFor(first).Machine == spring && prompts.JobFor(second).Machine == tidal,
+            "Each card goes to the machine chosen for it");
+        float deadline = Time.realtimeSinceStartup + 3f;
+        while (spring.State != MachineState.Ready || tidal.State != MachineState.Ready)
+        {
+            Check(Time.realtimeSinceStartup < deadline, "Both machines finish");
+            yield return null;
+        }
+        Check(prompts.TryCollectResult(spring) && prompts.TryCollectResult(tidal) && prompts.HeldCount == 2 && prompts.IsHoldingResult,
+            "Two results carried at once");
     }
 
     private void Check(bool condition, string label)

@@ -39,7 +39,7 @@ public static class NamiLogicTests
             AssertEnding(resources, endings, 20, 100, 100, 20, 0, EndingType.ThirstyWorld);
             AssertEnding(resources, endings, 60, 20, 100, 20, 0, EndingType.FrustratedUsers);
             AssertEnding(resources, endings, 60, 80, 80, 20, 5, EndingType.BalancedFuture);
-            AssertEnding(resources, endings, 60, 80, 80, 0, 20, EndingType.WastedPotential);
+            AssertEnding(resources, endings, 60, 80, 20, 0, 20, EndingType.WastedPotential);
 
             NamiCampaign.Configure(days);
             for (int day = 1; day <= 7; day++)
@@ -113,6 +113,7 @@ public static class NamiLogicTests
                 }
             }
             Check(completed == 21 && rejected == 7 && resources.Water == 70, "Seven-day campaign balance");
+            CheckPromptCraft(days);
             Check(endings.Evaluate(resources, completed, rejected, 0) == EndingType.BalancedFuture, "Balanced ending attainable");
             Check(!days.MoveToNextDay(), "Day seven is terminal");
 
@@ -141,6 +142,50 @@ public static class NamiLogicTests
             Object.DestroyImmediate(testRoot);
             if (File.Exists(savePath)) File.Delete(savePath);
             if (File.Exists(savePath + ".tmp")) File.Delete(savePath + ".tmp");
+        }
+    }
+
+    /// <summary>The prompt-efficiency rules that the whole lesson depends on.</summary>
+    private static void CheckPromptCraft(DayManager days)
+    {
+        const int spring = 65, tidal = 95;
+        days.SetDay(1);
+        PromptData everyday = days.PromptsForCurrentDay()[0];
+        PromptData complex = days.PromptsForCurrentDay()[3];
+        PromptData junk = days.PromptsForCurrentDay()[2];
+        bool Meets(PromptData prompt, int machine, PromptStyle style) =>
+            machine + PromptCraft.QualityModifier(style) >= PromptCraft.RequiredQuality(prompt);
+        Check(Meets(everyday, spring, PromptStyle.Clear), "A clear prompt lets SPRING handle an everyday request");
+        Check(!Meets(everyday, spring, PromptStyle.Vague), "A vague prompt on SPRING misses an everyday request");
+        Check(Meets(everyday, tidal, PromptStyle.Vague), "TIDAL can brute-force a vague everyday prompt (at a water cost)");
+        Check(!Meets(complex, spring, PromptStyle.Clear), "Complex requests need TIDAL even with a clear prompt");
+        Check(Meets(complex, tidal, PromptStyle.Clear), "Clear prompt on TIDAL meets a complex request");
+        Check(!Meets(complex, tidal, PromptStyle.Vague), "A vague prompt fails a complex request even on TIDAL");
+        Check(PromptCraft.ExtraWater(PromptStyle.Rambling) > 0 && PromptCraft.ExtraWater(PromptStyle.Clear) == 0,
+            "Rambling prompts cost extra water");
+        Check(PromptCraft.OptimalWater(junk, 8, 14) == 0, "The best answer to a junk request is no water at all");
+        for (int day = 1; day <= 7; day++)
+        {
+            days.SetDay(day);
+            foreach (PromptData prompt in days.PromptsForCurrentDay())
+            {
+                foreach (bool indonesian in new[] { false, true })
+                {
+                    PromptVariant[] variants = PromptCraft.Variants(prompt, indonesian);
+                    Check(variants.Length == 3, "Three prompt drafts for " + prompt.promptId);
+                    int clear = -1, vague = -1, rambling = -1;
+                    for (int i = 0; i < 3; i++)
+                    {
+                        Check(!string.IsNullOrEmpty(variants[i].text), "Prompt draft has text: " + prompt.promptId);
+                        if (variants[i].style == PromptStyle.Clear) clear = i;
+                        if (variants[i].style == PromptStyle.Vague) vague = i;
+                        if (variants[i].style == PromptStyle.Rambling) rambling = i;
+                    }
+                    Check(clear >= 0 && vague >= 0 && rambling >= 0, "Each style appears once: " + prompt.promptId);
+                    Check(variants[vague].words < variants[clear].words && variants[clear].words < variants[rambling].words,
+                        "Vague < clear < rambling in length: " + prompt.promptId + (indonesian ? " (ID)" : ""));
+                }
+            }
         }
     }
 

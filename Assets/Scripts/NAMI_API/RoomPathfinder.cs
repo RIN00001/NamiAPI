@@ -7,8 +7,8 @@ public sealed class RoomPathfinder : MonoBehaviour
     const float MinX = -3.8f;
     const float MaxX = 3.8f;
     const float MinY = -3.8f;
-    const float MaxY = 3.2f;
-    const float CellSize = .2f;
+    const float MaxY = 3.3f;
+    const float CellSize = .125f;
     const int NeighborCount = 8;
 
     static readonly Vector2Int[] Neighbors =
@@ -88,17 +88,77 @@ public sealed class RoomPathfinder : MonoBehaviour
             (reversed.Count == 0 || Vector2.Distance(reversed[reversed.Count - 1], destination) > .04f))
             reversed.Add(destination);
         if (reversed.Count == 0) reversed.Add(destination);
-        return reversed.ToArray();
+        return Smooth(start, reversed, radius, mover);
     }
 
-    public static Vector3[] WorkstationRoute(Vector3 destination)
+    /// <summary>
+    /// String-pulls the grid route: from each corner, skip ahead to the farthest point that can be
+    /// reached in a straight line without touching furniture. Removes the zig-zag "extra steps" of
+    /// an 8-direction grid so characters walk direct, natural lines.
+    /// </summary>
+    static Vector3[] Smooth(Vector3 start, List<Vector3> points, float radius, Transform mover)
     {
-        if (destination.x >= 0f || destination.y <= 0f) return null;
-        return new[]
+        var result = new List<Vector3>(points.Count);
+        Vector3 anchor = start;
+        int index = 0;
+        while (index < points.Count)
         {
-            new Vector3(1f, 2.95f),
-            new Vector3(.2f, 2.95f)
-        };
+            int farthest = index;
+            for (int candidate = points.Count - 1; candidate > index; candidate--)
+            {
+                if (HasLineOfSight(anchor, points[candidate], radius * .92f, mover)) { farthest = candidate; break; }
+            }
+            result.Add(points[farthest]);
+            anchor = points[farthest];
+            index = farthest + 1;
+        }
+        return result.ToArray();
+    }
+
+    public static bool HasLineOfSight(Vector2 from, Vector2 to, float radius, Transform mover)
+    {
+        Vector2 direction = to - from;
+        float distance = direction.magnitude;
+        if (distance < .001f) return true;
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(from, radius, direction / distance, distance, Physics2D.AllLayers);
+        foreach (RaycastHit2D hit in hits)
+        {
+            Collider2D obstacle = hit.collider;
+            if (obstacle == null || obstacle.isTrigger) continue;
+            Transform owner = obstacle.transform;
+            if (mover != null && (owner == mover || owner.IsChildOf(mover) || mover.IsChildOf(owner))) continue;
+            if (obstacle.GetComponentInParent<PlayerMovement>() != null ||
+                obstacle.GetComponentInParent<CustomerController>() != null) continue;
+            // Starting while grazing a wall is fine; only obstacles ahead of the mover block the line.
+            if (hit.distance <= .0001f && Vector2.Dot(hit.normal, direction) >= 0f) continue;
+            return false;
+        }
+        return true;
+    }
+
+    /// <summary>Shortest route to whichever of the candidate destinations is cheapest to reach.</summary>
+    public Vector3[] FindBestPath(Vector3 start, Vector3[] candidates, float radius, Transform mover)
+    {
+        Vector3[] best = null;
+        float bestLength = float.PositiveInfinity;
+        if (candidates == null) return null;
+        foreach (Vector3 candidate in candidates)
+        {
+            Vector3[] path = FindPath(start, candidate, radius, mover);
+            if (path == null) continue;
+            float length = PathLength(start, path);
+            if (length < bestLength) { bestLength = length; best = path; }
+        }
+        return best;
+    }
+
+    public static float PathLength(Vector3 start, Vector3[] path)
+    {
+        if (path == null) return float.PositiveInfinity;
+        float length = 0f;
+        Vector3 previous = start;
+        foreach (Vector3 point in path) { length += Vector2.Distance(previous, point); previous = point; }
+        return length;
     }
 
     public Vector3[] FindPathThrough(Vector3 start, Vector3 destination, float radius, Transform mover,

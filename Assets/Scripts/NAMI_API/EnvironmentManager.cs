@@ -13,7 +13,7 @@ public class EnvironmentManager : MonoBehaviour
 
     private void Awake()
     {
-        if (resources == null) resources = FindFirstObjectByType<ResourceManager>();
+        if (resources == null) resources = FindAnyObjectByType<ResourceManager>();
     }
     private void OnEnable()
     {

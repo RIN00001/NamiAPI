@@ -54,14 +54,14 @@ public class GameManager : MonoBehaviour
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
-        if (resources == null) resources = FindFirstObjectByType<ResourceManager>();
-        if (days == null) days = FindFirstObjectByType<DayManager>();
-        if (spawner == null) spawner = FindFirstObjectByType<CustomerSpawner>();
-        if (prompts == null) prompts = FindFirstObjectByType<PromptManager>();
-        if (endings == null) endings = FindFirstObjectByType<EndingManager>();
-        if (saves == null) saves = FindFirstObjectByType<SaveManager>();
-        if (environment == null) environment = FindFirstObjectByType<EnvironmentManager>();
-        if (ui == null) ui = FindFirstObjectByType<UIManager>();
+        if (resources == null) resources = FindAnyObjectByType<ResourceManager>();
+        if (days == null) days = FindAnyObjectByType<DayManager>();
+        if (spawner == null) spawner = FindAnyObjectByType<CustomerSpawner>();
+        if (prompts == null) prompts = FindAnyObjectByType<PromptManager>();
+        if (endings == null) endings = FindAnyObjectByType<EndingManager>();
+        if (saves == null) saves = FindAnyObjectByType<SaveManager>();
+        if (environment == null) environment = FindAnyObjectByType<EnvironmentManager>();
+        if (ui == null) ui = FindAnyObjectByType<UIManager>();
     }
 
     private void Update()
@@ -165,6 +165,8 @@ public class GameManager : MonoBehaviour
         SetPhase(GamePhase.Playing);
         SnapshotShiftStart();
         spawner.BeginDay(days.PromptsForCurrentDay(), days.PatienceMultiplier);
+        ui?.ShowBanner(ui.UseIndonesian ? "HARI " + CurrentDay.ToString("00") + " · SHIFT DIMULAI" : "DAY " + CurrentDay.ToString("00") + " · SHIFT START",
+            PromptCraft.TipForDay(CurrentDay, ui.UseIndonesian));
     }
 
     public void RestartShift()
@@ -181,6 +183,7 @@ public class GameManager : MonoBehaviour
         PromptsRejected = shiftStartRejected;
         PromptsCompleted = shiftStartCompleted;
         CustomersTimedOut = shiftStartTimedOut;
+        prompts.ResetShiftStats();
         SetPhase(GamePhase.Playing);
         PromptData[] shiftPrompts = days.PromptsForCurrentDay();
         spawner.BeginDay(IsTutorialRun && shiftPrompts != null && shiftPrompts.Length > 0
@@ -210,7 +213,8 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator FinishAfterReaction()
     {
-        yield return new WaitForSeconds(1f);
+        ui?.ShowBanner(ui.UseIndonesian ? "SHIFT SELESAI" : "SHIFT COMPLETE", null);
+        yield return new WaitForSeconds(1.8f);
         if (Phase != GamePhase.Playing || IsTutorialRun) yield break;
         SetPhase(GamePhase.ShiftSummary);
         if (!days.IsLastDay && saves != null)
@@ -289,6 +293,7 @@ public class GameManager : MonoBehaviour
 
     private void SnapshotShiftStart()
     {
+        prompts?.ResetShiftStats();
         shiftStartStats = resources.Snapshot();
         shiftStartAccepted = PromptsAccepted;
         shiftStartRejected = PromptsRejected;

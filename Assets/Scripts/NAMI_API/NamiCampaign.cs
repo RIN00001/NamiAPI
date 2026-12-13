@@ -215,7 +215,7 @@ public static class NamiCampaign
     };
 
     public static readonly string[] Briefings = {
-        "Baca setiap permintaan, pilih mesin yang sesuai, lalu antarkan hasilnya. SPRING menghemat air; TIDAL menangani pekerjaan sulit.",
+        "Baca setiap permintaan, pilih prompt yang paling jelas, lalu pilih mesin. Prompt jelas membuat SPRING yang hemat air cukup; TIDAL hanya untuk pekerjaan yang benar-benar rumit. Kamu bisa melayani beberapa pelanggan sekaligus.",
         "Pergantian hari menambah 30 unit air hingga maksimum 100. Perhatikan kebutuhan pengguna dan biaya setiap jawaban.",
         "Permintaan hari ini mencampur kebutuhan masyarakat dengan gangguan sepele. Pikirkan dampaknya sebelum memakai air.",
         "Tekanan meningkat. Setiap mesin langsung menghabiskan air, jadi pilih kualitas dan kecepatan dengan bijak.",
@@ -225,7 +225,7 @@ public static class NamiCampaign
     };
 
     static readonly string[] BriefingsEnglish = {
-        "Read each request, choose the right machine, then deliver the result. SPRING saves water; TIDAL handles tougher jobs.",
+        "Read each request, pick the clearest prompt, then choose a machine. A clear prompt lets water-saving SPRING do the job; TIDAL is for genuinely complex work. You can juggle several customers at once.",
         "Each new day restores 30 water, up to a maximum of 100. Consider what users need and the cost of every answer.",
         "Today's requests mix community needs with trivial distractions. Think about the impact before spending water.",
         "Pressure is rising. Every machine spends water immediately, so choose quality and speed wisely.",

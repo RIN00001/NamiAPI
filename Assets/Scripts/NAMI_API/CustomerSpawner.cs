@@ -10,6 +10,8 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] public Transform waitingPoint;
     [SerializeField] public Transform[] workstationSeats;
     [SerializeField] public Transform[] workstationDropPoints;
+    [Tooltip("Where Nami stands to serve the customer seated at each workstation.")]
+    [SerializeField] public Transform[] workstationApproachPoints;
     [SerializeField] public LineRenderer[] workstationHighlights;
     [SerializeField] public Vector2[] workstationHighlightCenters;
     [SerializeField] public Vector2[] workstationHighlightSizes;
@@ -20,6 +22,7 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] public GameManager game;
 
     private readonly List<CustomerController> active = new List<CustomerController>();
+    private readonly List<CustomerController> leaving = new List<CustomerController>();
     private PromptData[] scheduled = new PromptData[0];
     private int nextIndex;
     private float patienceMultiplier = 1f;
@@ -69,7 +72,7 @@ public class CustomerSpawner : MonoBehaviour
 
     private void Awake()
     {
-        if (game == null) game = FindFirstObjectByType<GameManager>();
+        if (game == null) game = FindAnyObjectByType<GameManager>();
     }
 
     public void BeginDay(PromptData[] dayPrompts, float multiplier)
@@ -108,14 +111,16 @@ public class CustomerSpawner : MonoBehaviour
             Vector3 entrance = spawnPoint != null ? spawnPoint.position : transform.position;
             int entranceQueueCount = 0;
             foreach (CustomerController queued in active)
-                if (queued != null && queued.IsAtEntrance) entranceQueueCount++;
-            Vector3 queueOffset = Vector3.down * (entranceQueueCount * entranceQueueSpacing);
-            Vector3 spawn = entrance + queueOffset;
+                if (queued != null && WaitingForDesk(queued)) entranceQueueCount++;
+            Vector3 queueSpot = QueueSpot(entranceQueueCount);
+            // Step in through the doorway, then walk to the next free spot in the entrance queue.
+            Vector3 spawn = entrance + Vector3.right * .35f;
             CustomerController customer = Instantiate(customerPrefab, spawn, Quaternion.identity);
             customer.name = prompt.customerName;
-            customer.Initialize(prompt, this, patienceMultiplier, spawn, promptIndex + 1);
+            customer.Initialize(prompt, this, patienceMultiplier, queueSpot, promptIndex + 1);
             active.Add(customer);
             customer.gameObject.SetActive(true);
+            NamiWorld.Instance?.AnnounceNewCustomer();
             game?.ShowStatus("NEW CUSTOMER · " + prompt.customerName);
         }
         // Give the next Update a chance to process a customer completion.
@@ -123,10 +128,77 @@ public class CustomerSpawner : MonoBehaviour
         if (IsDayComplete) game?.CheckShiftComplete();
     }
 
+    static bool WaitingForDesk(CustomerController customer) =>
+        customer.WorkstationIndex < 0 && customer.Status != CustomerStatus.Leaving;
+
+    Vector3 QueueSpot(int index)
+    {
+        Vector3 entrance = spawnPoint != null ? spawnPoint.position : transform.position;
+        return entrance + Vector3.down * (index * entranceQueueSpacing);
+    }
+
+    /// <summary>Moves customers still waiting at the door up the queue after someone takes a desk.</summary>
+    void CompactEntranceQueue()
+    {
+        int index = 0;
+        foreach (CustomerController customer in active)
+        {
+            if (customer == null || !WaitingForDesk(customer)) continue;
+            customer.SetQueuePosition(QueueSpot(index));
+            index++;
+        }
+    }
+
+    /// <summary>Seats an entrance customer at the closest free desk (tap instead of drag).</summary>
+    public bool TryAutoSeat(CustomerController customer)
+    {
+        if (customer == null || !active.Contains(customer) || !customer.IsAtEntrance || occupiedWorkstations == null) return false;
+        int best = -1;
+        float bestDistance = float.PositiveInfinity;
+        for (int i = 0; i < workstationSeats.Length && i < occupiedWorkstations.Length; i++)
+        {
+            if (occupiedWorkstations[i] || workstationSeats[i] == null) continue;
+            float distance = Vector2.Distance(customer.transform.position, workstationSeats[i].position);
+            if (distance < bestDistance) { bestDistance = distance; best = i; }
+        }
+        if (best < 0) return false;
+        if (!customer.BeginWorkstationDrag()) return false;
+        if (!customer.TrySetWorkstation(best, workstationSeats[best])) { customer.CancelWorkstationDrag(); return false; }
+        occupiedWorkstations[best] = true;
+        CompactEntranceQueue();
+        SetDropHighlights(showDropHighlights, highlightedCustomer);
+        return true;
+    }
+
+    public bool IsWorkstationFree(int index) =>
+        occupiedWorkstations != null && index >= 0 && index < occupiedWorkstations.Length && !occupiedWorkstations[index];
+
+    public bool HasFreeWorkstation
+    {
+        get
+        {
+            if (occupiedWorkstations == null) return false;
+            foreach (bool occupied in occupiedWorkstations) if (!occupied) return true;
+            return false;
+        }
+    }
+
+    public Vector3 ApproachPointFor(CustomerController customer)
+    {
+        int index = customer != null ? customer.WorkstationIndex : -1;
+        if (index >= 0 && workstationApproachPoints != null && index < workstationApproachPoints.Length &&
+            workstationApproachPoints[index] != null)
+            return workstationApproachPoints[index].position;
+        return customer != null ? customer.transform.position + Vector3.right * .55f : Vector3.zero;
+    }
+
     public void NotifyCustomerFinished(CustomerController customer, CustomerOutcome outcome)
     {
         if (!dayStarted || !active.Remove(customer)) return;
+        leaving.RemoveAll(c => c == null);
+        leaving.Add(customer);
         ReleaseWorkstation(customer);
+        CompactEntranceQueue();
         SetDropHighlights(showDropHighlights, highlightedCustomer);
         game?.RegisterCustomerOutcome(outcome);
         if (IsDayComplete) game?.CheckShiftComplete();
@@ -156,6 +228,7 @@ public class CustomerSpawner : MonoBehaviour
         if (previousIndex >= 0 && previousIndex < occupiedWorkstations.Length && previousIndex != targetIndex)
             occupiedWorkstations[previousIndex] = false;
         occupiedWorkstations[targetIndex] = true;
+        CompactEntranceQueue();
         SetDropHighlights(showDropHighlights, highlightedCustomer);
         return true;
     }
@@ -201,6 +274,9 @@ public class CustomerSpawner : MonoBehaviour
         foreach (CustomerController customer in active)
             if (customer != null) { customer.gameObject.SetActive(false); Destroy(customer.gameObject); }
         active.Clear();
+        foreach (CustomerController customer in leaving)
+            if (customer != null) { customer.gameObject.SetActive(false); Destroy(customer.gameObject); }
+        leaving.Clear();
         scheduled = new PromptData[0];
         nextIndex = 0;
         occupiedWorkstations = new bool[workstationSeats != null ? workstationSeats.Length : 0];

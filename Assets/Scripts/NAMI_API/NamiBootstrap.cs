@@ -32,6 +32,7 @@ public class NamiBootstrap : MonoBehaviour
     public Sprite npcPinkSit;
     public Sprite[] npcBlondeWalkDown, npcBlondeWalkLeft, npcBlondeWalkRight, npcBlondeWalkUp;
     public Sprite[] npcPinkWalkDown, npcPinkWalkLeft, npcPinkWalkRight, npcPinkWalkUp;
+    public NamiAnimationArt animationArt = new NamiAnimationArt();
     public GameManager Game { get; private set; }
     public PlayerMovement Player { get; private set; }
     public MachineController Spring { get; private set; }
@@ -45,6 +46,7 @@ public class NamiBootstrap : MonoBehaviour
 #if UNITY_EDITOR
         LoadEditorArtwork();
 #endif
+        NamiArt.Frames = animationArt ?? new NamiAnimationArt();
         var systems = new GameObject("Systems");
         systems.SetActive(false);
         Game = systems.AddComponent<GameManager>();
@@ -70,8 +72,8 @@ public class NamiBootstrap : MonoBehaviour
         else NamiCampaign.Configure(Game.days);
         Game.shiftDurationSeconds = 90f;
         Game.spawner.game = Game;
-        Game.spawner.maxConcurrentCustomers = 2;
-        Game.spawner.intervalBetweenCustomers = 2f;
+        Game.spawner.maxConcurrentCustomers = 3;
+        Game.spawner.intervalBetweenCustomers = 5f;
         Game.prompts.game = Game;
         Game.prompts.resources = Game.resources;
         Game.prompts.ui = Game.ui;
@@ -94,8 +96,8 @@ public class NamiBootstrap : MonoBehaviour
         interaction.prompts = Game.prompts;
         interaction.ui = Game.ui;
         interaction.interactRadius = 1.15f;
-        Spring = CreateMachine(worldRoot.transform, MachineType.Spring, 8, 1.5f, 65);
-        Tidal = CreateMachine(worldRoot.transform, MachineType.Tidal, 14, 1.5f, 95);
+        Spring = CreateMachine(worldRoot.transform, MachineType.Spring, 8, 4f, 65);
+        Tidal = CreateMachine(worldRoot.transform, MachineType.Tidal, 14, 6f, 95);
 
         NamiWorld.ConfigureArtwork(pixelFont, pixelTMPFont, officePreview, officeEvening,
             namiIdle, namiWalkDown, namiWalkLeft, namiWalkRight, namiWalkUp,
@@ -156,14 +158,14 @@ public class NamiBootstrap : MonoBehaviour
         logo = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/UI/Logo/ui_logo_nami_api.png", 100f, new Vector2(.5f, .5f));
         languageEnglish = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/UI/Toggles/ui_language_switch_en_selected.png", 100f, new Vector2(.5f, .5f));
         languageIndonesian = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/UI/Toggles/ui_language_switch_id_selected.png", 100f, new Vector2(.5f, .5f));
-        namiIdle = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/Characters/Nami/nami_idle_down_00.png", 224f, new Vector2(.5f, .28f));
+        namiIdle = LoadEditorSprite(ArtRoot + "Characters/Nami/nami_idle_down_00.png", NamiArt.PixelsPerUnit, CharacterPivot);
         bossPortrait = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/Characters/Boss User/Boss_User_Sprite.png", 224f, new Vector2(.5f, .28f));
         namiWalkDown = LoadNamiFrames("down");
         namiWalkLeft = LoadNamiFrames("left");
         namiWalkRight = LoadNamiFrames("right");
         namiWalkUp = LoadNamiFrames("up");
-        npcBlondeSit = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/Characters/NPC_Blonde/npc_blonde_sit_down.png", 224f, new Vector2(.5f, .28f));
-        npcPinkSit = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/Characters/NPC_PinkShortHair/npc_pinkshorthair_sit_down.png", 224f, new Vector2(.5f, .28f));
+        npcBlondeSit = LoadEditorSprite(ArtRoot + "Characters/NPC_Blonde/npc_blonde_sit_down.png", NamiArt.PixelsPerUnit, CharacterPivot);
+        npcPinkSit = LoadEditorSprite(ArtRoot + "Characters/NPC_PinkShortHair/npc_pinkshorthair_sit_down.png", NamiArt.PixelsPerUnit, CharacterPivot);
         npcBlondeWalkDown = LoadNpcFrames("NPC_Blonde", "npc_blonde", "down");
         npcBlondeWalkLeft = LoadNpcFrames("NPC_Blonde", "npc_blonde", "left");
         npcBlondeWalkRight = LoadNpcFrames("NPC_Blonde", "npc_blonde", "right");
@@ -172,13 +174,62 @@ public class NamiBootstrap : MonoBehaviour
         npcPinkWalkLeft = LoadNpcFrames("NPC_PinkShortHair", "npc_pinkshorthair", "left");
         npcPinkWalkRight = LoadNpcFrames("NPC_PinkShortHair", "npc_pinkshorthair", "right");
         npcPinkWalkUp = LoadNpcFrames("NPC_PinkShortHair", "npc_pinkshorthair", "up");
+        LoadAnimationArt();
+    }
+
+    const string ArtRoot = "Assets/NewAssets/NAMI_API_Unity_Assets/Art/";
+    static readonly Vector2 CharacterPivot = new Vector2(.5f, .266f);
+    static readonly Vector2 TopLeft = new Vector2(0f, 1f);
+
+    void LoadAnimationArt()
+    {
+        if (animationArt == null) animationArt = new NamiAnimationArt();
+        var a = animationArt;
+        float ppu = NamiArt.PixelsPerUnit;
+        a.namiIdleDown = Frames("Characters/Nami/nami_idle_down_", 2, ppu, CharacterPivot);
+        a.namiIdleRight = Frames("Characters/Nami/nami_idle_right_", 2, ppu, CharacterPivot);
+        a.namiCarryPrompt = Frames("Characters/Nami/nami_idle_carry_right_prompt_", 2, ppu, CharacterPivot);
+        a.namiCarryResult = Frames("Characters/Nami/nami_idle_carry_left_result_", 2, ppu, CharacterPivot);
+        a.blondeSitIdle = Frames("Characters/NPC_Blonde/npc_blonde_sit_idle_left_", 2, ppu, CharacterPivot);
+        a.pinkSitIdle = Frames("Characters/NPC_PinkShortHair/npc_pinkshorthair_sit_idle_left_", 2, ppu, CharacterPivot);
+        a.springIdleDay = Frames("Machines/Spring/machine_spring_idle_day_", 4, ppu, TopLeft);
+        a.springIdleEvening = Frames("Machines/Spring/machine_spring_idle_evening_", 4, ppu, TopLeft);
+        a.springProcessingDay = Frames("Machines/Spring/machine_spring_processing_day_", 6, ppu, TopLeft);
+        a.springProcessingEvening = Frames("Machines/Spring/machine_spring_processing_evening_", 6, ppu, TopLeft);
+        a.springReadyDay = LoadEditorSprite(ArtRoot + "Machines/Spring/machine_spring_ready_day.png", ppu, TopLeft);
+        a.springReadyEvening = LoadEditorSprite(ArtRoot + "Machines/Spring/machine_spring_ready_evening.png", ppu, TopLeft);
+        a.tidalIdleDay = Frames("Machines/Tidal/machine_tidal_idle_panel_day_", 9, ppu, TopLeft);
+        a.tidalIdleEvening = Frames("Machines/Tidal/machine_tidal_idle_panel_evening_", 9, ppu, TopLeft);
+        a.tidalProcessingDay = Frames("Machines/Tidal/machine_tidal_processing_day_", 9, ppu, TopLeft);
+        a.tidalProcessingEvening = Frames("Machines/Tidal/machine_tidal_processing_evening_", 9, ppu, TopLeft);
+        a.tidalReadyDay = LoadEditorSprite(ArtRoot + "Machines/Tidal/machine_tidal_ready_day.png", ppu, TopLeft);
+        a.tidalReadyEvening = LoadEditorSprite(ArtRoot + "Machines/Tidal/machine_tidal_ready_evening.png", ppu, TopLeft);
+        a.beltDay = Frames("Machines/ConveyorBelt/conveyor_belt_loop_day_", 4, ppu, TopLeft);
+        a.beltEvening = Frames("Machines/ConveyorBelt/conveyor_belt_loop_evening_", 4, ppu, TopLeft);
+        a.fabricatorDay = Frames("Machines/ConveyorMachine/machine_conveyor_fabricating_day_", 15, ppu, TopLeft);
+        a.fabricatorEvening = Frames("Machines/ConveyorMachine/machine_conveyor_fabricating_evening_", 15, ppu, TopLeft);
+        a.ambienceDay = Frames("Environment/Office/bg_office_ambience_day_", 8, ppu, TopLeft);
+        a.ambienceEvening = Frames("Environment/Office/bg_office_ambience_evening_", 8, ppu, TopLeft);
+        a.promptTicket = LoadEditorSprite(ArtRoot + "Props/prop_prompt_ticket_on_belt.png", ppu, new Vector2(.5f, .5f));
+        a.riverShimmer = Frames("Environment/River/env_river_fx_shimmer_healthy_", 8, ppu, new Vector2(.5f, .5f));
+        a.riverDust = Frames("Environment/River/env_river_fx_dust_drying_", 8, ppu, new Vector2(.5f, .5f));
+        a.emoteHappy = Frames("VFX/vfx_emote_spring_reaction_", 8, ppu, new Vector2(.5f, 0f));
+        a.emoteDelighted = Frames("VFX/vfx_emote_tidal_reaction_", 8, ppu, new Vector2(.5f, 0f));
+    }
+
+    static Sprite[] Frames(string prefix, int count, float pixelsPerUnit, Vector2 pivot)
+    {
+        var frames = new Sprite[count];
+        for (int i = 0; i < count; i++)
+            frames[i] = LoadEditorSprite(ArtRoot + prefix + i.ToString("00") + ".png", pixelsPerUnit, pivot);
+        return frames;
     }
 
     static Sprite[] LoadNamiFrames(string direction)
     {
         var frames = new Sprite[6];
         for (int i = 0; i < frames.Length; i++)
-            frames[i] = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/Characters/Nami/nami_walk_" + direction + "_0" + i + ".png", 224f, new Vector2(.5f, .28f));
+            frames[i] = LoadEditorSprite(ArtRoot + "Characters/Nami/nami_walk_" + direction + "_0" + i + ".png", NamiArt.PixelsPerUnit, CharacterPivot);
         return frames;
     }
 
@@ -186,14 +237,17 @@ public class NamiBootstrap : MonoBehaviour
     {
         var frames = new Sprite[6];
         for (int i = 0; i < frames.Length; i++)
-            frames[i] = LoadEditorSprite("Assets/NewAssets/NAMI_API_Unity_Assets/Art/Characters/" + folder + "/" + prefix + "_walk_" + direction + "_0" + i + ".png", 224f, new Vector2(.5f, .28f));
+            frames[i] = LoadEditorSprite(ArtRoot + "Characters/" + folder + "/" + prefix + "_walk_" + direction + "_0" + i + ".png", NamiArt.PixelsPerUnit, CharacterPivot);
         return frames;
     }
 
     static Sprite LoadEditorSprite(string path, float pixelsPerUnit, Vector2 pivot)
     {
         var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-        if (importer != null && (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single || importer.filterMode != FilterMode.Point || importer.mipmapEnabled || importer.textureCompression != TextureImporterCompression.Uncompressed || importer.spritePixelsPerUnit != pixelsPerUnit || importer.spritePivot != pivot))
+        var current = new TextureImporterSettings();
+        if (importer != null) importer.ReadTextureSettings(current);
+        // A custom pivot is only honoured when the sprite alignment is Custom.
+        if (importer != null && (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single || importer.filterMode != FilterMode.Point || importer.mipmapEnabled || importer.textureCompression != TextureImporterCompression.Uncompressed || importer.spritePixelsPerUnit != pixelsPerUnit || importer.spritePivot != pivot || current.spriteAlignment != (int)SpriteAlignment.Custom))
         {
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
@@ -204,6 +258,11 @@ public class NamiBootstrap : MonoBehaviour
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
             importer.wrapMode = TextureWrapMode.Clamp;
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteAlignment = (int)SpriteAlignment.Custom;
+            settings.spritePivot = pivot;
+            importer.SetTextureSettings(settings);
             importer.SaveAndReimport();
         }
         return AssetDatabase.LoadAssetAtPath<Sprite>(path);

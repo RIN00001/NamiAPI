@@ -23,14 +23,21 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
-        if (game == null) game = FindFirstObjectByType<GameManager>();
+        if (game == null) game = FindAnyObjectByType<GameManager>();
     }
 
     private void Update()
     {
-        if (game == null || !game.IsGameplayActive)
+        if (game == null || game.Phase != GamePhase.Playing)
         {
             IsAutoWalking = false;
+            route = null;
+            arrived = null;
+            move = Vector2.zero;
+        }
+        else if (game.IsPaused)
+        {
+            // Pausing holds the walk; it resumes where it left off.
             move = Vector2.zero;
         }
         else if (IsAutoWalking)

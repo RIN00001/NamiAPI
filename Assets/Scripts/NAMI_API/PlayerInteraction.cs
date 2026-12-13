@@ -1,15 +1,19 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
-/// <summary>Unified touch/mouse interaction with automatic walking to the tapped target.</summary>
+/// <summary>
+/// Touch/mouse interaction. Tapping a machine, customer or the discard bin walks Nami there along the
+/// shortest clear route and performs the action. Taps made while she is walking are queued (up to
+/// three, shown as numbered markers) so the player can plan ahead, Diner-Dash style.
+/// </summary>
 public class PlayerInteraction : MonoBehaviour
 {
-    private const float MachineApproachX = 3f;
-    private const float CenterLaneX = 1f;
-    private const float UpperLaneY = .65f;
-    private const float LowerLaneY = -2.4f;
+    const int MaxQueuedActions = 3;
+    const float NavigationRadius = .16f;
 
     [SerializeField] public float interactRadius = 1.3f;
     [SerializeField] public float tapRadius = .75f;
@@ -25,19 +29,37 @@ public class PlayerInteraction : MonoBehaviour
     private int dragPointerId = -1;
     private Vector3 dragOffset;
 
+    struct PlannedAction
+    {
+        public Vector3[] destinations;
+        public System.Action perform;
+        public Transform marker;
+        public float stopDistance;
+    }
+    readonly Queue<PlannedAction> planned = new Queue<PlannedAction>();
+    readonly List<GameObject> markers = new List<GameObject>();
+    bool executing;
+
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
-        if (game == null) game = FindFirstObjectByType<GameManager>();
-        if (prompts == null) prompts = FindFirstObjectByType<PromptManager>();
-        if (ui == null) ui = FindFirstObjectByType<UIManager>();
+        if (game == null) game = FindAnyObjectByType<GameManager>();
+        if (prompts == null) prompts = FindAnyObjectByType<PromptManager>();
+        if (ui == null) ui = FindAnyObjectByType<UIManager>();
         if (worldCamera == null) worldCamera = Camera.main;
-        if (navigation == null) navigation = FindFirstObjectByType<RoomPathfinder>();
+        if (navigation == null) navigation = FindAnyObjectByType<RoomPathfinder>();
     }
 
     private void Update()
     {
-        if (game == null || !game.IsGameplayActive) return;
+        if (game == null || !game.IsGameplayActive)
+        {
+            if (game != null && game.Phase != GamePhase.Playing) ClearPlan();
+            return;
+        }
+        if (executing && movement != null && !movement.IsAutoWalking) executing = false;
+        if (!executing && planned.Count > 0) ExecuteNext();
+        UpdateMarkers();
 #if ENABLE_INPUT_SYSTEM
         bool touchHandled = false;
         if (Touchscreen.current != null)
@@ -89,20 +111,34 @@ public class PlayerInteraction : MonoBehaviour
             if (up)
             {
                 CustomerController customer = draggedCustomer;
+                bool wasTap = customer.DragDistance < .2f;
                 customer.MoveDuringWorkstationDrag(dragWorld + dragOffset);
-                bool dropped = game.spawner.TryDropCustomerAt(customer, dragWorld);
-                if (!dropped) customer.CancelWorkstationDrag();
+                bool seated = false;
+                if (wasTap)
+                {
+                    // A quick tap seats the customer at the nearest free desk.
+                    customer.CancelWorkstationDrag();
+                    seated = game.spawner.TryAutoSeat(customer);
+                    if (!seated) ui?.ShowMessage(game.spawner.HasFreeWorkstation
+                        ? "Drop the customer onto an available workstation."
+                        : "Every desk is taken. Serve someone first!");
+                }
+                else
+                {
+                    seated = game.spawner.TryDropCustomerAt(customer, dragWorld);
+                    if (!seated) customer.CancelWorkstationDrag();
+                    if (!seated) ui?.ShowMessage("Drop the customer onto an available workstation.");
+                }
                 game.spawner.SetDropHighlights(false);
                 draggedCustomer = null;
                 dragPointerId = -1;
-                if (!dropped) ui?.ShowMessage("Drop the customer onto an available workstation.");
             }
             return;
         }
 
         if (!down || EventSystemIsOverUI(screenPosition, pointerId) || worldCamera == null) return;
         Vector3 worldPosition = PointerWorldPosition(screenPosition);
-        Collider2D hit = Physics2D.OverlapPoint(worldPosition, interactableLayers);
+        Collider2D hit = PickInteractable(worldPosition);
         CustomerController arrivingCustomer = hit != null ? hit.GetComponentInParent<CustomerController>() : null;
         if (arrivingCustomer != null && arrivingCustomer.BeginWorkstationDrag())
         {
@@ -112,7 +148,25 @@ public class PlayerInteraction : MonoBehaviour
             game.spawner.SetDropHighlights(true, arrivingCustomer);
             return;
         }
-        TapScreen(screenPosition, pointerId);
+        TapWorld(hit);
+    }
+
+    /// <summary>Finds what was tapped, forgiving near-misses on small targets.</summary>
+    Collider2D PickInteractable(Vector3 world)
+    {
+        Collider2D best = null;
+        float bestDistance = float.PositiveInfinity;
+        foreach (Collider2D candidate in Physics2D.OverlapCircleAll(world, .22f, interactableLayers))
+        {
+            if (candidate == null) continue;
+            bool relevant = candidate.GetComponentInParent<CustomerController>() != null ||
+                candidate.GetComponentInParent<MachineController>() != null ||
+                candidate.GetComponentInParent<DiscardStation>() != null;
+            if (!relevant) continue;
+            float distance = ((Vector2)candidate.ClosestPoint(world) - (Vector2)world).sqrMagnitude;
+            if (distance < bestDistance) { bestDistance = distance; best = candidate; }
+        }
+        return best;
     }
 
     private Vector3 PointerWorldPosition(Vector2 screenPosition)
@@ -123,16 +177,13 @@ public class PlayerInteraction : MonoBehaviour
         return world;
     }
 
-    private void TapScreen(Vector2 screenPosition, int pointerId)
+    private void TapWorld(Collider2D hit)
     {
-        if (EventSystemIsOverUI(screenPosition, pointerId) || worldCamera == null) return;
-        Vector3 world = worldCamera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, -worldCamera.transform.position.z));
-        Collider2D hit = Physics2D.OverlapPoint(world, interactableLayers);
         if (hit == null) return;
         CustomerController customer = hit.GetComponentInParent<CustomerController>();
         MachineController machine = hit.GetComponentInParent<MachineController>();
         DiscardStation discardStation = hit.GetComponentInParent<DiscardStation>();
-        if (customer != null && customer.CanInteract) QueueCustomer(customer);
+        if (customer != null) QueueCustomer(customer);
         else if (machine != null) QueueMachine(machine);
         else if (discardStation != null) QueueDiscard();
     }
@@ -145,53 +196,55 @@ public class PlayerInteraction : MonoBehaviour
             : UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
     }
 
+    /// <summary>Deliver if Nami holds this customer's result; otherwise open their request card right away.</summary>
     public void QueueCustomer(CustomerController customer)
     {
-        if (customer == null || !customer.CanInteract) return;
-        if (game != null && game.IsTutorialRun && prompts != null && prompts.State == PromptState.None)
+        if (customer == null || customer.IsLeaving) return;
+        PromptJob job = prompts != null ? prompts.JobFor(customer) : null;
+        if (job != null && job.Stage == JobStage.ResultInHand)
         {
-            ui?.ShowMessage("Tap the customer's order card on the CONVEYOR first.");
+            Vector3 approach = game.spawner.ApproachPointFor(customer);
+            Plan(new[] { approach }, () =>
+            {
+                if (customer != null && !customer.IsLeaving) prompts.TryDeliver(customer);
+            }, customer.transform, .3f);
             return;
         }
-        System.Action interact = () =>
+        if (game != null && game.IsTutorialRun && prompts != null && prompts.State == PromptState.None &&
+            !customer.CanInteract)
+            return;
+        if (job == null && customer.CanInteract)
         {
-            if (prompts.State == PromptState.CarryingResult) prompts.TryDeliver(customer);
-            else prompts.TryOffer(customer);
-        };
-        if (Vector2.Distance(transform.position, customer.transform.position) <= .65f)
-        {
-            interact();
+            prompts?.TryOffer(customer);
             return;
         }
+        if (job != null) ui?.ShowMessage(JobStatus(job));
+    }
 
-        Vector3 approach = customer.transform.position;
-        bool upperLeftWorkstation = customer.WorkstationIndex >= 2;
-        bool rightLowerWorkstation = approach.x > 0f && approach.y < -1f;
-        if (rightLowerWorkstation)
+    string JobStatus(PromptJob job)
+    {
+        switch (job.Stage)
         {
-            approach.x = 1.25f;
-            approach.y = LowerLaneY;
+            case JobStage.InHand: return "Take " + job.Customer.Prompt.customerName + "'s card to SPRING or TIDAL.";
+            case JobStage.Processing: return job.Machine.Type.ToString().ToUpperInvariant() + " is busy · " + Mathf.CeilToInt(job.Machine.SecondsRemaining) + "s left";
+            case JobStage.Ready: return job.Machine.Type.ToString().ToUpperInvariant() + " READY! Tap the machine to collect.";
+            default: return "Tap the seated customer to deliver.";
         }
-        bool crossingToLowerWorkstation = rightLowerWorkstation && transform.position.y > .5f;
-        if (upperLeftWorkstation)
-            MoveSafelyTo(approach, .18f, interact, .45f, RoomPathfinder.WorkstationRoute(approach));
-        else if (crossingToLowerWorkstation)
-            MoveSafelyTo(approach, .18f, interact, .45f,
-                new Vector3(CenterLaneX, UpperLaneY), new Vector3(CenterLaneX, LowerLaneY));
-        else
-            MoveSafelyTo(approach, .18f, interact, .45f);
     }
 
     public void QueueMachine(MachineController machine)
     {
         if (machine == null) return;
-        Vector3 approach = new Vector3(MachineApproachX, machine.transform.position.y, machine.transform.position.z);
-        bool crossingFromLowerWorkstation = transform.position.y < -1f && approach.y > .5f;
-        if (crossingFromLowerWorkstation)
-            MoveSafelyTo(approach, .18f, machine.Interact, .08f,
-                new Vector3(CenterLaneX, LowerLaneY), new Vector3(CenterLaneX, UpperLaneY));
-        else
-            MoveSafelyTo(approach, .18f, machine.Interact, .08f);
+        // Only walk over if the action could succeed (or will become possible after earlier queued steps).
+        if (planned.Count == 0 && !executing && prompts != null && !prompts.CanUseMachine(machine, out string reason))
+        {
+            ui?.ShowMessage(reason);
+            return;
+        }
+        Vector3[] approaches = NamiWorld.Instance != null
+            ? NamiWorld.Instance.MachineApproachPoints(machine)
+            : new[] { machine.transform.position + Vector3.left * .9f };
+        Plan(approaches, machine.Interact, machine.transform, .12f);
     }
 
     public void QueueDiscard()
@@ -201,42 +254,118 @@ public class PlayerInteraction : MonoBehaviour
             ui?.ShowMessage("Follow the highlighted tutorial step to finish this request.");
             return;
         }
-        DiscardStation station = FindFirstObjectByType<DiscardStation>();
-        if (station != null) MoveSafelyTo(station.transform.position, .18f, () => prompts.DiscardJob(), .8f);
-        else prompts?.DiscardJob();
+        if (prompts == null || prompts.HeldCount == 0)
+        {
+            ui?.ShowMessage("Nothing in your hands to discard.");
+            return;
+        }
+        Vector3 approach = NamiWorld.Instance != null ? NamiWorld.Instance.DiscardApproachPoint : transform.position;
+        Transform target = NamiWorld.Instance != null ? NamiWorld.Instance.DiscardStationTransform : null;
+        Plan(new[] { approach }, () => prompts.DiscardJob(), target, .25f);
     }
 
     public void WalkToMachineArea()
     {
-        MachineController machine = FindFirstObjectByType<MachineController>();
-        if (machine != null) MoveSafelyTo(machine.transform.position + Vector3.left * .8f, .18f, null, .8f);
+        MachineController machine = FindAnyObjectByType<MachineController>();
+        if (machine != null) QueueMachine(machine);
     }
 
-    private void MoveSafelyTo(Vector3 target, float radius, System.Action action, float fallbackStopDistance,
-        params Vector3[] waypoints)
+    void Plan(Vector3[] destinations, System.Action perform, Transform target, float stopDistance)
     {
         if (movement == null || game == null || !game.IsGameplayActive) return;
-        if (Vector2.Distance(transform.position, target) <= fallbackStopDistance)
+        var action = new PlannedAction { destinations = destinations, perform = perform, marker = target, stopDistance = stopDistance };
+        if (!executing && planned.Count == 0)
         {
-            action?.Invoke();
+            planned.Enqueue(action);
+            ExecuteNext();
             return;
         }
-        if (navigation == null) navigation = FindFirstObjectByType<RoomPathfinder>();
+        if (planned.Count >= MaxQueuedActions)
+        {
+            ui?.ShowMessage("Nami can plan three steps ahead. Wait a moment.");
+            return;
+        }
+        planned.Enqueue(action);
+    }
+
+    void ExecuteNext()
+    {
+        if (planned.Count == 0) return;
+        PlannedAction action = planned.Dequeue();
+        executing = true;
+        if (navigation == null) navigation = FindAnyObjectByType<RoomPathfinder>();
+        System.Action done = () =>
+        {
+            executing = false;
+            action.perform?.Invoke();
+        };
+        // Already standing at (or right next to) one of the destinations: act immediately.
+        foreach (Vector3 destination in action.destinations)
+            if (Vector2.Distance(transform.position, destination) <= Mathf.Max(.2f, action.stopDistance + .1f)) { movement.CancelAutoWalk(); done(); return; }
         if (navigation == null)
         {
-            movement.MoveTo(target, fallbackStopDistance, action);
+            movement.MoveTo(action.destinations[0], action.stopDistance, done);
             return;
         }
-
-        Vector3[] path = waypoints != null && waypoints.Length > 0
-            ? navigation.FindPathThrough(transform.position, target, radius, transform, waypoints)
-            : navigation.FindPath(transform.position, target, radius, transform);
+        Vector3[] path = navigation.FindBestPath(transform.position, action.destinations, NavigationRadius, transform);
         if (path == null)
         {
+            executing = false;
             ui?.ShowMessage("No clear route to that destination.");
             return;
         }
-        movement.MoveToPath(path, action);
+        movement.MoveToPath(path, done);
+    }
+
+    void ClearPlan()
+    {
+        planned.Clear();
+        executing = false;
+        foreach (GameObject marker in markers) if (marker != null) marker.SetActive(false);
+    }
+
+    void UpdateMarkers()
+    {
+        int index = 0;
+        foreach (PlannedAction action in planned)
+        {
+            if (action.marker == null) continue;
+            GameObject marker = MarkerAt(index);
+            marker.SetActive(true);
+            marker.transform.position = action.marker.position + new Vector3(.38f, .55f, 0f);
+            marker.GetComponentInChildren<TMP_Text>().text = (index + 1).ToString();
+            index++;
+        }
+        for (int i = index; i < markers.Count; i++) if (markers[i] != null) markers[i].SetActive(false);
+    }
+
+    GameObject MarkerAt(int index)
+    {
+        while (markers.Count <= index)
+        {
+            var marker = new GameObject("Planned step marker", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.Image));
+            marker.transform.localScale = Vector3.one * .01f;
+            marker.GetComponent<RectTransform>().sizeDelta = new Vector2(26f, 26f);
+            var canvas = marker.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            canvas.sortingOrder = NamiWorld.SortEmotes - 10;
+            var background = marker.GetComponent<UnityEngine.UI.Image>();
+            background.color = new Color(.2f, .78f, .83f, .95f);
+            background.raycastTarget = false;
+            var label = new GameObject("Step", typeof(RectTransform), typeof(TextMeshProUGUI));
+            label.transform.SetParent(marker.transform, false);
+            var rect = label.GetComponent<RectTransform>();
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var text = label.GetComponent<TextMeshProUGUI>();
+            text.font = NamiWorld.PixelTMPFont;
+            text.fontSize = 18;
+            text.fontStyle = FontStyles.Bold;
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = new Color(.08f, .08f, .12f);
+            text.raycastTarget = false;
+            markers.Add(marker);
+        }
+        return markers[index];
     }
 
     /// <summary>Compatibility entry point for non-keyboard UI integrations.</summary>
@@ -252,10 +381,12 @@ public class PlayerInteraction : MonoBehaviour
             if (distance < best) { best = distance; selected = col; }
         }
         if (selected == null) { ui?.ShowMessage("Tap a customer or machine to interact."); return; }
-        CustomerController customer = selected.GetComponentInParent<CustomerController>();
-        MachineController machine = selected.GetComponentInParent<MachineController>();
-        if (customer != null) QueueCustomer(customer);
-        else if (machine != null) QueueMachine(machine);
+        TapWorld(selected);
+    }
+
+    private void OnDestroy()
+    {
+        foreach (GameObject marker in markers) if (marker != null) Destroy(marker);
     }
 
     private void OnDrawGizmosSelected()

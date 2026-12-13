@@ -65,6 +65,33 @@ public class UIManager : MonoBehaviour
     bool useIndonesian;
     int reactionIndex;
 
+    // Hands, reaction, banner, transitions and the prompt workbench.
+    RectTransform reactionPanel, bannerFrame;
+    CanvasGroup reactionGroup, bannerGroup, faderGroup, toastGroup;
+    Image reactionAvatar;
+    TMP_Text reactionTitle, reactionBody, reactionStats, reactionLesson;
+    TMP_Text bannerTitle, bannerSubtitle;
+    float reactionShownAt = -100f, reactionUntil = -100f, bannerShownAt = -100f, bannerUntil = -100f;
+    readonly Image[] handBacks = new Image[2], handIcons = new Image[2];
+    readonly TMP_Text[] handLabels = new TMP_Text[2];
+    readonly Button[] handDiscards = new Button[2];
+    readonly PromptJob[] handJobs = new PromptJob[2];
+    Image[] upcomingPatience;
+    Image riverFx;
+    SpriteAnimator riverFxAnimator;
+    int riverFxMode = -1;
+    Coroutine transitionRoutine, typewriterRoutine;
+    TMP_Text storyTextRef;
+    float toastShownAt = -100f;
+    string lastToast = "";
+    PromptStyle? selectedStyle;
+    PromptVariant[] currentVariants;
+    Button[] variantButtons;
+    Image[] variantFrames;
+    RectTransform variantArea;
+    TMP_Text workbenchHint;
+    CustomerController workbenchCustomer;
+
     public bool UseIndonesian => useIndonesian;
 
     public void ConfigureArtwork(Font pixelFont, TMP_FontAsset pixelTmpFont, Sprite office, Sprite river, Sprite dryingRiver,
@@ -118,7 +145,7 @@ public class UIManager : MonoBehaviour
         canvas.localScale = Vector3.one * 1.35f;
         foreach (TMP_Text label in FindObjectsByType<TMP_Text>(FindObjectsInactive.Include))
             if (tmpFont != null) label.font = tmpFont;
-        if (FindFirstObjectByType<EventSystem>() == null)
+        if (FindAnyObjectByType<EventSystem>() == null)
         {
             var events = new GameObject("UI Event System", typeof(EventSystem));
 #if ENABLE_INPUT_SYSTEM
@@ -127,7 +154,7 @@ public class UIManager : MonoBehaviour
             events.AddComponent<StandaloneInputModule>();
 #endif
         }
-        foreach (var machine in FindObjectsByType<MachineController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (var machine in FindObjectsByType<MachineController>(FindObjectsInactive.Include))
             if (machine.Type == MachineType.Spring) spring = machine; else tidal = machine;
 
         // Gameplay layout: conveyor | NAMI Core world | river | operations.
@@ -156,6 +183,7 @@ public class UIManager : MonoBehaviour
         upcomingTitles = new TMP_Text[7];
         upcomingButtons = new Button[7];
         queuedCustomers = new CustomerController[7];
+        upcomingPatience = new Image[7];
         for (int i = 0; i < upcomingAvatars.Length; i++)
         {
             var slot = Box(sidebar, "Queue slot " + (i + 2), 14, 199 + i * 48, 152, 34, Hex("3A3942"));
@@ -164,6 +192,8 @@ public class UIManager : MonoBehaviour
             upcomingTitles[i] = Label(slot, "", 36, 16, 110, 15, 9, Muted);
             upcomingButtons[i] = slot.gameObject.AddComponent<Button>();
             upcomingButtons[i].targetGraphic = slot.GetComponent<Image>();
+            upcomingPatience[i] = Box(slot, "Patience strip", 0, 31, 152, 3, Green).GetComponent<Image>();
+            upcomingPatience[i].raycastTarget = false;
             int slotIndex = i;
             upcomingButtons[i].onClick.AddListener(() => OnTapQueuedCustomer(slotIndex));
         }
@@ -180,6 +210,14 @@ public class UIManager : MonoBehaviour
         else artHeight = 178f / artAspect;
         riverRect.sizeDelta = new Vector2(artWidth, artHeight);
         riverRect.anchoredPosition = new Vector2((178f - artWidth) * .5f, (artHeight - 800f) * .5f);
+        ImageArt(river, "River animation", null, 0, 0, 178, 800);
+        riverFx = river.Find("River animation").GetComponent<Image>();
+        riverFx.color = Color.white;
+        riverFx.preserveAspect = true;
+        riverFx.rectTransform.sizeDelta = riverRect.sizeDelta;
+        riverFx.rectTransform.anchoredPosition = riverRect.anchoredPosition;
+        riverFxAnimator = riverFx.gameObject.AddComponent<SpriteAnimator>();
+        riverFxAnimator.unscaledTime = true;
         Box(river, "River header backing", 8, 14, 162, 40, Ink);
         riverStatus = Label(river, "RIVER · HEALTHY", 12, 21, 154, 25, 15, Cyan, FontStyle.Bold);
         riverStatus.characterSpacing = 1f;
@@ -194,9 +232,24 @@ public class UIManager : MonoBehaviour
         water = StatAt(ops, "Water", waterIcon, 82, Blue, out waterFill);
         happiness = StatAt(ops, "Happiness", happinessIcon, 138, Hex("F3D51F"), out happinessFill);
         social = StatAt(ops, "Social", socialIcon, 194, Hex("F3D51F"), out socialFill);
-        Box(ops, "Action status", 8, 282, 262, 172, Card);
-        progress = Label(ops, "IDLE", 22, 300, 230, 30, 20, Cream, FontStyle.Bold);
-        instruction = Label(ops, "Tap prompt card on the conveyor to read it.", 22, 342, 230, 70, 14, Muted);
+        Box(ops, "Hands and next step", 8, 282, 262, 358, Card);
+        progress = Label(ops, "HANDS 0/2", 22, 296, 230, 28, 18, Cream, FontStyle.Bold);
+        for (int i = 0; i < 2; i++)
+        {
+            var hand = Box(ops, "Hand " + (i + 1), 18, 332 + i * 76, 242, 68, Raised);
+            handBacks[i] = hand.GetComponent<Image>();
+            handBacks[i].raycastTarget = false;
+            handIcons[i] = Avatar(hand, "Held item", 8, 10, 46, 46);
+            handLabels[i] = Label(hand, "", 62, 5, 140, 58, 11, Cream);
+            handLabels[i].characterSpacing = 0f;
+            handLabels[i].enableAutoSizing = true;
+            handLabels[i].fontSizeMin = 8;
+            handLabels[i].fontSizeMax = 11;
+            handLabels[i].alignment = TextAlignmentOptions.MidlineLeft;
+            int handIndex = i;
+            handDiscards[i] = Action(hand, "X", 202, 14, 36, 40, Red, () => OnDiscardHand(handIndex));
+        }
+        instruction = Label(ops, "Tap prompt card on the conveyor to read it.", 22, 494, 230, 136, 14, Muted);
         instruction.enableAutoSizing = true;
         instruction.fontSizeMin = 10;
         instruction.fontSizeMax = 14;
@@ -212,10 +265,101 @@ public class UIManager : MonoBehaviour
         overlay = Box(canvas, "Screen overlay", 0, 0, 1280, 800, new Color(0f, 0f, 0f, .75f));
         overlay.anchorMin = Vector2.zero; overlay.anchorMax = Vector2.one;
         overlay.offsetMin = overlay.offsetMax = Vector2.zero;
+        toastGroup = toastFrame.gameObject.AddComponent<CanvasGroup>();
+        toastGroup.blocksRaycasts = false;
         BuildWorkstationHighlightLayer();
         BuildTutorialLayer();
+        BuildReactionPanel();
+        BuildBanner();
+        BuildFader(canvasTransform);
+        overlay.SetAsLastSibling();
         built = true;
         Refresh();
+    }
+
+    void BuildReactionPanel()
+    {
+        reactionPanel = Box(canvas, "Customer reaction (non-blocking)", 196, 588, 728, 154, new Color(.07f, .065f, .09f, .96f));
+        reactionPanel.GetComponent<Image>().raycastTarget = false;
+        reactionGroup = reactionPanel.gameObject.AddComponent<CanvasGroup>();
+        reactionGroup.blocksRaycasts = false;
+        reactionGroup.interactable = false;
+        Box(reactionPanel, "Reaction accent", 0, 0, 728, 4, Cyan).GetComponent<Image>().raycastTarget = false;
+        reactionAvatar = Avatar(reactionPanel, "Reaction avatar", 14, 16, 72, 90);
+        reactionTitle = Label(reactionPanel, "", 100, 12, 610, 26, 16, Cyan, FontStyle.Bold);
+        reactionBody = Label(reactionPanel, "", 100, 40, 610, 46, 13, Cream);
+        reactionBody.characterSpacing = 0f;
+        reactionBody.enableAutoSizing = true;
+        reactionBody.fontSizeMin = 10;
+        reactionBody.fontSizeMax = 13;
+        reactionStats = Label(reactionPanel, "", 100, 86, 610, 22, 12, Hex("F3D51F"), FontStyle.Bold);
+        reactionStats.characterSpacing = 1f;
+        reactionLesson = Label(reactionPanel, "", 14, 112, 700, 38, 13, Hex("8BE8F0"), FontStyle.Bold);
+        reactionLesson.characterSpacing = 0f;
+        reactionLesson.enableAutoSizing = true;
+        reactionLesson.fontSizeMin = 10;
+        reactionLesson.fontSizeMax = 13;
+        reactionGroup.alpha = 0f;
+        reactionPanel.gameObject.SetActive(false);
+    }
+
+    void BuildBanner()
+    {
+        bannerFrame = Box(canvas, "Shift banner", 180, 300, 760, 120, new Color(.05f, .045f, .07f, .92f));
+        bannerFrame.GetComponent<Image>().raycastTarget = false;
+        bannerGroup = bannerFrame.gameObject.AddComponent<CanvasGroup>();
+        bannerGroup.blocksRaycasts = false;
+        Box(bannerFrame, "Banner top line", 0, 0, 760, 4, Cyan).GetComponent<Image>().raycastTarget = false;
+        Box(bannerFrame, "Banner bottom line", 0, 116, 760, 4, Cyan).GetComponent<Image>().raycastTarget = false;
+        bannerTitle = Label(bannerFrame, "", 20, 18, 720, 46, 32, Cream, FontStyle.Bold);
+        bannerTitle.alignment = TextAlignmentOptions.Center;
+        bannerSubtitle = Label(bannerFrame, "", 40, 68, 680, 44, 14, Hex("8BE8F0"));
+        bannerSubtitle.alignment = TextAlignmentOptions.Center;
+        bannerSubtitle.characterSpacing = 1f;
+        bannerSubtitle.enableAutoSizing = true;
+        bannerSubtitle.fontSizeMin = 10;
+        bannerSubtitle.fontSizeMax = 14;
+        bannerGroup.alpha = 0f;
+        bannerFrame.gameObject.SetActive(false);
+    }
+
+    void BuildFader(RectTransform root)
+    {
+        var fader = new GameObject("Screen transition fader", typeof(RectTransform), typeof(Image));
+        fader.transform.SetParent(root, false);
+        var rect = fader.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        fader.GetComponent<Image>().color = Hex("0E0C11");
+        faderGroup = fader.AddComponent<CanvasGroup>();
+        faderGroup.alpha = 0f;
+        faderGroup.blocksRaycasts = false;
+        fader.transform.SetAsLastSibling();
+    }
+
+    /// <summary>Big title card across the office, e.g. "DAY 02 · SHIFT START".</summary>
+    public void ShowBanner(string title, string subtitle)
+    {
+        if (!built || bannerFrame == null) return;
+        bannerTitle.text = title;
+        bannerSubtitle.text = string.IsNullOrEmpty(subtitle) ? "" : (useIndonesian ? "KIAT PROMPT · " : "PROMPT TIP · ") + subtitle;
+        bannerShownAt = Time.unscaledTime;
+        bannerUntil = bannerShownAt + (string.IsNullOrEmpty(subtitle) ? 1.6f : 3.4f);
+        bannerFrame.gameObject.SetActive(true);
+        bannerFrame.SetAsLastSibling();
+        overlay.SetAsLastSibling();
+    }
+
+    void UpdateBanner()
+    {
+        if (bannerFrame == null || !bannerFrame.gameObject.activeSelf) return;
+        float now = Time.unscaledTime;
+        float inT = Mathf.Clamp01((now - bannerShownAt) / .35f);
+        float outT = Mathf.Clamp01((bannerUntil - now) / .35f);
+        bannerGroup.alpha = Mathf.Min(inT, outT);
+        float slide = (1f - NamiArt.EaseOutBack(inT)) * -140f + (1f - outT) * 140f;
+        bannerFrame.anchoredPosition = new Vector2(180f + slide, -300f);
+        if (now >= bannerUntil) bannerFrame.gameObject.SetActive(false);
     }
 
     TMP_Text StatAt(Transform parent, string title, Sprite icon, float y, Color color, out Image fill)
@@ -249,6 +393,22 @@ public class UIManager : MonoBehaviour
         if (escape && game.Phase == GamePhase.Playing) { if (game.IsPaused) OnResume(); else OnPause(); }
         UpdateWorkstationHighlights();
         UpdateHUD();
+        UpdateBanner();
+        UpdateReactionPanel();
+        UpdateToast();
+    }
+
+    void UpdateToast()
+    {
+        if (toastFrame == null || toastGroup == null) return;
+        bool show = Time.unscaledTime < messageUntil;
+        if (!show) { toastFrame.gameObject.SetActive(false); return; }
+        toastFrame.gameObject.SetActive(true);
+        float inT = Mathf.Clamp01((Time.unscaledTime - toastShownAt) / .18f);
+        float outT = Mathf.Clamp01((messageUntil - Time.unscaledTime) / .3f);
+        toastGroup.alpha = Mathf.Min(inT, outT);
+        float top = tutorialLayer != null && tutorialLayer.gameObject.activeSelf ? 100f : 16f;
+        toastFrame.anchoredPosition = new Vector2(260f, -top + (1f - NamiArt.SmoothStep01(inT)) * 18f);
     }
 
     void FitLayoutToScreen()
@@ -274,8 +434,10 @@ public class UIManager : MonoBehaviour
                 tutorialJobStarted = false;
                 tutorialFinishing = false;
             }
+            bool phaseChanged = game.Phase != lastPhase && lastPhase != (GamePhase)(-1);
             lastPhase = game.Phase; lastPaused = game.IsPaused;
-            DrawScreen();
+            if (phaseChanged && faderGroup != null && isActiveAndEnabled) StartPhaseTransition();
+            else DrawScreen();
         }
         UpdateHUD();
     }
@@ -293,24 +455,21 @@ public class UIManager : MonoBehaviour
                 r.Water < 60 ? (useIndonesian ? "SUNGAI · MENYUSUT" : "RIVER · DRYING") :
                 (useIndonesian ? "SUNGAI · SEHAT" : "RIVER · HEALTHY");
         if (riverArtwork != null) riverArtwork.sprite = CurrentRiverSnapshot();
+        UpdateRiverFx();
         waterFill.fillAmount = r.Water / 100f; happinessFill.fillAmount = r.Happiness / 100f; socialFill.fillAmount = r.Social / 100f;
         waterFill.color = r.Water < 30 ? Red : Blue;
 
         var p = game.prompts;
-        CustomerController customer = p.CurrentCustomer != null ? p.CurrentCustomer : game.spawner.FirstAssignedCustomer;
-        bool promptOnConveyor = p.State == PromptState.None || p.State == PromptState.Offered;
         PromptData[] scheduled = game.days != null ? game.days.PromptsForCurrentDay() : new PromptData[0];
-        CustomerController conveyorCustomer = p.State == PromptState.Offered
-            ? p.CurrentCustomer : game.spawner.FirstAssignedCustomer;
+        CustomerController conveyorCustomer = p.OfferedCustomer != null ? p.OfferedCustomer : MostUrgentPendingCustomer();
         if (game.spawner.IsDayComplete) conveyorCustomer = null;
-        int currentNumber = conveyorCustomer != null ? conveyorCustomer.QueueNumber : 0;
-        bool canOpenQueue = game.IsGameplayActive && promptOnConveyor && conveyorCustomer != null &&
-            conveyorCustomer.Status == CustomerStatus.Waiting;
-        RefreshConveyor(promptOnConveyor, conveyorCustomer, currentNumber, scheduled, canOpenQueue);
+        bool canOpenQueue = game.IsGameplayActive && conveyorCustomer != null && p.JobFor(conveyorCustomer) == null &&
+            conveyorCustomer.CanInteract;
+        RefreshConveyor(conveyorCustomer, scheduled, canOpenQueue);
+        CustomerController customer = conveyorCustomer;
 
-        float patienceRatio = customer == null || customer.PatienceTotal <= 0f
-            ? 0f : Mathf.Clamp01(customer.PatienceRemaining / customer.PatienceTotal);
-        bool showConveyorPatience = promptOnConveyor && customer != null;
+        float patienceRatio = customer == null ? 0f : customer.PatienceRatio;
+        bool showConveyorPatience = customer != null;
         bool conveyorQueueEmpty = customer == null && game.spawner.NextPromptIndex >= scheduled.Length &&
             game.spawner.ActiveCount == 0;
         patience.gameObject.SetActive(conveyorQueueEmpty || showConveyorPatience);
@@ -322,66 +481,72 @@ public class UIManager : MonoBehaviour
                 : "";
         patienceFill.transform.parent.gameObject.SetActive(showConveyorPatience);
         patienceFill.fillAmount = patienceRatio;
-        patienceFill.color = customer != null && patienceRatio < .25f ? Red : Green;
+        patienceFill.color = customer != null && patienceRatio < .25f ? Red : customer != null && patienceRatio < .5f ? Hex("F3C21F") : Green;
+        CustomerController reading = workbenchCustomer;
         if (promptPatienceText != null)
-            promptPatienceText.text = customer == null ? "" : Mathf.CeilToInt(customer.PatienceRemaining) + "s";
-        if (promptPatienceFill != null) promptPatienceFill.fillAmount = patienceRatio;
-        switch (p.State)
-        {
-            case PromptState.None:
-                progress.text = useIndonesian ? "SIAGA" : "IDLE";
-                instruction.text = useIndonesian ? "Ketuk kartu antrean untuk membaca permintaan." : "Tap the prompt card on the conveyor to read it.";
-                break;
-            case PromptState.Offered:
-                progress.text = useIndonesian ? "SIAGA" : "IDLE";
-                instruction.text = useIndonesian ? "Tinjau permintaan, lalu pilih tindakan." : "Review the request, then choose an action.";
-                break;
-            case PromptState.CarryingPrompt:
-                progress.text = useIndonesian ? "TANGAN PENUH" : "HANDS FULL";
-                instruction.text = useIndonesian ? "Ketuk SPRING -8 atau TIDAL -14 untuk memproses." : "Tap SPRING -8 or TIDAL -14 to process.";
-                break;
-            case PromptState.Processing:
-                progress.text = useIndonesian ? "MEMPROSES" : "PROCESSING";
-                instruction.text = useIndonesian
-                    ? "Sedang diproses dengan " + p.CurrentMachine.Type.ToString().ToUpperInvariant() + "..."
-                    : "Processing with " + p.CurrentMachine.Type.ToString().ToUpperInvariant() + "...";
-                break;
-            case PromptState.ReadyAtMachine:
-                progress.text = useIndonesian ? "SIAP!" : "READY!";
-                instruction.text = useIndonesian ? "Ketuk mesin untuk mengambil hasil." : "Tap the machine to collect the result.";
-                break;
-            default:
-                progress.text = useIndonesian ? "HASIL DI TANGAN" : "RESULT IN HANDS";
-                instruction.text = useIndonesian ? "Ketuk pelanggan yang duduk untuk mengantar hasil." : "Tap the seated customer to deliver.";
-                break;
-        }
+            promptPatienceText.text = reading == null ? "" : Mathf.CeilToInt(reading.PatienceRemaining) + "s";
+        if (promptPatienceFill != null && reading != null) promptPatienceFill.fillAmount = reading.PatienceRatio;
+        UpdateHands();
         int totalCustomers = game.spawner.ScheduledCount;
-        int activeCustomerNumber = totalCustomers == 0 ? 0 : customer != null
-            ? customer.QueueNumber : Mathf.Min(Mathf.Max(1, game.spawner.NextPromptIndex), totalCustomers);
-        shiftClock.text = game.ShiftClock + " · " + (useIndonesian ? "Pelanggan " : "Customer ") + activeCustomerNumber + "/" + totalCustomers;
+        int resolved = Mathf.Clamp(game.spawner.ResolvedCount, 0, totalCustomers);
+        shiftClock.text = game.ShiftClock + " · " + (useIndonesian ? "Selesai " : "Done ") + resolved + "/" + totalCustomers;
         bool active = game.IsGameplayActive;
         promptCard.interactable = active && canOpenQueue;
         pauseButton.interactable = game.Phase == GamePhase.Playing && !game.IsPaused;
-        bool showToast = Time.unscaledTime < messageUntil;
-        toastFrame.gameObject.SetActive(showToast);
-        if (showToast) toast.text = LocalizeText(message);
+        if (Time.unscaledTime < messageUntil) toast.text = LocalizeText(message);
         UpdatePromptResourceStatus();
         UpdateTutorial();
     }
 
-    void RefreshConveyor(bool promptOnConveyor, CustomerController customer, int currentNumber,
-        PromptData[] scheduled, bool canOpenQueue)
+    CustomerController MostUrgentPendingCustomer()
     {
-        bool showCurrent = promptOnConveyor && customer != null;
+        CustomerController best = null;
+        foreach (CustomerController candidate in game.spawner.ActiveCustomers)
+        {
+            if (candidate == null || !candidate.CanInteract || game.prompts.JobFor(candidate) != null) continue;
+            if (best == null || candidate.PatienceRemaining < best.PatienceRemaining) best = candidate;
+        }
+        return best;
+    }
+
+    int ConveyorOrder(CustomerController customer)
+    {
+        PromptJob job = game.prompts.JobFor(customer);
+        if (job == null && customer.CanInteract) return 0;
+        if (job != null) return job.Stage == JobStage.ResultInHand ? 1 : job.Stage == JobStage.Ready ? 2 : 3;
+        return customer.IsAtEntrance ? 4 : 5;
+    }
+
+    string ConveyorStatus(CustomerController customer)
+    {
+        PromptJob job = game.prompts.JobFor(customer);
+        if (job == null)
+        {
+            if (customer.CanInteract) return customer.NeedsRetry ? (useIndonesian ? "ULANG" : "REDO") : (useIndonesian ? "BARU" : "NEW");
+            if (customer.IsAtEntrance) return useIndonesian ? "DI PINTU" : "AT DOOR";
+            return useIndonesian ? "BERJALAN" : "WALKING";
+        }
+        switch (job.Stage)
+        {
+            case JobStage.InHand: return useIndonesian ? "DI TANGAN" : "IN HAND";
+            case JobStage.Processing: return job.Machine != null ? job.Machine.Type.ToString().ToUpperInvariant() + "..." : "...";
+            case JobStage.Ready: return useIndonesian ? "SIAP!" : "READY!";
+            default: return useIndonesian ? "ANTAR!" : "DELIVER!";
+        }
+    }
+
+    void RefreshConveyor(CustomerController customer, PromptData[] scheduled, bool canOpenQueue)
+    {
+        bool showCurrent = customer != null;
         currentConveyorCustomer = showCurrent ? customer : null;
-        PromptData current = currentConveyorCustomer != null ? currentConveyorCustomer.Prompt : null;
-        currentCardBackground.color = showCurrent ? Raised : Hex("3A3942");
-        currentQueueNumber.text = showCurrent ? "#" + currentNumber : "";
+        PromptData current = showCurrent ? customer.Prompt : null;
+        currentCardBackground.color = showCurrent ? (customer.NeedsRetry ? Hex("6A3C2C") : Raised) : Hex("3A3942");
+        currentQueueNumber.text = showCurrent ? "#" + customer.QueueNumber + (customer.NeedsRetry ? (useIndonesian ? " · ULANG" : " · REDO") : "") : "";
         currentCustomerAvatar.gameObject.SetActive(showCurrent);
-        currentCustomerAvatar.sprite = showCurrent ? currentConveyorCustomer.Portrait : null;
+        currentCustomerAvatar.sprite = showCurrent ? customer.Portrait : null;
         request.text = showCurrent ? NamiCampaign.LocalizedPromptTitle(current, useIndonesian) :
             game.spawner.FirstCustomerAtEntrance != null
-                ? (useIndonesian ? "Seret pelanggan ke meja kosong" : "Drag a customer to an empty desk") :
+                ? (useIndonesian ? "Ketuk atau seret pelanggan ke meja kosong" : "Tap or drag the customer at the door to a desk") :
                 (useIndonesian ? "Menunggu pelanggan" : "Waiting for a customer");
         RectTransform requestRect = request.rectTransform;
         requestRect.anchoredPosition = showCurrent ? new Vector2(48f, -8f) : new Vector2(7f, -6f);
@@ -390,11 +555,14 @@ public class UIManager : MonoBehaviour
         waitingQueue.Clear();
         foreach (CustomerController activeCustomer in game.spawner.ActiveCustomers)
         {
-            if (activeCustomer == null || (activeCustomer.Status != CustomerStatus.Waiting &&
-                activeCustomer.Status != CustomerStatus.Arriving)) continue;
-            if (showCurrent && activeCustomer.Prompt == current) continue;
+            if (activeCustomer == null || activeCustomer.IsLeaving || activeCustomer == currentConveyorCustomer) continue;
             waitingQueue.Add(activeCustomer);
         }
+        waitingQueue.Sort((a, b) =>
+        {
+            int order = ConveyorOrder(a).CompareTo(ConveyorOrder(b));
+            return order != 0 ? order : a.PatienceRemaining.CompareTo(b.PatienceRemaining);
+        });
 
         int nextScheduled = game.spawner.NextPromptIndex;
         for (int i = 0; i < upcomingAvatars.Length; i++)
@@ -406,14 +574,106 @@ public class UIManager : MonoBehaviour
             queuedCustomers[i] = queuedCustomer;
             bool visible = queuedPrompt != null;
             upcomingAvatars[i].gameObject.SetActive(visible);
+            string number = visible ? "#" + (queuedCustomer != null ? queuedCustomer.QueueNumber : FindPromptNumber(scheduled, queuedPrompt)) : "";
+            upcomingNumbers[i].rectTransform.sizeDelta = new Vector2(110f, 14f);
             upcomingNumbers[i].text = visible
-                ? "#" + (queuedCustomer != null ? queuedCustomer.QueueNumber : FindPromptNumber(scheduled, queuedPrompt)) : "";
+                ? number + "  " + (queuedCustomer != null ? ConveyorStatus(queuedCustomer) : (useIndonesian ? "SEGERA" : "SOON"))
+                : "";
+            upcomingNumbers[i].characterSpacing = 1f;
             upcomingTitles[i].text = visible ? NamiCampaign.LocalizedPromptTitle(queuedPrompt, useIndonesian) : "";
             upcomingAvatars[i].sprite = visible ? NamiWorld.CustomerPortraitFor(queuedPrompt.customerName) : null;
-            upcomingButtons[i].interactable = queuedCustomer != null && queuedCustomer.CanInteract &&
-                game.IsGameplayActive && game.prompts.State == PromptState.None && !game.IsTutorialRun;
+            upcomingAvatars[i].color = queuedCustomer != null ? Color.white : new Color(1f, 1f, 1f, .45f);
+            bool offerable = queuedCustomer != null && queuedCustomer.CanInteract && game.prompts.JobFor(queuedCustomer) == null;
+            upcomingButtons[i].interactable = offerable && game.IsGameplayActive;
+            bool seatedPatience = queuedCustomer != null && queuedCustomer.IsSeated;
+            upcomingPatience[i].gameObject.SetActive(seatedPatience);
+            if (seatedPatience)
+            {
+                float ratio = queuedCustomer.PatienceRatio;
+                upcomingPatience[i].rectTransform.sizeDelta = new Vector2(152f * ratio, 3f);
+                upcomingPatience[i].color = ratio < .25f ? Red : ratio < .5f ? Hex("F3C21F") : Green;
+            }
         }
         promptCard.interactable = canOpenQueue;
+    }
+
+    void UpdateHands()
+    {
+        var p = game.prompts;
+        int index = 0;
+        foreach (PromptJob job in p.HeldJobs)
+        {
+            if (index >= 2) break;
+            handJobs[index] = job;
+            bool result = job.Stage == JobStage.ResultInHand;
+            handBacks[index].color = result ? Hex("1F4B4F") : Raised;
+            handIcons[index].gameObject.SetActive(true);
+            handIcons[index].sprite = NamiArt.Frames != null && NamiArt.Frames.promptTicket != null ? NamiArt.Frames.promptTicket : job.Customer?.Portrait;
+            handIcons[index].color = result ? new Color(.55f, 1f, .95f) : Color.white;
+            string name = job.Customer != null ? job.Customer.Prompt.customerName : "?";
+            string title = NamiCampaign.LocalizedPromptTitle(job.Prompt, useIndonesian);
+            string style = PromptCraft.StyleName(job.Style, useIndonesian);
+            handLabels[index].text = result
+                ? (useIndonesian ? "<b>HASIL</b> untuk " : "<b>RESULT</b> for ") + name + "\n" + title + "\n" + (useIndonesian ? "Antar ke mejanya" : "Deliver to their desk")
+                : (useIndonesian ? "<b>KARTU</b> · " : "<b>CARD</b> · ") + name + "\n" + title + "\n" + (useIndonesian ? "Prompt " : "") + style +
+                  (useIndonesian ? "" : " prompt") + (job.PreferredMachine != null ? " > " + job.PreferredMachine.Type.ToString().ToUpperInvariant() : "");
+            handDiscards[index].transform.parent.gameObject.SetActive(true);
+            handDiscards[index].interactable = game.IsGameplayActive && !game.IsTutorialRun;
+            index++;
+        }
+        for (int i = index; i < 2; i++)
+        {
+            handJobs[i] = null;
+            handBacks[i].color = Hex("2F2A33");
+            handIcons[i].gameObject.SetActive(false);
+            handLabels[i].text = useIndonesian ? "<color=#8F8796>Tangan kosong</color>" : "<color=#8F8796>Empty hand</color>";
+            handDiscards[i].transform.parent.gameObject.SetActive(false);
+        }
+        progress.text = (useIndonesian ? "TANGAN " : "HANDS ") + p.HeldCount + "/" + PromptManager.HandCapacity;
+        instruction.text = NextStepHint();
+    }
+
+    string NextStepHint()
+    {
+        var p = game.prompts;
+        foreach (PromptJob job in p.Jobs)
+            if (job.Stage == JobStage.ResultInHand)
+                return useIndonesian ? "Ketuk " + job.Customer.Prompt.customerName + " untuk mengantar hasil." : "Tap " + job.Customer.Prompt.customerName + " to deliver the result.";
+        foreach (PromptJob job in p.Jobs)
+            if (job.Stage == JobStage.Ready)
+                return useIndonesian ? job.Machine.Type.ToString().ToUpperInvariant() + " SIAP! Ketuk mesin untuk mengambil hasil."
+                    : job.Machine.Type.ToString().ToUpperInvariant() + " READY! Tap it to collect the result.";
+        foreach (PromptJob job in p.Jobs)
+            if (job.Stage == JobStage.InHand)
+                return useIndonesian ? "Ketuk SPRING atau TIDAL untuk memasukkan kartu." : "Tap SPRING or TIDAL to load the card.";
+        if (MostUrgentPendingCustomer() != null)
+            return useIndonesian ? "Ketuk pelanggan (atau kartunya) untuk membaca permintaan. Kamu bisa melayani beberapa sekaligus."
+                : "Tap a customer (or their card) to read the request. You can juggle several at once.";
+        if (game.spawner.FirstCustomerAtEntrance != null)
+            return useIndonesian ? "Ketuk atau seret pelanggan di pintu ke meja kosong." : "Tap or drag the customer at the door to an empty desk.";
+        bool busy = false;
+        foreach (PromptJob job in p.Jobs) if (job.Stage == JobStage.Processing) busy = true;
+        if (busy) return useIndonesian ? "Mesin sedang bekerja. Siapkan langkah berikutnya." : "A machine is working. Plan your next move.";
+        return useIndonesian ? "Menunggu pelanggan..." : "Waiting for customers...";
+    }
+
+    void OnDiscardHand(int index)
+    {
+        if (index < 0 || index >= handJobs.Length || handJobs[index] == null || game == null) return;
+        if (game.prompts.DiscardHeld(handJobs[index]))
+            ShowMessage(useIndonesian ? "Dibuang. Pelanggan pergi." : "Discarded. The customer leaves.");
+    }
+
+    void UpdateRiverFx()
+    {
+        if (riverFxAnimator == null || game == null || game.resources == null) return;
+        int mode = game.resources.Water < 60 ? 1 : 0;
+        if (mode == riverFxMode) return;
+        riverFxMode = mode;
+        Sprite[] frames = mode == 1 ? NamiArt.Frames.riverDust : NamiArt.Frames.riverShimmer;
+        frames = NamiArt.Valid(frames);
+        riverFx.enabled = frames != null;
+        if (frames != null) riverFxAnimator.Play(frames, 4f, true);
     }
 
     static int FindPromptNumber(PromptData[] scheduled, PromptData prompt)
@@ -435,10 +695,7 @@ public class UIManager : MonoBehaviour
     {
         if (machine == null || game == null || game.prompts == null) return;
         HideMachineSelection();
-        if (game.prompts.State == PromptState.CarryingPrompt)
-            game.prompts.TryStartProcessing(machine);
-        else if (game.prompts.State == PromptState.ReadyAtMachine && game.prompts.CurrentMachine == machine)
-            game.prompts.TryCollectResult(machine);
+        FindAnyObjectByType<PlayerInteraction>()?.QueueMachine(machine);
     }
 
     void ClearSheet()
@@ -453,7 +710,57 @@ public class UIManager : MonoBehaviour
         sheet.anchorMin = sheet.anchorMax = new Vector2(.5f, .5f);
         sheet.pivot = new Vector2(.5f, .5f); sheet.anchoredPosition = Vector2.zero;
         Box(sheet, "Top accent", 0, 0, 700, 5, Blue);
+        StartUiRoutine(PopIn(sheet, .2f, .92f));
     }
+    void StartPhaseTransition()
+    {
+        if (transitionRoutine != null) StopCoroutine(transitionRoutine);
+        transitionRoutine = StartCoroutine(PhaseTransition());
+    }
+
+    /// <summary>Fade to dark, swap the screen, fade back in (unscaled, so it also works while paused).</summary>
+    IEnumerator PhaseTransition()
+    {
+        faderGroup.blocksRaycasts = true;
+        float start = faderGroup.alpha;
+        for (float t = 0f; t < .22f; t += Time.unscaledDeltaTime)
+        {
+            faderGroup.alpha = Mathf.Lerp(start, 1f, NamiArt.SmoothStep01(t / .22f));
+            yield return null;
+        }
+        faderGroup.alpha = 1f;
+        DrawScreen();
+        yield return null;
+        for (float t = 0f; t < .32f; t += Time.unscaledDeltaTime)
+        {
+            faderGroup.alpha = 1f - NamiArt.SmoothStep01(t / .32f);
+            yield return null;
+        }
+        faderGroup.alpha = 0f;
+        faderGroup.blocksRaycasts = false;
+        transitionRoutine = null;
+    }
+
+    void StartUiRoutine(IEnumerator routine)
+    {
+        if (isActiveAndEnabled) StartCoroutine(routine);
+    }
+
+    IEnumerator PopIn(RectTransform target, float duration, float fromScale)
+    {
+        if (target == null) yield break;
+        CanvasGroup group = target.GetComponent<CanvasGroup>();
+        if (group == null) group = target.gameObject.AddComponent<CanvasGroup>();
+        for (float t = 0f; t < duration && target != null; t += Time.unscaledDeltaTime)
+        {
+            float k = NamiArt.EaseOutBack(t / duration);
+            group.alpha = Mathf.Clamp01(t / (duration * .7f));
+            target.localScale = Vector3.one * Mathf.LerpUnclamped(fromScale, 1f, k);
+            yield return null;
+        }
+        if (target != null) { group.alpha = 1f; target.localScale = Vector3.one; }
+    }
+
     void Heading(string kicker, string title, string body)
     {
         Label(sheet, kicker, 44, 37, 612, 22, 12, Cyan, FontStyle.Bold);
@@ -497,6 +804,7 @@ public class UIManager : MonoBehaviour
         if (sheet != null) Destroy(sheet.gameObject);
         overlay.GetComponent<Image>().color = backdrop;
         sheet = Box(overlay, name, 0, 0, 1400, 800, Color.clear);
+        StartUiRoutine(PopIn(sheet, .35f, .985f));
     }
     void DrawMainMenu()
     {
@@ -549,16 +857,26 @@ public class UIManager : MonoBehaviour
         Box(dialogueBox, "Dialogue border", 0, 0, 1256, 8, Blue);
         ImageArt(sheet, "Nami story portrait", NamiWorld.namiPortrait, 188, 250, 164, 260);
         ImageArt(sheet, "Boss story portrait", NamiWorld.bossPortrait, 950, 250, 164, 260);
+        bool namiSpeaks = line.speaker.StartsWith("Nami");
+        bool bossSpeaks = line.speaker.StartsWith("Boss");
+        Color dim = new Color(.42f, .42f, .5f, 1f);
+        sheet.Find("Nami story portrait").GetComponent<Image>().color = namiSpeaks || (!bossSpeaks && !namiSpeaks) ? Color.white : dim;
+        sheet.Find("Boss story portrait").GetComponent<Image>().color = bossSpeaks || (!bossSpeaks && !namiSpeaks) ? Color.white : dim;
+        StartUiRoutine(PopIn(namiSpeaks ? sheet.Find("Nami story portrait") as RectTransform :
+            bossSpeaks ? sheet.Find("Boss story portrait") as RectTransform : dialogueBox, .25f, .96f));
         Label(dialogueBox, line.speaker, 42, 30, 760, 38, 23, Hex("237C93"), FontStyle.Bold);
         TMP_Text storyText = Label(dialogueBox, line.text, 42, 80, 1160, 90, 21, Ink);
         storyText.characterSpacing = 1f;
         storyText.enableAutoSizing = true;
         storyText.fontSizeMin = 14;
         storyText.fontSizeMax = 21;
+        storyTextRef = storyText;
+        if (typewriterRoutine != null) StopCoroutine(typewriterRoutine);
+        typewriterRoutine = isActiveAndEnabled ? StartCoroutine(Typewriter(storyText)) : null;
         bool finalLine = dialogueIndex >= NamiCampaign.DialogueCount(game.CurrentDay, useIndonesian) - 1;
         Button nextDialogue = Action(dialogueBox, finalLine
-            ? (useIndonesian ? "Lanjut ke pengantar shift  →" : "Continue to shift briefing  →")
-            : (useIndonesian ? "Lanjut  →" : "Continue  →"),
+            ? (useIndonesian ? "Lanjut ke pengantar shift  >" : "Continue to shift briefing  >")
+            : (useIndonesian ? "Lanjut  >" : "Continue  >"),
             888, 174, 330, 56, Blue, AdvanceDialogue);
         TMP_Text nextDialogueLabel = nextDialogue.GetComponentInChildren<TMP_Text>();
         nextDialogueLabel.characterSpacing = 1f;
@@ -592,9 +910,16 @@ public class UIManager : MonoBehaviour
         queueLabel.enableAutoSizing = true;
         queueLabel.fontSizeMin = 10;
         queueLabel.fontSizeMax = 14;
+        var tipCard = Box(card, "Prompt tip", 42, 560, 430, 78, Hex("1D2A33"));
+        Label(tipCard, useIndonesian ? "KIAT PROMPT HARI INI" : "PROMPT TIP OF THE DAY", 14, 8, 400, 18, 11, Cyan, FontStyle.Bold);
+        TMP_Text tip = Label(tipCard, PromptCraft.TipForDay(game.CurrentDay, useIndonesian), 14, 28, 404, 46, 13, Cream);
+        tip.characterSpacing = 0f;
+        tip.enableAutoSizing = true;
+        tip.fontSizeMin = 10;
+        tip.fontSizeMax = 13;
         var imageFrame = Box(card, "River snapshot frame", 510, 34, 490, 438, Panel);
         ImageArtCover(imageFrame, "Veridian river snapshot", CurrentRiverSnapshot(), 0, 0, 490, 438);
-        Action(card, useIndonesian ? "Mulai shift  →" : "Start shift  →", 510, 504, 490, 92, Blue, OnStartShift);
+        Action(card, useIndonesian ? "Mulai shift  >" : "Start shift  >", 510, 504, 490, 92, Blue, OnStartShift);
     }
     void DrawEnding()
     {
@@ -658,7 +983,8 @@ public class UIManager : MonoBehaviour
         Box(right, "Snapshot caption backing", 16, 16, 242, 28, Ink);
         Label(right, "ENVIRONMENT SNAPSHOT", 25, 18, 225, 24, 12, Cream, FontStyle.Bold);
 
-        Button quit = Action(sheet, "Save & quit to menu", 52, 546, 320, 48, Color.clear, OnBackToMenu);
+        DrawEfficiencyReport();
+        Button quit = Action(sheet, "Save & quit to menu", 822, 600, 424, 44, Color.clear, OnBackToMenu);
         quit.GetComponent<Image>().color = Color.clear;
         TMP_Text quitLabel = quit.GetComponentInChildren<TMP_Text>();
         quitLabel.color = Cyan;
@@ -666,8 +992,49 @@ public class UIManager : MonoBehaviour
         quitLabel.enableAutoSizing = true;
         quitLabel.fontSizeMin = 11;
         quitLabel.fontSizeMax = 13;
-        Action(sheet, game.days.IsLastDay ? "See ending  →" : "Next day  →", 822, 486, 424, 82, Blue, OnNextDay);
+        Action(sheet, game.days.IsLastDay ? "See ending  >" : "Next day  >", 822, 486, 424, 82, Blue, OnNextDay);
     }
+    void DrawEfficiencyReport()
+    {
+        PromptEfficiencyStats stats = game.prompts.ShiftStats;
+        var panel = Box(sheet, "Prompt efficiency panel", 34, 486, 772, 196, Card);
+        Label(panel, useIndonesian ? "Efisiensi prompt" : "Prompt efficiency", 20, 14, 400, 30, 20, Cyan, FontStyle.Bold);
+        int total = stats.TotalSent;
+        float score = total == 0 ? (stats.junkDeclined > 0 ? 1f : 0f) : (float)stats.clearSent / total;
+        score -= stats.redos * .15f + stats.junkProcessed * .25f;
+        string grade = total == 0 && stats.junkDeclined == 0 ? "-" : score >= .85f ? "A" : score >= .6f ? "B" : score >= .35f ? "C" : "D";
+        Color gradeColor = grade == "A" ? Green : grade == "B" ? Cyan : grade == "C" ? Hex("F3C21F") : Red;
+        var gradeBox = Box(panel, "Grade", 684, 14, 70, 70, gradeColor);
+        TMP_Text gradeText = Label(gradeBox, grade, 0, 4, 70, 62, 44, Ink, FontStyle.Bold);
+        gradeText.alignment = TextAlignmentOptions.Center;
+        string[] lines = useIndonesian
+            ? new[]
+            {
+                "Prompt jelas dikirim: " + stats.clearSent + " / " + total,
+                "Bertele-tele: " + stats.ramblingSent + "   ·   Samar: " + stats.vagueSent + "   ·   Diulang: " + stats.redos,
+                "Air terbuang (basa-basi, berlebihan, ulang): " + stats.waterWasted,
+                "Permintaan tak perlu AI yang ditolak: " + stats.junkDeclined + "   ·   tetap diproses: " + stats.junkProcessed
+            }
+            : new[]
+            {
+                "Clear prompts sent: " + stats.clearSent + " / " + total,
+                "Rambling: " + stats.ramblingSent + "   ·   Vague: " + stats.vagueSent + "   ·   Redos: " + stats.redos,
+                "Water wasted (filler, overkill, redos): " + stats.waterWasted,
+                "Requests that didn't need AI, declined: " + stats.junkDeclined + "   ·   processed anyway: " + stats.junkProcessed
+            };
+        for (int i = 0; i < lines.Length; i++)
+        {
+            TMP_Text line = Label(panel, lines[i], 20, 52 + i * 26, 650, 24, 13, Cream);
+            line.characterSpacing = 0f;
+        }
+        TMP_Text tip = Label(panel, (useIndonesian ? "KIAT: " : "TIP: ") + PromptCraft.TipForDay(Mathf.Min(7, game.CurrentDay + 1), useIndonesian),
+            20, 160, 734, 30, 13, Hex("8BE8F0"), FontStyle.Bold);
+        tip.characterSpacing = 0f;
+        tip.enableAutoSizing = true;
+        tip.fontSizeMin = 10;
+        tip.fontSizeMax = 13;
+    }
+
     void StatusLine(Transform parent, Sprite icon, string title, int value, float x, float y, float width, Color fillColor)
     {
         ImageArt(parent, title + " icon", icon, x, y, 38, 38);
@@ -693,7 +1060,7 @@ public class UIManager : MonoBehaviour
             title == "Water" ? Blue : Hex("F3D51F"));
         Label(parent, after + "%", 192, y + 3, 50, 24, 14, Cream);
         int delta = after - before;
-        string change = before + " → " + after + " (" + (delta > 0 ? "+" : "") + delta + ")";
+        string change = (delta > 0 ? "+" : "") + delta + (useIndonesian ? " hari ini" : " today");
         Label(parent, change, 246, y + 3, 138, 24, 14, delta < 0 ? Red : Green, FontStyle.Bold);
     }
     string EndingTitle(EndingType ending)
@@ -799,77 +1166,137 @@ public class UIManager : MonoBehaviour
     void OnTapPromptCard()
     {
         if (game == null || !game.IsGameplayActive) return;
-        if (game.prompts.State == PromptState.Offered)
+        if (game.prompts.OfferedCustomer != null)
         {
-            ShowPromptDetail(game.prompts.CurrentPrompt);
+            ShowPromptDetail(game.prompts.OfferedCustomer.Prompt);
             return;
         }
-        if (game.prompts.State != PromptState.None) return;
         CustomerController customer = currentConveyorCustomer;
-        if (customer != null && customer.Status == CustomerStatus.Waiting)
-            game.prompts.TryOffer(customer);
+        if (customer != null && customer.CanInteract) game.prompts.TryOffer(customer);
     }
 
+    /// <summary>
+    /// The prompt workbench: read the customer's need, pick which of three drafts to send
+    /// (vague, rambling or clear), then choose the machine. Patience drains slowly while reading.
+    /// </summary>
     public void ShowPromptDetail(PromptData p)
     {
         if (!built || p == null) return;
         promptOpen = true;
+        workbenchCustomer = game.prompts.OfferedCustomer;
+        selectedStyle = null;
         ClearSheet();
-        sheet.sizeDelta = new Vector2(960, 450);
+        sheet.sizeDelta = new Vector2(1000, 600);
         sheet.GetComponent<Image>().color = Cream;
         if (sheet.Find("Top accent") != null) sheet.Find("Top accent").gameObject.SetActive(false);
         sheet.anchorMin = sheet.anchorMax = new Vector2(.5f, .5f);
         sheet.pivot = new Vector2(.5f, .5f);
-        float hiddenBelowScreen = Mathf.Max(450f, (overlay.rect.height + sheet.sizeDelta.y) * .5f);
+        float hiddenBelowScreen = Mathf.Max(600f, (overlay.rect.height + sheet.sizeDelta.y) * .5f);
         sheet.anchoredPosition = new Vector2(0f, -hiddenBelowScreen);
-        Box(sheet, "Bottom sheet handle", 444, 8, 72, 8, Hex("A7A7A7"));
-        int queueNumber = game.prompts.CurrentCustomer != null ? game.prompts.CurrentCustomer.QueueNumber : 1;
+        Box(sheet, "Bottom sheet handle", 464, 8, 72, 8, Hex("A7A7A7"));
+        CustomerController customer = workbenchCustomer;
+        int queueNumber = customer != null ? customer.QueueNumber : 1;
         TMP_Text title = Label(sheet, "#" + queueNumber + "   " + NamiCampaign.LocalizedPromptTitle(p, useIndonesian),
-            28, 24, 790, 44, 26, Ink, FontStyle.Bold);
+            28, 22, 830, 40, 24, Ink, FontStyle.Bold);
         title.characterSpacing = 1f;
-        Action(sheet, "X", 855, 18, 72, 72, Raised, HidePromptDetail);
-        var copy = Box(sheet, "Prompt copy", 28, 82, 904, 84, Hex("F0EEF0"));
-        TMP_Text description = Label(copy, NamiCampaign.LocalizedPromptDescription(p, useIndonesian),
-            18, 10, 868, 64, 16, Ink);
-        description.characterSpacing = 1f;
-        description.enableAutoSizing = true;
-        description.fontSizeMin = 12;
-        description.fontSizeMax = 16;
-        var profile = Box(sheet, "Customer profile", 28, 180, 904, 82, Hex("D9D9D9"));
-        Sprite customerPortrait = game.prompts.CurrentCustomer != null
-            ? game.prompts.CurrentCustomer.Portrait : NamiWorld.CustomerPortraitFor(p.customerName);
-        ImageArt(profile, "Customer avatar", customerPortrait, 12, 12, 58, 58);
-        Label(profile, p.customerName, 88, 10, 450, 26, 18, Ink, FontStyle.Bold).characterSpacing = 1f;
-        TMP_Text customerContext = Label(profile, NamiCampaign.LocalizedCustomerContext(p, useIndonesian),
-            88, 40, 560, 26, 14, Ink);
+        title.enableAutoSizing = true;
+        title.fontSizeMin = 16;
+        title.fontSizeMax = 24;
+        Action(sheet, "X", 908, 16, 64, 58, Raised, OnClosePromptDetail);
+
+        var profile = Box(sheet, "Customer profile", 28, 70, 944, 70, Hex("D9D9D9"));
+        Sprite customerPortrait = customer != null ? customer.Portrait : NamiWorld.CustomerPortraitFor(p.customerName);
+        ImageArt(profile, "Customer avatar", customerPortrait, 10, 6, 58, 58);
+        Label(profile, p.customerName, 80, 8, 300, 24, 17, Ink, FontStyle.Bold).characterSpacing = 1f;
+        TMP_Text customerContext = Label(profile, NamiCampaign.LocalizedCustomerContext(p, useIndonesian), 80, 36, 420, 24, 13, Ink);
         customerContext.characterSpacing = 0f;
         customerContext.enableAutoSizing = true;
-        customerContext.fontSizeMin = 11;
-        customerContext.fontSizeMax = 14;
-        Label(profile, useIndonesian ? "Kesabaran" : "Patience", 690, 10, 100, 20, 13, Ink);
-        promptPatienceText = Label(profile, "", 800, 10, 78, 20, 13, Ink, FontStyle.Bold);
+        customerContext.fontSizeMin = 10;
+        customerContext.fontSizeMax = 13;
+        if (customer != null && customer.NeedsRetry)
+        {
+            var retry = Box(profile, "Redo badge", 512, 10, 150, 26, Hex("E07B24"));
+            TMP_Text retryText = Label(retry, useIndonesian ? "ULANGI 1/1" : "REDO 1/1", 4, 1, 142, 24, 12, Cream, FontStyle.Bold);
+            retryText.alignment = TextAlignmentOptions.Center;
+            Label(profile, useIndonesian ? "Hasil terakhir meleset." : "Last result missed.", 512, 40, 170, 22, 11, Ink);
+        }
+        Label(profile, useIndonesian ? "Kesabaran" : "Patience", 700, 8, 120, 20, 12, Ink);
+        promptPatienceText = Label(profile, "", 840, 8, 92, 20, 12, Ink, FontStyle.Bold);
         promptPatienceText.alignment = TextAlignmentOptions.MidlineRight;
-        promptPatienceFill = Bar(profile, "Profile patience", 690, 40, 188, 9, Green);
-        var badge = Box(profile, "Reservoir badge", 690, 54, 188, 22, Raised);
+        promptPatienceFill = Bar(profile, "Profile patience", 700, 32, 232, 9, Green);
+        var badge = Box(profile, "Reservoir badge", 700, 44, 232, 20, Raised);
         promptReservoirBadge = badge.GetComponent<Image>();
-        promptReservoirText = Label(badge, "", 4, 1, 180, 20, 11, Cream, FontStyle.Bold);
+        promptReservoirText = Label(badge, "", 4, 1, 224, 18, 11, Cream, FontStyle.Bold);
         promptReservoirText.alignment = TextAlignmentOptions.Center;
         promptReservoirText.characterSpacing = 1f;
-        promptReservoirText.enableAutoSizing = true;
-        promptReservoirText.fontSizeMin = 9;
-        promptReservoirText.fontSizeMax = 11;
 
-        promptSpringButton = Action(sheet, useIndonesian ? "SPRING -8 air" : "SPRING -8 water",
-            28, 282, 272, 48, Blue, () => UsePromptMachine(spring));
-        promptTidalButton = Action(sheet, useIndonesian ? "TIDAL -14 air" : "TIDAL -14 water",
-            310, 282, 272, 48, Blue, () => UsePromptMachine(tidal));
+        Label(sheet, useIndonesian ? "KEBUTUHAN PELANGGAN" : "WHAT THEY NEED", 28, 148, 400, 18, 11, Hex("237C93"), FontStyle.Bold);
+        TMP_Text description = Label(sheet, NamiCampaign.LocalizedPromptDescription(p, useIndonesian), 28, 166, 944, 40, 15, Ink);
+        description.characterSpacing = 0f;
+        description.enableAutoSizing = true;
+        description.fontSizeMin = 11;
+        description.fontSizeMax = 15;
+
+        Label(sheet, useIndonesian ? "PROMPT MANA YANG AKAN KAMU KIRIM KE AI?" : "WHICH PROMPT WILL YOU SEND TO THE AI?", 28, 212, 700, 18, 11, Hex("237C93"), FontStyle.Bold);
+        variantArea = Box(sheet, "Prompt drafts", 28, 232, 944, 222, Color.clear);
+        variantArea.GetComponent<Image>().raycastTarget = false;
+        currentVariants = PromptCraft.Variants(p, useIndonesian);
+        variantButtons = new Button[currentVariants.Length];
+        variantFrames = new Image[currentVariants.Length];
+        for (int i = 0; i < currentVariants.Length; i++)
+        {
+            PromptVariant variant = currentVariants[i];
+            var frame = Box(variantArea, "Draft frame " + (i + 1), 0, i * 74, 944, 68, Hex("B9B4BC"));
+            variantFrames[i] = frame.GetComponent<Image>();
+            var surface = Box(frame, "Draft " + (i + 1), 3, 3, 938, 62, Hex("F4F1F5"));
+            var button = surface.gameObject.AddComponent<Button>();
+            button.targetGraphic = surface.GetComponent<Image>();
+            int choice = i;
+            button.onClick.AddListener(() => SelectPromptDraft(choice));
+            variantButtons[i] = button;
+            Label(surface, ((char)('A' + i)).ToString(), 10, 6, 26, 50, 22, Hex("237C93"), FontStyle.Bold).alignment = TextAlignmentOptions.Center;
+            TMP_Text text = Label(surface, "“" + variant.text + "”", 44, 4, 740, 54, 13, Ink);
+            text.characterSpacing = 0f;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 9;
+            text.fontSizeMax = 13;
+            text.alignment = TextAlignmentOptions.MidlineLeft;
+            TMP_Text size = Label(surface, variant.words + (useIndonesian ? " kata" : " words") + "\n~" + variant.EstimatedTokens + " tokens",
+                790, 8, 140, 46, 11, Hex("6B6470"), FontStyle.Bold);
+            size.alignment = TextAlignmentOptions.MidlineRight;
+            size.characterSpacing = 0f;
+        }
+
+        promptSpringButton = Action(sheet, "SPRING", 28, 466, 300, 54, Blue, () => UsePromptMachine(spring));
+        promptTidalButton = Action(sheet, "TIDAL", 338, 466, 300, 54, Hex("6E4FB0"), () => UsePromptMachine(tidal));
         ConfigureCompactButtonLabel(promptSpringButton);
         ConfigureCompactButtonLabel(promptTidalButton);
-
-        promptRejectButton = Action(sheet, useIndonesian ? "Tolak / Buang" : "Reject / Discard", 28, 360, 442, 70, Red, OnRejectPrompt);
-        Action(sheet, useIndonesian ? "Kembali" : "Back", 490, 360, 442, 70, Raised, HidePromptDetail);
+        promptRejectButton = Action(sheet, useIndonesian ? "Tolak" : "Decline", 648, 466, 160, 54, Red, OnRejectPrompt);
+        ConfigureCompactButtonLabel(promptRejectButton);
+        Button later = Action(sheet, useIndonesian ? "Nanti" : "Later", 818, 466, 154, 54, Raised, OnClosePromptDetail);
+        ConfigureCompactButtonLabel(later);
+        workbenchHint = Label(sheet, "", 28, 530, 944, 56, 13, Hex("3B3540"));
+        workbenchHint.characterSpacing = 0f;
+        workbenchHint.enableAutoSizing = true;
+        workbenchHint.fontSizeMin = 10;
+        workbenchHint.fontSizeMax = 13;
         UpdatePromptResourceStatus();
-        promptSlideRoutine = StartCoroutine(SlidePromptSheet());
+        promptSlideRoutine = isActiveAndEnabled ? StartCoroutine(SlidePromptSheet()) : null;
+    }
+
+    void SelectPromptDraft(int index)
+    {
+        if (currentVariants == null || index < 0 || index >= currentVariants.Length) return;
+        selectedStyle = currentVariants[index].style;
+        for (int i = 0; i < variantFrames.Length; i++)
+            if (variantFrames[i] != null) variantFrames[i].color = i == index ? Cyan : Hex("B9B4BC");
+        UpdatePromptResourceStatus();
+    }
+
+    void OnClosePromptDetail()
+    {
+        game?.prompts?.CloseOffer();
+        HidePromptDetail();
     }
 
     IEnumerator SlidePromptSheet()
@@ -892,9 +1319,13 @@ public class UIManager : MonoBehaviour
 
     void UsePromptMachine(MachineController machine)
     {
-        if (machine == null || game == null || game.prompts == null || game.prompts.State != PromptState.Offered)
+        if (machine == null || game == null || game.prompts == null || game.prompts.OfferedCustomer == null) return;
+        if (selectedStyle == null)
+        {
+            ShowMessage(useIndonesian ? "Pilih dulu prompt yang akan dikirim." : "Pick which prompt to send first.");
             return;
-        if (!game.prompts.AcceptPrompt()) return;
+        }
+        if (game.prompts.AcceptPrompt(selectedStyle.Value, machine) == null) return;
         if (game.IsTutorialRun) tutorialSelectedMachine = machine;
         FindAnyObjectByType<PlayerInteraction>()?.QueueMachine(machine);
     }
@@ -903,15 +1334,43 @@ public class UIManager : MonoBehaviour
     {
         if (!promptOpen || game == null || game.resources == null) return;
         int availableWater = game.resources.Water;
-        bool springAvailable = availableWater >= 8;
-        bool tidalAvailable = availableWater >= 14;
-        if (promptSpringButton != null) promptSpringButton.interactable = springAvailable;
-        if (promptTidalButton != null) promptTidalButton.interactable = tidalAvailable;
+        bool handsFull = game.prompts.HandsFull;
+        bool chosen = selectedStyle != null;
+        PromptStyle style = chosen ? selectedStyle.Value : PromptStyle.Clear;
+        int springCost = spring != null ? spring.CostFor(style) : 8;
+        int tidalCost = tidal != null ? tidal.CostFor(style) : 14;
+        if (promptSpringButton != null)
+        {
+            promptSpringButton.interactable = chosen && !handsFull && availableWater >= springCost;
+            promptSpringButton.GetComponentInChildren<TMP_Text>().text = chosen
+                ? "SPRING  -" + springCost + (useIndonesian ? " air" : " water") : (useIndonesian ? "SPRING · ringan" : "SPRING · light");
+        }
+        if (promptTidalButton != null)
+        {
+            promptTidalButton.interactable = chosen && !handsFull && availableWater >= tidalCost;
+            promptTidalButton.GetComponentInChildren<TMP_Text>().text = chosen
+                ? "TIDAL  -" + tidalCost + (useIndonesian ? " air" : " water") : (useIndonesian ? "TIDAL · kuat" : "TIDAL · powerful");
+        }
         if (promptRejectButton != null) promptRejectButton.interactable = !game.IsTutorialRun;
         if (promptReservoirBadge != null)
             promptReservoirBadge.color = availableWater < 30 ? Red : availableWater < 60 ? Hex("D99B2B") : Green;
         if (promptReservoirText != null)
             promptReservoirText.text = (useIndonesian ? "Cadangan air: " : "Reservoir: ") + availableWater + "%";
+        if (workbenchHint != null)
+        {
+            string hint;
+            if (handsFull)
+                hint = useIndonesian ? "<color=#C0352B><b>Tangan penuh (2/2).</b></color> Masukkan kartu ke mesin atau antar hasil dulu. Kamu tetap bisa membaca permintaan ini."
+                    : "<color=#C0352B><b>Hands full (2/2).</b></color> Load a machine or deliver a result first. You can still read this request.";
+            else if (!chosen)
+                hint = useIndonesian ? "Prompt yang baik = <b>tujuan jelas + konteks + format</b>, tanpa basa-basi. Setiap token memakai air pendingin. Tidak semua permintaan butuh AI."
+                    : "A good prompt = <b>clear goal + context + format</b>, no filler. Every token uses cooling water. Not every request needs AI.";
+            else
+                hint = useIndonesian
+                    ? "SPRING murah dan cukup untuk permintaan sehari-hari jika prompt-nya jelas. TIDAL untuk analisis yang benar-benar rumit."
+                    : "SPRING is cheap and enough for everyday requests when the prompt is clear. TIDAL is for genuinely complex analysis.";
+            workbenchHint.text = hint;
+        }
     }
 
     public void HidePromptDetail()
@@ -925,13 +1384,22 @@ public class UIManager : MonoBehaviour
         promptRejectButton = null;
         promptReservoirBadge = null;
         promptReservoirText = null;
+        workbenchHint = null;
+        variantArea = null;
+        variantButtons = null;
+        variantFrames = null;
+        workbenchCustomer = null;
+        selectedStyle = null;
         if (built) DrawScreen();
     }
     public void HideMachineSelection() { if (built && overlay != null && overlay.gameObject.activeSelf) DrawScreen(); }
     public void ShowMessage(string text)
     {
-        message = LocalizeText(text);
-        messageUntil = Time.unscaledTime + 2.5f;
+        string localized = LocalizeText(text);
+        if (localized != lastToast || Time.unscaledTime >= messageUntil) toastShownAt = Time.unscaledTime;
+        lastToast = localized;
+        message = localized;
+        messageUntil = Time.unscaledTime + 2.6f;
     }
 
     public void ShowReaction(string text)
@@ -947,14 +1415,14 @@ public class UIManager : MonoBehaviour
         ShowReaction(text, customerPortrait, waterCost, 8, 3, false);
 
     public void ShowReaction(string text, Sprite customerPortrait, int waterCost, int happinessChange,
-        int socialChange, bool isJunkPrompt, PromptData prompt = null)
+        int socialChange, bool isJunkPrompt, PromptData prompt = null) =>
+        ShowReaction(text, customerPortrait, waterCost, happinessChange, socialChange, isJunkPrompt, prompt, null);
+
+    /// <summary>Non-blocking reaction card: the shift keeps running while it is on screen.</summary>
+    public void ShowReaction(string text, Sprite customerPortrait, int waterCost, int happinessChange,
+        int socialChange, bool isJunkPrompt, PromptData prompt, string lesson)
     {
-        if (!built) { ShowMessage(text); return; }
-        ClearSheet();
-        sheet.sizeDelta = new Vector2(720, 420);
-        Label(sheet, useIndonesian ? "Reaksi pelanggan" : "Customer reaction", 34, 30, 580, 38, 27, Cream, FontStyle.Bold);
-        ImageArt(sheet, "Reaction avatar", customerPortrait != null ? customerPortrait : NamiWorld.CustomerPortraitFor(""), 58, 106, 82, 118);
-        Label(sheet, "☺", 178, 104, 50, 50, 34, Hex("F3D51F"), FontStyle.Bold);
+        if (!built || reactionPanel == null) { ShowMessage(text); return; }
         bool satisfied = text == "Customer satisfied!";
         bool disappointed = text == "Customer disappointed with the result.";
         int variant = reactionIndex++ % 3;
@@ -966,11 +1434,9 @@ public class UIManager : MonoBehaviour
         if (isJunkPrompt)
         {
             reactionText = useIndonesian
-                ? "Permintaan “" + topic + "” tidak seharusnya menyesatkan orang."
-                : "I shouldn't help mislead people with “" + topic + ".”";
-            thanks = useIndonesian
-                ? "Aku akan memakai AI untuk hal yang lebih jujur."
-                : "I'll use AI for something more honest.";
+                ? "Permintaan “" + topic + "” sebenarnya tidak perlu AI."
+                : "Honestly, “" + topic + "” didn't need AI.";
+            thanks = useIndonesian ? "Aku akan memakai AI untuk hal yang lebih berguna." : "I'll use AI for something more useful.";
         }
         else if (satisfied)
         {
@@ -990,50 +1456,85 @@ public class UIManager : MonoBehaviour
                 : "The result for “" + topic + "” doesn't quite solve my problem.";
             thanks = useIndonesian ? thanksIndonesian[variant] : thanksEnglish[variant];
         }
-        else
-        {
-            if (useIndonesian)
-                reactionText = reactionText == "Customer satisfied!" ? "Pelanggan puas!" :
-                    reactionText == "Customer disappointed with the result." ? "Pelanggan kecewa dengan hasilnya." : reactionText;
-            thanks = useIndonesian ? "Terima kasih atas bantuanmu." : "Thanks for your help.";
-        }
-        TMP_Text reactionDialogue = Label(sheet, "“" + reactionText + "\n" + thanks + "”", 220, 100, 450, 124, 18, Cream);
-        reactionDialogue.characterSpacing = 0f;
-        reactionDialogue.enableAutoSizing = true;
-        reactionDialogue.fontSizeMin = 13;
-        reactionDialogue.fontSizeMax = 18;
-        reactionDialogue.textWrappingMode = TextWrappingModes.Normal;
-        reactionDialogue.overflowMode = TextOverflowModes.Overflow;
-        reactionDialogue.alignment = TextAlignmentOptions.MidlineLeft;
-        Button happinessBadge = Action(sheet,
-            (useIndonesian ? "Kebahagiaan " : "Happiness ") + SignedChange(happinessChange),
-            225, 258, 170, 40, happinessChange < 0 ? Red : Hex("F3D51F"), () => { });
-        TMP_Text happinessBadgeLabel = happinessBadge.GetComponentInChildren<TMP_Text>();
-        happinessBadgeLabel.characterSpacing = 1f;
-        happinessBadgeLabel.enableAutoSizing = true;
-        happinessBadgeLabel.fontSizeMin = 10;
-        happinessBadgeLabel.fontSizeMax = 14;
-        Button socialBadge = Action(sheet,
-            (useIndonesian ? "Sosial " : "Social ") + SignedChange(socialChange),
-            400, 258, 130, 40, socialChange < 0 ? Red : Green, () => { });
-        TMP_Text socialBadgeLabel = socialBadge.GetComponentInChildren<TMP_Text>();
-        socialBadgeLabel.characterSpacing = 1f;
-        socialBadgeLabel.enableAutoSizing = true;
-        socialBadgeLabel.fontSizeMin = 10;
-        socialBadgeLabel.fontSizeMax = 14;
-        Button waterBadge = Action(sheet, useIndonesian ? "Air -" + waterCost : "Water -" + waterCost,
-            535, 258, 150, 40, Blue, () => { });
-        TMP_Text waterBadgeLabel = waterBadge.GetComponentInChildren<TMP_Text>();
-        waterBadgeLabel.characterSpacing = 1f;
-        waterBadgeLabel.enableAutoSizing = true;
-        waterBadgeLabel.fontSizeMin = 10;
-        waterBadgeLabel.fontSizeMax = 14;
-        Action(sheet, useIndonesian ? "Pelanggan pergi →" : "Customer leaves →", 34, 342, 651, 54, Blue, OnCloseReaction);
+        else thanks = useIndonesian ? "Terima kasih atas bantuanmu." : "Thanks for your help.";
+
+        reactionAvatar.gameObject.SetActive(true);
+        reactionAvatar.sprite = customerPortrait != null ? customerPortrait : NamiWorld.CustomerPortraitFor("");
+        reactionTitle.text = (prompt != null ? prompt.customerName + " · " : "") +
+            (satisfied ? (useIndonesian ? "Puas!" : "Happy!") : disappointed ? (useIndonesian ? "Kecewa" : "Disappointed") : (useIndonesian ? "Reaksi" : "Reaction"));
+        reactionTitle.color = satisfied && !isJunkPrompt ? Cyan : Hex("F2A65A");
+        reactionBody.text = "“" + reactionText + " " + thanks + "”";
+        reactionStats.text = (useIndonesian ? "Kebahagiaan " : "Happiness ") + SignedChange(happinessChange) + "    " +
+            (useIndonesian ? "Sosial " : "Social ") + SignedChange(socialChange) + "    " +
+            (useIndonesian ? "Air -" : "Water -") + waterCost;
+        bool goodLesson = satisfied && !isJunkPrompt && lesson != null && !lesson.Contains("+") &&
+            !lesson.StartsWith("Overkill") && !lesson.StartsWith("Berlebihan") && !lesson.StartsWith("TIDAL");
+        reactionLesson.text = string.IsNullOrEmpty(lesson) ? "" : (useIndonesian ? "PELAJARAN PROMPT: " : "PROMPT LESSON: ") + lesson;
+        reactionLesson.color = goodLesson ? Hex("8BE8F0") : Hex("F2A65A");
+        OpenReactionPanel(5.5f);
     }
+
+    /// <summary>Lesson-only card (after declining a request or when a result needs a redo).</summary>
+    public void ShowLesson(string lesson, bool positive)
+    {
+        if (!built || reactionPanel == null || string.IsNullOrEmpty(lesson)) return;
+        reactionAvatar.gameObject.SetActive(false);
+        reactionTitle.text = positive ? (useIndonesian ? "Keputusan bagus" : "Good call") : (useIndonesian ? "Kiat prompt" : "Prompt tip");
+        reactionTitle.color = positive ? Cyan : Hex("F2A65A");
+        reactionBody.text = "";
+        reactionStats.text = "";
+        reactionLesson.text = lesson;
+        reactionLesson.color = positive ? Hex("8BE8F0") : Hex("F2A65A");
+        OpenReactionPanel(4.5f);
+    }
+
+    void OpenReactionPanel(float seconds)
+    {
+        reactionShownAt = Time.unscaledTime;
+        reactionUntil = reactionShownAt + seconds;
+        reactionPanel.gameObject.SetActive(true);
+    }
+
+    void UpdateReactionPanel()
+    {
+        if (reactionPanel == null || !reactionPanel.gameObject.activeSelf) return;
+        bool visibleScreen = game != null && game.Phase == GamePhase.Playing;
+        float now = Time.unscaledTime;
+        float inT = Mathf.Clamp01((now - reactionShownAt) / .25f);
+        float outT = Mathf.Clamp01((reactionUntil - now) / .4f);
+        reactionGroup.alpha = visibleScreen ? Mathf.Min(inT, outT) : 0f;
+        reactionPanel.anchoredPosition = new Vector2(196f, -588f - (1f - NamiArt.SmoothStep01(inT)) * 30f);
+        if (now >= reactionUntil || !visibleScreen) reactionPanel.gameObject.SetActive(false);
+    }
+
     static string SignedChange(int change) => (change > 0 ? "+" : "") + change;
+
+    IEnumerator Typewriter(TMP_Text text)
+    {
+        text.ForceMeshUpdate();
+        int total = text.textInfo.characterCount;
+        text.maxVisibleCharacters = 0;
+        float shown = 0f;
+        while (text != null && shown < total)
+        {
+            shown += Time.unscaledDeltaTime * 55f;
+            text.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(shown));
+            yield return null;
+        }
+        if (text != null) text.maxVisibleCharacters = 99999;
+        typewriterRoutine = null;
+    }
 
     void AdvanceDialogue()
     {
+        // First tap finishes the line being typed; the next tap moves on.
+        if (typewriterRoutine != null && storyTextRef != null)
+        {
+            StopCoroutine(typewriterRoutine);
+            typewriterRoutine = null;
+            storyTextRef.maxVisibleCharacters = 99999;
+            return;
+        }
         int lineCount = NamiCampaign.DialogueCount(game.CurrentDay, useIndonesian);
         if (dialogueIndex >= lineCount - 1)
         {
@@ -1225,7 +1726,7 @@ public class UIManager : MonoBehaviour
         tutorialCallout.gameObject.SetActive(tutorialStep != 7);
         game.spawner.SetDropHighlights(tutorialStep == 0);
 
-        string targetLabel = confirming ? (useIndonesian ? "✓ BERHASIL!" : "✓ NICE WORK!") : TutorialTargetLabel(tutorialStep);
+        string targetLabel = confirming ? (useIndonesian ? "BERHASIL!" : "NICE WORK!") : TutorialTargetLabel(tutorialStep);
         switch (tutorialStep)
         {
             case 0:
@@ -1238,7 +1739,12 @@ public class UIManager : MonoBehaviour
                 else Position(tutorialHighlight, 8, 52, 164, 82);
                 break;
             case 2:
-                if (promptOpen && promptSpringButton != null && promptTidalButton != null)
+                if (promptOpen && selectedStyle == null && variantArea != null)
+                {
+                    PositionUIHighlight(tutorialHighlight, variantArea, 5f);
+                    tutorialSecondaryHighlight.gameObject.SetActive(false);
+                }
+                else if (promptOpen && promptSpringButton != null && promptTidalButton != null)
                 {
                     PositionUIHighlight(tutorialHighlight, promptSpringButton.GetComponent<RectTransform>(), 5f);
                     PositionUIHighlight(tutorialSecondaryHighlight, promptTidalButton.GetComponent<RectTransform>(), 5f);
@@ -1272,9 +1778,9 @@ public class UIManager : MonoBehaviour
         {
             switch (step)
             {
-                case 0: return "LANGKAH 1/5 · Seret pelanggan ke kursi dan meja kosong yang disorot.";
-                case 1: return "LANGKAH 2/5 · Ketuk kartu pesanan pelanggan di panel CONVEYOR.";
-                case 2: return "LANGKAH 3/5 · Pilih mesin SPRING atau TIDAL.";
+                case 0: return "LANGKAH 1/5 · Ketuk atau seret pelanggan ke meja kosong yang disorot.";
+                case 1: return "LANGKAH 2/5 · Ketuk pelanggan (atau kartunya di ANTREAN) untuk membaca permintaan.";
+                case 2: return "LANGKAH 3/5 · Pilih prompt yang PALING JELAS, lalu pilih mesin. Prompt jelas = SPRING cukup.";
                 case 3: return "TUNGGU · Mesin sedang memproses permintaan.";
                 case 4: return "LANGKAH 4/5 · Mesin siap! Ketuk mesin untuk mengambil hasil.";
                 case 5: return "LANGKAH 5/5 · Ketuk pelanggan untuk mengantarkan hasil.";
@@ -1284,9 +1790,9 @@ public class UIManager : MonoBehaviour
         }
         switch (step)
         {
-            case 0: return "STEP 1/5 · Drag the customer to a highlighted empty desk and chair.";
-            case 1: return "STEP 2/5 · Tap the customer's order card in the CONVEYOR.";
-            case 2: return "STEP 3/5 · Choose the SPRING or TIDAL machine.";
+            case 0: return "STEP 1/5 · Tap or drag the customer to a highlighted empty desk.";
+            case 1: return "STEP 2/5 · Tap the customer (or their card in the CONVEYOR) to read the request.";
+            case 2: return "STEP 3/5 · Pick the CLEAREST prompt, then a machine. A clear prompt lets cheap SPRING do the job.";
             case 3: return "WAIT · The machine is processing the request.";
             case 4: return "STEP 4/5 · Machine ready! Tap it to collect the result.";
             case 5: return "STEP 5/5 · Tap the customer to deliver the result.";
@@ -1296,8 +1802,8 @@ public class UIManager : MonoBehaviour
     }
 
     string TutorialConfirmationText() => useIndonesian
-        ? "✓ BERHASIL! Target berikutnya segera disorot."
-        : "✓ NICE WORK! Highlighting the next target...";
+        ? "BERHASIL! Target berikutnya segera disorot."
+        : "NICE WORK! Highlighting the next target...";
 
     string TutorialTargetLabel(int step)
     {
@@ -1305,24 +1811,24 @@ public class UIManager : MonoBehaviour
         {
             switch (step)
             {
-                case 0: return "▼ SERET KE MEJA KOSONG";
-                case 1: return "▼ KETUK KARTU PESANAN";
-                case 2: return "▼ PILIH SALAH SATU MESIN";
-                case 3: return "▼ TUNGGU HINGGA SIAP";
-                case 4: return "▼ KETUK UNTUK MENGAMBIL";
-                case 5: return "▼ KETUK PELANGGAN";
-                default: return "▼ PENGANTARAN BERLANGSUNG";
+                case 0: return "SERET KE MEJA KOSONG";
+                case 1: return "KETUK KARTU PESANAN";
+                case 2: return selectedStyle == null ? "PILIH PROMPT TERJELAS" : "PILIH MESIN";
+                case 3: return "TUNGGU HINGGA SIAP";
+                case 4: return "KETUK UNTUK MENGAMBIL";
+                case 5: return "KETUK PELANGGAN";
+                default: return "PENGANTARAN BERLANGSUNG";
             }
         }
         switch (step)
         {
-            case 0: return "▼ DRAG TO AN EMPTY DESK";
-            case 1: return "▼ TAP THE ORDER CARD";
-            case 2: return "▼ CHOOSE A MACHINE";
-            case 3: return "▼ WAIT UNTIL READY";
-            case 4: return "▼ TAP TO COLLECT";
-            case 5: return "▼ TAP THE CUSTOMER";
-            default: return "▼ DELIVERY IN PROGRESS";
+            case 0: return "DRAG TO AN EMPTY DESK";
+            case 1: return "TAP THE ORDER CARD";
+            case 2: return selectedStyle == null ? "PICK THE CLEAREST PROMPT" : "CHOOSE A MACHINE";
+            case 3: return "WAIT UNTIL READY";
+            case 4: return "TAP TO COLLECT";
+            case 5: return "TAP THE CUSTOMER";
+            default: return "DELIVERY IN PROGRESS";
         }
     }
 
@@ -1344,7 +1850,7 @@ public class UIManager : MonoBehaviour
     MachineController SelectTutorialMachine()
     {
         if (game == null || game.prompts == null || game.prompts.CurrentPrompt == null) return spring;
-        bool needsTidal = game.prompts.CurrentPrompt.requiredQuality > 65 && game.resources.Water >= 14;
+        bool needsTidal = PromptCraft.IsComplex(game.prompts.CurrentPrompt) && game.resources.Water >= 14;
         return needsTidal && tidal != null ? tidal : spring;
     }
 
@@ -1472,11 +1978,11 @@ public class UIManager : MonoBehaviour
             : "Your reservoir: " + game.resources.Water + " water · useful prompt", 32, 76, 700, 25, 15, Cyan);
         var left = Box(sheet, "Spring card", 32, 120, 370, 268, Hex("1D1A22"));
         Label(left, "SPRING", 168, 22, 170, 28, 21, Cream, FontStyle.Bold);
-        Label(left, useIndonesian ? "-8 air · cepat\nKualitas: ★★☆ dasar" : "-8 water · fast\nQuality: ★★☆ basic", 168, 68, 180, 64, 16, Cream);
+        Label(left, useIndonesian ? "-8 air · cepat\nKualitas: dasar" : "-8 water · fast\nQuality: basic", 168, 68, 180, 64, 16, Cream);
         Action(left, useIndonesian ? "Gunakan SPRING (-8)" : "Use SPRING (-8)", 16, 190, 338, 58, Blue, OnUseSpring);
         var right = Box(sheet, "Tidal card", 438, 120, 370, 268, Hex("1D1A22"));
         Label(right, "TIDAL", 168, 22, 170, 28, 21, Cream, FontStyle.Bold);
-        Label(right, useIndonesian ? "-14 air · lambat\nKualitas: ★★★ terbaik" : "-14 water · slow\nQuality: ★★★ best", 168, 68, 180, 64, 16, Cream);
+        Label(right, useIndonesian ? "-14 air · lambat\nKualitas: terbaik" : "-14 water · slow\nQuality: best", 168, 68, 180, 64, 16, Cream);
         Action(right, useIndonesian ? "Gunakan TIDAL (-14)" : "Use TIDAL (-14)", 16, 190, 338, 58, Blue, OnUseTidal);
         Action(sheet, "X", 748, 24, 62, 62, Raised, OnCloseMachineSelection);
     }
@@ -1485,17 +1991,17 @@ public class UIManager : MonoBehaviour
     void SelectMachine(MachineController machine)
     {
         HideMachineSelection();
-        FindFirstObjectByType<PlayerInteraction>()?.QueueMachine(machine);
+        FindAnyObjectByType<PlayerInteraction>()?.QueueMachine(machine);
     }
     public void OnCollectResult() => Use(game.prompts.CurrentMachine);
-    public void OnDeliverResult() => FindFirstObjectByType<PlayerInteraction>()?.QueueCustomer(game.prompts.CurrentCustomer);
-    public void OnDiscardJob() => FindFirstObjectByType<PlayerInteraction>()?.QueueDiscard();
+    public void OnDeliverResult() => FindAnyObjectByType<PlayerInteraction>()?.QueueCustomer(game.prompts.CurrentCustomer);
+    public void OnDiscardJob() => FindAnyObjectByType<PlayerInteraction>()?.QueueDiscard();
     public void OnPause() => game.Pause();
     public void OnResume() => game.Resume();
     public void OnNextDay() => game.NextDayOrEnding();
     public void OnRestartShift() => game.RestartShift();
     public void OnBackToMenu() => game.BackToMainMenu();
-    public void OnCloseReaction() { messageUntil = 0; if (built) DrawScreen(); }
+    public void OnCloseReaction() { reactionUntil = 0f; }
     public void OnCloseMachineSelection() { if (built) DrawScreen(); }
 
     static Color Hex(string s) { ColorUtility.TryParseHtmlString("#" + s, out var c); return c; }
@@ -1570,8 +2076,8 @@ public class UIManager : MonoBehaviour
             case "Stat changes": return "Perubahan statistik";
             case "ENVIRONMENT SNAPSHOT": return "KONDISI LINGKUNGAN";
             case "Save & quit to menu": return "Simpan dan kembali ke menu";
-            case "See ending  →": return "Lihat akhir cerita  →";
-            case "Next day  →": return "Hari berikutnya  →";
+            case "See ending  >": return "Lihat akhir cerita  >";
+            case "Next day  >": return "Hari berikutnya  >";
             case "Customer reaction": return "Reaksi pelanggan";
             case "Drop the customer onto an available workstation.": return "Lepaskan pelanggan di meja kerja yang kosong.";
             case "No clear route to that destination.": return "Tidak ada jalur yang aman ke tujuan tersebut.";
@@ -1611,7 +2117,7 @@ public class UIManager : MonoBehaviour
             case "Review the request, then choose an action.": return "Tinjau permintaan, lalu pilih tindakan.";
             case "Tap the machine to collect the result.": return "Ketuk mesin untuk mengambil hasil.";
             case "Tap the seated customer to deliver.": return "Ketuk pelanggan yang duduk untuk mengantar hasil.";
-            case "Customer leaves →": return "Pelanggan pergi →";
+            case "Customer leaves >": return "Pelanggan pergi >";
             case "The intake desk is clear.": return "Meja penerimaan kosong.";
             case "Take a breath": return "Tarik napas";
             case "Your customers and machines will wait.\nProgress is saved after each completed shift.": return "Pelanggan dan mesin akan menunggu.\nProgres tersimpan setelah setiap shift selesai.";

@@ -30,10 +30,10 @@ public class MachineController : MonoBehaviour
 
     private void Awake()
     {
-        if (resources == null) resources = FindFirstObjectByType<ResourceManager>();
-        if (game == null) game = FindFirstObjectByType<GameManager>();
-        if (prompts == null) prompts = FindFirstObjectByType<PromptManager>();
-        if (ui == null) ui = FindFirstObjectByType<UIManager>();
+        if (resources == null) resources = FindAnyObjectByType<ResourceManager>();
+        if (game == null) game = FindAnyObjectByType<GameManager>();
+        if (prompts == null) prompts = FindAnyObjectByType<PromptManager>();
+        if (ui == null) ui = FindAnyObjectByType<UIManager>();
     }
 
     public void Interact()
@@ -43,23 +43,27 @@ public class MachineController : MonoBehaviour
         else ui?.ShowMessage("Still processing. Wait for READY.");
     }
 
-    public bool TryBegin(PromptManager owner)
+    /// <summary>Water this machine would charge for a prompt written in the given style.</summary>
+    public int CostFor(PromptStyle style) => waterCost + PromptCraft.ExtraWater(style);
+
+    public bool TryBegin(PromptManager owner, PromptJob job)
     {
-        if (State != MachineState.Idle || owner == null || owner.State != PromptState.CarryingPrompt ||
-            owner.CurrentCustomer == null || resources == null || game == null || !game.IsGameplayActive)
+        if (State != MachineState.Idle || owner == null || job == null || job.Stage != JobStage.InHand ||
+            job.Customer == null || resources == null || game == null || !game.IsGameplayActive)
             return false;
-        if (resources.Water < waterCost)
+        int cost = CostFor(job.Style);
+        if (resources.Water < cost)
         {
             ui?.ShowMessage("Not enough water! Choose another machine or reject the job.");
             return false;
         }
-        if (!resources.TrySpendWater(waterCost)) return false;
+        if (!resources.TrySpendWater(cost)) return false;
         // Spending the last water can immediately trigger the Drought ending.
         if (!game.IsGameplayActive) return false;
         jobOwner = owner;
         State = MachineState.Processing;
         SecondsRemaining = Mathf.Max(0.1f, processSeconds);
-        owner.NotifyProcessingStarted(this);
+        owner.NotifyProcessingStarted(this, job, cost);
         if (animator != null) animator.SetBool("IsProcessing", true);
         processRoutine = StartCoroutine(Process());
         return true;
