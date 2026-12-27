@@ -786,8 +786,9 @@ public class UIManager : MonoBehaviour
             Action(sheet, useIndonesian ? "LANJUTKAN SHIFT" : "RESUME SHIFT", 44, 366, 612, 52, Blue, OnResume);
             Action(sheet, useIndonesian ? "Ulangi shift ini" : "Restart this shift", 44, 434, 612, 46, Card, OnRestartShift);
             Action(sheet, useIndonesian ? "Kembali ke menu" : "Back to menu", 44, 496, 612, 46, Card, OnBackToMenu);
+            MuteButton(554);
             if (game.IsTutorialRun)
-                Action(sheet, useIndonesian ? "Lewati Tutorial" : "Skip Tutorial", 44, 558, 612, 46, Red, SkipTutorial);
+                Action(sheet, useIndonesian ? "Lewati Tutorial" : "Skip Tutorial", 44, 610, 612, 40, Red, SkipTutorial);
             return;
         }
         switch (game.Phase)
@@ -1131,12 +1132,67 @@ public class UIManager : MonoBehaviour
     void ShowSettings()
     {
         ClearSheet();
-        Heading(useIndonesian ? "PENGATURAN" : "SETTINGS", useIndonesian ? "Bahasa" : "Language",
-            useIndonesian ? "Pilih bahasa antarmuka." : "Choose the interface language.");
-        Action(sheet, useIndonesian ? "English" : "Bahasa Indonesia", 44, 390, 612, 52, Raised, ToggleLanguage);
-        Action(sheet, useIndonesian ? "Mulai run baru" : "Start a new run", 44, 460, 612, 52, Raised, OnNewRun);
-        Action(sheet, useIndonesian ? "Kembali" : "Back", 44, 530, 612, 52, Blue, DrawScreen);
+        // The menu covers the live HUD. Keep it hidden when swapping in the sound panel.
+        overlay.GetComponent<Image>().color = Ink;
+        Label(sheet, useIndonesian ? "PENGATURAN" : "SETTINGS", 44, 34, 612, 24, 15, Cyan, FontStyle.Bold);
+        Label(sheet, useIndonesian ? "Suara" : "Sound", 44, 68, 612, 62, 38, Cream, FontStyle.Bold);
+        VolumeRow(useIndonesian ? "Efek suara" : "Sound effects", 146, true);
+        VolumeRow(useIndonesian ? "Suara latar" : "Ambience", 228, false);
+        MuteButton(312);
+        Label(sheet, useIndonesian ? "BAHASA" : "LANGUAGE", 44, 387, 280, 52, 15, Cyan, FontStyle.Bold);
+        Action(sheet, useIndonesian ? "English" : "Bahasa Indonesia", 330, 387, 326, 52, Raised, ToggleLanguage);
+        Action(sheet, useIndonesian ? "Mulai run baru" : "Start a new run", 44, 478, 612, 52, Raised, OnNewRun);
+        Action(sheet, useIndonesian ? "Kembali" : "Back", 44, 551, 612, 60, Blue, DrawScreen);
     }
+
+    void MuteButton(float y)
+    {
+        var sound = game.Sound;
+        string Caption() => sound.Muted
+            ? (useIndonesian ? "Aktifkan suara" : "Unmute")
+            : (useIndonesian ? "Matikan suara" : "Mute all");
+        TMP_Text caption = null;
+        var button = Action(sheet, Caption(), 44, y, 612, 48, Raised, () =>
+        {
+            sound.SetLevels(sound.Effects, sound.Ambience, !sound.Muted);
+            caption.text = Caption();
+            sound.Tap();
+        }, false);
+        caption = button.GetComponentInChildren<TMP_Text>(true);
+    }
+
+    void VolumeRow(string title, float y, bool forEffects)
+    {
+        var sound = game.Sound;
+        var row = Box(sheet, title, 44, y, 612, 68, Ink);
+        Label(row, title, 16, 0, 165, 68, 17, Cream, FontStyle.Bold).alignment = TextAlignmentOptions.MidlineLeft;
+        var bars = new Image[10];
+        for (int i = 0; i < bars.Length; i++)
+            bars[i] = Box(row, "Level", 253 + i * 20, 22, 16, 24, Raised).GetComponent<Image>();
+        var value = Label(row, "", 456, 0, 76, 68, 18, Cream, FontStyle.Bold);
+        value.alignment = TextAlignmentOptions.Center;
+        int Level() => forEffects ? sound.Effects : sound.Ambience;
+        Button down = null, up = null;
+        down = Action(row, "-", 185, 6, 56, 56, Raised, () => Adjust(-10), false);
+        up = Action(row, "+", 545, 6, 56, 56, Raised, () => Adjust(10), false);
+        void Adjust(int delta)
+        {
+            sound.SetLevels(sound.Effects + (forEffects ? delta : 0),
+                sound.Ambience + (forEffects ? 0 : delta), sound.Muted);
+            DrawLevel();
+            sound.Tap();
+        }
+        void DrawLevel()
+        {
+            int level = Level();
+            value.text = level + "%";
+            down.interactable = level > 0;
+            up.interactable = level < 100;
+            for (int i = 0; i < bars.Length; i++) bars[i].color = i * 10 < level ? Cyan : Raised;
+        }
+        DrawLevel();
+    }
+
     void ShowAbout()
     {
         ClearSheet();
@@ -1183,6 +1239,7 @@ public class UIManager : MonoBehaviour
     {
         if (!built || p == null) return;
         promptOpen = true;
+        game.Sound?.Play(NamiCue.Paper);
         workbenchCustomer = game.prompts.OfferedCustomer;
         selectedStyle = null;
         ClearSheet();
@@ -1252,6 +1309,7 @@ public class UIManager : MonoBehaviour
             var button = surface.gameObject.AddComponent<Button>();
             button.targetGraphic = surface.GetComponent<Image>();
             int choice = i;
+            if (game.Sound != null) button.onClick.AddListener(game.Sound.Tap);
             button.onClick.AddListener(() => SelectPromptDraft(choice));
             variantButtons[i] = button;
             Label(surface, ((char)('A' + i)).ToString(), 10, 6, 26, 50, 22, Hex("237C93"), FontStyle.Bold).alignment = TextAlignmentOptions.Center;
@@ -2159,13 +2217,15 @@ public class UIManager : MonoBehaviour
         fill.type = Image.Type.Filled; fill.fillMethod = Image.FillMethod.Horizontal; fill.raycastTarget = false;
         return fill;
     }
-    Button Action(Transform parent, string text, float x, float y, float w, float h, Color color, UnityEngine.Events.UnityAction callback)
+    Button Action(Transform parent, string text, float x, float y, float w, float h, Color color, UnityEngine.Events.UnityAction callback, bool tap = true)
     {
         var frame = Box(parent, text + " frame", x, y, w, h, Color.black);
         var box = Box(frame, text + " surface", 3, 3, w - 6, h - 6, color);
         var button = box.gameObject.AddComponent<Button>();
         var colors = button.colors; colors.highlightedColor = new Color(1.12f, 1.12f, 1.12f); colors.pressedColor = new Color(.8f, .8f, .8f); colors.disabledColor = new Color(.45f, .45f, .45f, .55f); button.colors = colors;
-        button.targetGraphic = box.GetComponent<Image>(); button.onClick.AddListener(callback);
+        button.targetGraphic = box.GetComponent<Image>();
+        if (tap && game.Sound != null) button.onClick.AddListener(game.Sound.Tap);
+        button.onClick.AddListener(callback);
         var label = Label(box, text, 10, 0, w - 20, h - 6, 15, Cream, FontStyle.Bold);
         label.alignment = TextAlignmentOptions.Center;
         return button;

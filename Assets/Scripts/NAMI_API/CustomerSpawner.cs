@@ -121,6 +121,7 @@ public class CustomerSpawner : MonoBehaviour
             active.Add(customer);
             customer.gameObject.SetActive(true);
             NamiWorld.Instance?.AnnounceNewCustomer();
+            game?.Sound?.Play(NamiCue.Arrival);
             game?.ShowStatus("NEW CUSTOMER · " + prompt.customerName);
         }
         // Give the next Update a chance to process a customer completion.

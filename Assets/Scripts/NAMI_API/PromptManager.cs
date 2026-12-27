@@ -163,6 +163,7 @@ public class PromptManager : MonoBehaviour
         OfferedCustomer = null;
         CountStyle(style);
         game?.RegisterPromptAccepted();
+        game?.Sound?.Play(NamiCue.Accept);
         ui?.HidePromptDetail();
         Notify();
         return job;
@@ -242,6 +243,7 @@ public class PromptManager : MonoBehaviour
         job.Machine = machine;
         job.Stage = JobStage.Processing;
         job.WaterSpent += waterSpent;
+        game?.Sound?.Play(machine.Type == MachineType.Spring ? NamiCue.StartSpring : NamiCue.StartTidal);
         Notify();
     }
 
@@ -256,6 +258,7 @@ public class PromptManager : MonoBehaviour
             return;
         }
         job.Stage = JobStage.Ready;
+        game?.Sound?.Play(machine.Type == MachineType.Spring ? NamiCue.SpringReady : NamiCue.TidalReady);
         ui?.ShowMessage(machine.Type.ToString().ToUpperInvariant() + " READY! Tap the machine to collect.");
         Notify();
     }
@@ -276,6 +279,7 @@ public class PromptManager : MonoBehaviour
         }
         machine.ClearResult();
         job.Stage = JobStage.ResultInHand;
+        game?.Sound?.Play(NamiCue.Collect);
         job.Customer?.SetDeliveryIndicator(true);
         ui?.ShowMessage("RESULT IN HANDS. Tap the seated customer to deliver.");
         Notify();
@@ -316,6 +320,7 @@ public class PromptManager : MonoBehaviour
             shiftStats.waterWasted += job.WaterSpent;
             resources?.ChangeHappiness(-3);
             recipient.RequestRetry();
+            game.Sound?.Play(NamiCue.Retry);
             ui?.ShowLesson(PromptCraft.Lesson(prompt, job.Style, machineType, false, job.WaterSpent, springCost, tidalCost, indonesian, false), false);
             ui?.ShowMessage(indonesian ? "Hasil meleset! Pelanggan minta diulang." : "Result missed! The customer asks for a redo.");
             Notify();
@@ -347,6 +352,7 @@ public class PromptManager : MonoBehaviour
         string lesson = PromptCraft.Lesson(prompt, job.Style, machineType, satisfied, job.WaterSpent, springCost, tidalCost,
             indonesian, recipient.Attempts > 0);
         Notify();
+        game.Sound?.Play(!satisfied ? NamiCue.Retry : prompt.isJunkPrompt ? NamiCue.Decline : NamiCue.Delivered);
         recipient.FinishCompleted(satisfied, job.WaterSpent, happinessChange, socialChange, prompt.isJunkPrompt, lesson);
         return true;
     }

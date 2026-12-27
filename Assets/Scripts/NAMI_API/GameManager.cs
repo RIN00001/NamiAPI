@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     public int CurrentDay => days != null ? days.CurrentDay : 1;
     public bool HasSave => saves != null && saves.HasSave;
     public ResourceManager Resources => resources;
+    public NamiAudio Sound { get; internal set; }
     public float ShiftElapsedSeconds => shiftElapsedSeconds;
     public float ShiftDurationSeconds => Mathf.Max(1f, shiftDurationSeconds);
     public string ShiftClock
@@ -198,8 +199,8 @@ public class GameManager : MonoBehaviour
         switch (outcome)
         {
             case CustomerOutcome.Completed: PromptsCompleted++; break;
-            case CustomerOutcome.Rejected: PromptsRejected++; break;
-            case CustomerOutcome.TimedOut: CustomersTimedOut++; break;
+            case CustomerOutcome.Rejected: PromptsRejected++; Sound?.Play(NamiCue.Decline); break;
+            case CustomerOutcome.TimedOut: CustomersTimedOut++; Sound?.Play(NamiCue.Timeout); break;
         }
         ui?.Refresh();
     }

@@ -135,6 +135,8 @@ public class NamiBootstrap : MonoBehaviour
         camera.allowHDR = false;
         worldCamera = camera;
         FitWorldCamera();
+        Game.Sound = systems.AddComponent<NamiAudio>();
+        Game.Sound.Initialize(Game, Spring, Tidal, Player);
         Game.ui.Build(Game);
         Game.PhaseChanged += HandlePhase;
         systems.SetActive(true);
