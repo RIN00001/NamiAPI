@@ -165,7 +165,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e47e7fb810d192a438cfa936bc2a7f44, type: 2}
     - {fileID: 11400000, guid: 24879965060bf1f4fbbe1d3aa5b688e2, type: 2}
     - {fileID: 11400000, guid: c2e1a29b44fb11d489f03367de3e43a5, type: 2}
-    waterChange: 28
+    waterChange: 30
     happinessChange: 0
     socialChange: 0
     patienceMultiplier: 0.965
@@ -175,7 +175,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: faca150d52e934e41a282be03280ff12, type: 2}
     - {fileID: 11400000, guid: 8f51daf34f5c11d488ca93e72e46af3f, type: 2}
     - {fileID: 11400000, guid: 9eef3b10d67c4fe479d4e64e8effca01, type: 2}
-    waterChange: 28
+    waterChange: 30
     happinessChange: 0
     socialChange: 0
     patienceMultiplier: 0.93
@@ -185,7 +185,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 24c33b64bc1d7c44cbf07f1aff266ab0, type: 2}
     - {fileID: 11400000, guid: dbb963a5048c73440b89f81d60ec34f9, type: 2}
     - {fileID: 11400000, guid: 0473f8b7a4eec814bb86605dd620d12b, type: 2}
-    waterChange: 28
+    waterChange: 30
     happinessChange: 0
     socialChange: 0
     patienceMultiplier: 0.895
@@ -195,7 +195,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 08a68aaae84ed92448315690292e2758, type: 2}
     - {fileID: 11400000, guid: d29667521c02a954499503cb9e902a80, type: 2}
     - {fileID: 11400000, guid: 0857206ec7896ea448251ad628c6d26f, type: 2}
-    waterChange: 28
+    waterChange: 30
     happinessChange: 0
     socialChange: 0
     patienceMultiplier: 0.86
@@ -205,7 +205,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f702d40a537c6a24c97c08a98c25a5fc, type: 2}
     - {fileID: 11400000, guid: 14d2e37e739406141bbedb10b7f4e8d8, type: 2}
     - {fileID: 11400000, guid: 10560117de12c904c90cf31e287a8c49, type: 2}
-    waterChange: 28
+    waterChange: 30
     happinessChange: 0
     socialChange: 0
     patienceMultiplier: 0.825
@@ -215,7 +215,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 14865a60fec03d54d95b1bdd1a970887, type: 2}
     - {fileID: 11400000, guid: 2e293d06780393b44a891d91c38fe8b0, type: 2}
     - {fileID: 11400000, guid: b7e86637cfb568249aa497a77f54e622, type: 2}
-    waterChange: 28
+    waterChange: 30
     happinessChange: 0
     socialChange: 0
     patienceMultiplier: 0.79

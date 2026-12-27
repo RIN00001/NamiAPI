@@ -176,8 +176,10 @@ public class GameManager : MonoBehaviour
         StopAllCoroutines();
         IsPaused = false; Time.timeScale = 1f; finishingShift = false;
         prompts.ResetJob(); spawner.StopAndClear();
-        // A summary may have saved the NEXT day; invalidate it while replaying this day.
-        if (!IsTutorialRun) saves?.DeleteSave();
+        // A normal mid-shift restart must keep this morning's valid checkpoint.
+        // Replaying from a summary is the only case that invalidates a later save.
+        if (!IsTutorialRun && Phase == GamePhase.ShiftSummary && saves != null &&
+            saves.TryLoad(out var checkpoint) && checkpoint.nextDay > CurrentDay) saves.DeleteSave();
         resources.Restore(shiftStartStats);
         shiftElapsedSeconds = 0f;
         PromptsAccepted = shiftStartAccepted;

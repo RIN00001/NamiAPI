@@ -4,10 +4,11 @@ using UnityEngine;
 /// <summary>Grid A* navigation over the room's non-trigger furniture and wall colliders.</summary>
 public sealed class RoomPathfinder : MonoBehaviour
 {
-    const float MinX = -3.8f;
-    const float MaxX = 3.8f;
-    const float MinY = -3.8f;
-    const float MaxY = 3.3f;
+    // Grid bounds follow the walkable edge of the expanded painting.
+    const float MinX = -NamiOffice.HalfWidth + 1.5f;
+    const float MaxX = NamiOffice.HalfWidth - .5f;
+    const float MinY = -NamiOffice.HalfHeight + .5f;
+    const float MaxY = NamiOffice.HalfHeight - 1.5f;
     const float CellSize = .125f;
     const int NeighborCount = 8;
 
@@ -21,6 +22,8 @@ public sealed class RoomPathfinder : MonoBehaviour
 
     public Vector3[] FindPath(Vector3 start, Vector3 destination, float radius, Transform mover)
     {
+        if (IsClear(destination, radius, mover) && HasLineOfSight(start, destination, radius, mover))
+            return new[] { destination };
         int width = Mathf.RoundToInt((MaxX - MinX) / CellSize) + 1;
         int height = Mathf.RoundToInt((MaxY - MinY) / CellSize) + 1;
         var startCell = ToCell(start, width, height);
@@ -87,7 +90,7 @@ public sealed class RoomPathfinder : MonoBehaviour
         if (IsClear(destination, radius, mover) &&
             (reversed.Count == 0 || Vector2.Distance(reversed[reversed.Count - 1], destination) > .04f))
             reversed.Add(destination);
-        if (reversed.Count == 0) reversed.Add(destination);
+        if (reversed.Count == 0) reversed.Add(ToWorld(goalCell));
         return Smooth(start, reversed, radius, mover);
     }
 
@@ -106,7 +109,7 @@ public sealed class RoomPathfinder : MonoBehaviour
             int farthest = index;
             for (int candidate = points.Count - 1; candidate > index; candidate--)
             {
-                if (HasLineOfSight(anchor, points[candidate], radius * .92f, mover)) { farthest = candidate; break; }
+                if (HasLineOfSight(anchor, points[candidate], radius, mover)) { farthest = candidate; break; }
             }
             result.Add(points[farthest]);
             anchor = points[farthest];
@@ -219,7 +222,7 @@ public sealed class RoomPathfinder : MonoBehaviour
         return clear;
     }
 
-    static bool IsClear(Vector2 point, float radius, Transform mover)
+    public static bool IsClear(Vector2 point, float radius, Transform mover)
     {
         Collider2D[] overlaps = Physics2D.OverlapCircleAll(point, radius, Physics2D.AllLayers);
         foreach (Collider2D obstacle in overlaps)

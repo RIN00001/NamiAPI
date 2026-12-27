@@ -52,7 +52,7 @@ public static class NamiArt
     static Sprite shadow, solid, softGlow;
 
     /// <summary>Converts a position on the 288x288 office painting (top-left origin) to world units.</summary>
-    public static Vector2 ArtToWorld(float x, float y) => new Vector2(x / PixelsPerUnit - 4.5f, 4.5f - y / PixelsPerUnit);
+    public static Vector2 ArtToWorld(float x, float y) => NamiOffice.Position(x, y);
 
     public static Vector2 ArtSize(float width, float height) => new Vector2(width / PixelsPerUnit, height / PixelsPerUnit);
 

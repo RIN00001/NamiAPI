@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -13,7 +14,7 @@ using UnityEngine.InputSystem;
 public class PlayerInteraction : MonoBehaviour
 {
     const int MaxQueuedActions = 3;
-    const float NavigationRadius = .16f;
+    const float NavigationRadius = .19f;
 
     [SerializeField] public float interactRadius = 1.3f;
     [SerializeField] public float tapRadius = .75f;
@@ -26,8 +27,13 @@ public class PlayerInteraction : MonoBehaviour
 
     private PlayerMovement movement;
     private CustomerController draggedCustomer;
-    private int dragPointerId = -1;
+    private int dragPointerId = int.MinValue;
     private Vector3 dragOffset;
+    private Vector2 dragStart;
+    private bool dragging;
+    internal NamiBootstrap bootstrap;
+    private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
+    private SpriteRenderer destinationMark;
 
     struct PlannedAction
     {
@@ -54,12 +60,18 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (game == null || !game.IsGameplayActive)
         {
+            EndDrag();
             if (game != null && game.Phase != GamePhase.Playing) ClearPlan();
             return;
         }
         if (executing && movement != null && !movement.IsAutoWalking) executing = false;
         if (!executing && planned.Count > 0) ExecuteNext();
         UpdateMarkers();
+        if (ui != null && ui.BlocksWorldInput)
+        {
+            EndDrag();
+            return;
+        }
 #if ENABLE_INPUT_SYSTEM
         bool touchHandled = false;
         if (Touchscreen.current != null)
@@ -103,40 +115,38 @@ public class PlayerInteraction : MonoBehaviour
 
     private void HandlePointer(Vector2 screenPosition, int pointerId, bool down, bool pressed, bool up)
     {
+        if (draggedCustomer == null && dragPointerId != int.MinValue) EndDrag();
         if (draggedCustomer != null)
         {
             if (pointerId != dragPointerId) return;
+            // A tap is measured in screen space so a moving camera can't turn it into a drag.
+            if (!dragging && Vector2.Distance(screenPosition, dragStart) >= Mathf.Max(7f, Screen.height * .016f))
+            {
+                dragging = true;
+                if (bootstrap != null) bootstrap.ShowingDesks = true;
+                game.spawner.SetDropHighlights(true, draggedCustomer);
+            }
             Vector3 dragWorld = PointerWorldPosition(screenPosition);
-            if (pressed && !up) draggedCustomer.MoveDuringWorkstationDrag(dragWorld + dragOffset);
+            if (dragging && pressed && !up) draggedCustomer.MoveDuringWorkstationDrag(dragWorld + dragOffset);
             if (up)
             {
                 CustomerController customer = draggedCustomer;
-                bool wasTap = customer.DragDistance < .2f;
+                if (!dragging)
+                {
+                    EndDrag();
+                    QueueCustomer(customer);
+                    return;
+                }
                 customer.MoveDuringWorkstationDrag(dragWorld + dragOffset);
-                bool seated = false;
-                if (wasTap)
-                {
-                    // A quick tap seats the customer at the nearest free desk.
-                    customer.CancelWorkstationDrag();
-                    seated = game.spawner.TryAutoSeat(customer);
-                    if (!seated) ui?.ShowMessage(game.spawner.HasFreeWorkstation
-                        ? "Drop the customer onto an available workstation."
-                        : "Every desk is taken. Serve someone first!");
-                }
-                else
-                {
-                    seated = game.spawner.TryDropCustomerAt(customer, dragWorld);
-                    if (!seated) customer.CancelWorkstationDrag();
-                    if (!seated) ui?.ShowMessage("Drop the customer onto an available workstation.");
-                }
-                game.spawner.SetDropHighlights(false);
-                draggedCustomer = null;
-                dragPointerId = -1;
+                if (!game.spawner.TryDropCustomerAt(customer, dragWorld))
+                    ui?.ShowMessage(ui.UseIndonesian ? "Pilih meja kosong." : "Drop onto a free desk.");
+                EndDrag();
             }
             return;
         }
 
-        if (!down || EventSystemIsOverUI(screenPosition, pointerId) || worldCamera == null) return;
+        if (!down || worldCamera == null || !worldCamera.pixelRect.Contains(screenPosition) ||
+            EventSystemIsOverUI(screenPosition, pointerId)) return;
         Vector3 worldPosition = PointerWorldPosition(screenPosition);
         Collider2D hit = PickInteractable(worldPosition);
         CustomerController arrivingCustomer = hit != null ? hit.GetComponentInParent<CustomerController>() : null;
@@ -145,10 +155,27 @@ public class PlayerInteraction : MonoBehaviour
             draggedCustomer = arrivingCustomer;
             dragPointerId = pointerId;
             dragOffset = arrivingCustomer.transform.position - worldPosition;
-            game.spawner.SetDropHighlights(true, arrivingCustomer);
+            dragStart = screenPosition;
             return;
         }
-        TapWorld(hit);
+        if (hit != null) TapWorld(hit);
+        else if (Mathf.Abs(worldPosition.x) < NamiOffice.HalfWidth && Mathf.Abs(worldPosition.y) < NamiOffice.HalfHeight &&
+            RoomPathfinder.IsClear(worldPosition, NavigationRadius, transform))
+        {
+            // Floor taps share the service queue. Never interrupt a pickup or delivery.
+            Plan(new[] { worldPosition }, null, null, .08f);
+        }
+    }
+
+    private void EndDrag()
+    {
+        if (dragPointerId == int.MinValue) return;
+        if (draggedCustomer != null) draggedCustomer.CancelWorkstationDrag();
+        if (game != null && game.spawner != null) game.spawner.SetDropHighlights(false);
+        if (bootstrap != null) bootstrap.ShowingDesks = false;
+        draggedCustomer = null;
+        dragPointerId = int.MinValue;
+        dragging = false;
     }
 
     /// <summary>Finds what was tapped, forgiving near-misses on small targets.</summary>
@@ -188,18 +215,28 @@ public class PlayerInteraction : MonoBehaviour
         else if (discardStation != null) QueueDiscard();
     }
 
-    private static bool EventSystemIsOverUI(Vector2 screenPosition, int pointerId)
+    private bool EventSystemIsOverUI(Vector2 screenPosition, int pointerId)
     {
-        if (UnityEngine.EventSystems.EventSystem.current == null) return false;
-        return pointerId >= 0
-            ? UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject(pointerId)
-            : UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
+        var events = EventSystem.current;
+        if (events == null) return false;
+        // Query this frame's actual touch location, even on the first frame of a touch.
+        uiHits.Clear();
+        events.RaycastAll(new PointerEventData(events) { position = screenPosition, pointerId = pointerId }, uiHits);
+        foreach (RaycastResult hit in uiHits)
+            if (hit.module is UnityEngine.UI.GraphicRaycaster) return true;
+        return false;
     }
 
     /// <summary>Deliver if Nami holds this customer's result; otherwise open their request card right away.</summary>
     public void QueueCustomer(CustomerController customer)
     {
-        if (customer == null || customer.IsLeaving) return;
+        if (customer == null || customer.IsLeaving || game == null || !game.IsGameplayActive) return;
+        if (customer.IsAtEntrance)
+        {
+            if (!game.spawner.TryAutoSeat(customer))
+                ui?.ShowMessage(ui.UseIndonesian ? "Semua meja terisi." : "All desks are taken.");
+            return;
+        }
         PromptJob job = prompts != null ? prompts.JobFor(customer) : null;
         if (job != null && job.Stage == JobStage.ResultInHand)
         {
@@ -297,6 +334,7 @@ public class PlayerInteraction : MonoBehaviour
         System.Action done = () =>
         {
             executing = false;
+            if (destinationMark != null) destinationMark.enabled = false;
             action.perform?.Invoke();
         };
         // Already standing at (or right next to) one of the destinations: act immediately.
@@ -314,12 +352,30 @@ public class PlayerInteraction : MonoBehaviour
             ui?.ShowMessage("No clear route to that destination.");
             return;
         }
+        if (action.perform == null)
+        {
+            if (destinationMark == null)
+            {
+                destinationMark = new GameObject("Walk destination").AddComponent<SpriteRenderer>();
+                destinationMark.sprite = NamiArt.Shadow;
+                destinationMark.sortingOrder = NamiWorld.SortShadow - 1;
+            }
+            destinationMark.transform.position = path[path.Length - 1];
+            destinationMark.enabled = true;
+        }
         movement.MoveToPath(path, done);
+    }
+
+    internal void ResetPlan()
+    {
+        EndDrag();
+        ClearPlan();
     }
 
     void ClearPlan()
     {
         planned.Clear();
+        if (destinationMark != null) destinationMark.enabled = false;
         executing = false;
         foreach (GameObject marker in markers) if (marker != null) marker.SetActive(false);
     }
@@ -386,6 +442,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (destinationMark != null) Destroy(destinationMark.gameObject);
         foreach (GameObject marker in markers) if (marker != null) Destroy(marker);
     }
 

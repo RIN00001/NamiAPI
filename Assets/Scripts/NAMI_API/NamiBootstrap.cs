@@ -39,7 +39,12 @@ public class NamiBootstrap : MonoBehaviour
     public MachineController Tidal { get; private set; }
     private Vector3 playerStart;
     private Camera worldCamera;
-    private int cameraWidth, cameraHeight;
+    private SpriteRenderer riverBank;
+    private Vector2 cameraVelocity;
+    private float zoomVelocity;
+    private bool snapCamera = true;
+    public bool Overview { get; set; }
+    internal bool ShowingDesks { get; set; }
 
     private void Awake()
     {
@@ -93,6 +98,7 @@ public class NamiBootstrap : MonoBehaviour
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         var interaction = playerObject.AddComponent<PlayerInteraction>();
         interaction.game = Game;
+        interaction.bootstrap = this;
         interaction.prompts = Game.prompts;
         interaction.ui = Game.ui;
         interaction.interactRadius = 1.15f;
@@ -127,13 +133,16 @@ public class NamiBootstrap : MonoBehaviour
         }
         camera.transform.position = new Vector3(0, 0, -10);
         camera.orthographic = true;
-        camera.orthographicSize = 4.5f;
-        // Align the widened room viewport between the conveyor and river panels.
-        camera.rect = new Rect(.134375f, 0f, .534375f, 1f);
+        camera.rect = new Rect(0f, 0f, 1f, 1f);
         camera.clearFlags = CameraClearFlags.SolidColor;
-        camera.backgroundColor = new Color32(24, 22, 27, 255);
+        camera.backgroundColor = new Color32(23, 33, 56, 255);
         camera.allowHDR = false;
+        interaction.worldCamera = camera;
         worldCamera = camera;
+        riverBank = new GameObject("Veridian shoreline", typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
+        riverBank.transform.SetParent(worldRoot.transform, false);
+        riverBank.sortingOrder = NamiWorld.SortRoom - 2;
+        riverBank.color = new Color(.55f, .66f, .79f, 1f);
         FitWorldCamera();
         Game.Sound = systems.AddComponent<NamiAudio>();
         Game.Sound.Initialize(Game, Spring, Tidal, Player);
@@ -276,12 +285,32 @@ public class NamiBootstrap : MonoBehaviour
     private void FitWorldCamera()
     {
         if (worldCamera == null || worldCamera.pixelWidth <= 0 || worldCamera.pixelHeight <= 0) return;
-        int width = worldCamera.pixelWidth, height = worldCamera.pixelHeight;
-        if (width == cameraWidth && height == cameraHeight) return;
-        cameraWidth = width; cameraHeight = height;
-        // Keep the complete room width visible while using the center column's taller frame.
-        float aspect = (float)width / height;
-        worldCamera.orthographicSize = Mathf.Max(4.5f, 4.5f / aspect);
+        if (Player == null) return;
+        float aspect = (float)worldCamera.pixelWidth / worldCamera.pixelHeight;
+        const float halfWidth = NamiOffice.HalfWidth, halfHeight = NamiOffice.HalfHeight;
+        bool wide = Overview || ShowingDesks;
+        // Keep the bank visible past the office walls. In overview reserve space for the shortcuts.
+        float targetSize = wide ? Mathf.Max(halfHeight * 1.34f, halfWidth * 1.08f / aspect) : 2.45f;
+        float dt = Mathf.Min(Time.unscaledDeltaTime, .05f);
+        float size = snapCamera ? targetSize : Mathf.SmoothDamp(worldCamera.orthographicSize, targetSize,
+            ref zoomVelocity, .14f, Mathf.Infinity, dt);
+        worldCamera.orthographicSize = size;
+        Vector2 target = wide ? Vector2.zero : (Vector2)Player.transform.position + Vector2.up * .43f;
+        Vector2 position = snapCamera ? target : Vector2.SmoothDamp(worldCamera.transform.position, target,
+            ref cameraVelocity, .11f, Mathf.Infinity, dt);
+        if (riverBank != null)
+        {
+            Sprite bank = Game.ui.CurrentRiverSnapshot();
+            if (bank != null)
+            {
+                riverBank.sprite = bank;
+                // Cover the most distant map corner and the widest possible following view.
+                float width = Mathf.Max(2f*(halfWidth+2.6f*aspect), Mathf.Max(2.8f*halfHeight*aspect, 21f));
+                riverBank.transform.localScale = Vector3.one * (width / bank.bounds.size.x);
+            }
+        }
+        worldCamera.transform.position = new Vector3(position.x, position.y, -10f);
+        snapCamera = false;
     }
 
     private MachineController CreateMachine(Transform parent, MachineType type, int cost, float duration, int quality)
@@ -302,8 +331,14 @@ public class NamiBootstrap : MonoBehaviour
 
     private void HandlePhase(GamePhase phase)
     {
-        bool resetForTutorial = phase == GamePhase.Playing && Game != null && Game.IsTutorialRun;
-        if ((phase != GamePhase.VisualNovel && phase != GamePhase.Briefing && !resetForTutorial) || Player == null) return;
+        Overview = ShowingDesks = false;
+        snapCamera = true;
+        zoomVelocity = 0f;
+        cameraVelocity = Vector2.zero;
+        if (Player == null) return;
+        Player.CancelAutoWalk();
+        Player.GetComponent<PlayerInteraction>().ResetPlan();
+        if (phase != GamePhase.Playing && phase != GamePhase.VisualNovel && phase != GamePhase.Briefing) return;
         Player.transform.position = playerStart;
         Player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
     }

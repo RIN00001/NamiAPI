@@ -22,10 +22,12 @@ public class NamiWorld : MonoBehaviour
     private SpriteRenderer springLight, springLightBackground;
     private SpriteRenderer tidalLight, tidalLightBackground;
     private GameObject springReadyBadge, tidalReadyBadge;
-    private TMP_Text springReadyText, tidalReadyText, discardLabel;
+    private TMP_Text springReadyText, tidalReadyText;
     private SpriteAnimator springVisual, tidalVisual, beltVisual, ambienceVisual, fabricatorVisual;
     private MachineState springShown = (MachineState)(-1), tidalShown = (MachineState)(-1);
     private bool eveningShown;
+    private readonly NamiOffice office = new NamiOffice();
+    private Sprite[] ambienceDay, ambienceEvening, beltDay, beltEvening;
     private Transform discardStation;
     public RoomPathfinder Navigation { get; private set; }
     private static readonly Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
@@ -82,7 +84,7 @@ public class NamiWorld : MonoBehaviour
         return NamiArt.Valid(frames);
     }
 
-    static Vector2 Art(float x, float y) => NamiArt.ArtToWorld(x, y);
+    static Vector2 Art(float x, float y) => NamiOffice.Position(x, y);
 
     public static NamiWorld Build(Transform worldRoot, PlayerMovement player, CustomerSpawner spawner,
         MachineController spring, MachineController tidal)
@@ -93,6 +95,8 @@ public class NamiWorld : MonoBehaviour
         world.tidal = tidal;
         world.DaySprite = officeArtwork != null ? officeArtwork : LoadSprite("NamiArt/background/environment_day", 32f, new Vector2(.5f, .5f));
         world.EveningSprite = officeEveningArtwork != null ? officeEveningArtwork : LoadSprite("NamiArt/background/environment_evening", 32f, new Vector2(.5f, .5f));
+        world.DaySprite = world.office.Extend(world.DaySprite);
+        world.EveningSprite = world.office.Extend(world.EveningSprite);
         var room = new GameObject("NAMI Core office artwork");
         room.transform.SetParent(worldRoot, false);
         world.Environment = room.AddComponent<SpriteRenderer>();
@@ -126,17 +130,18 @@ public class NamiWorld : MonoBehaviour
         if (playerInteraction != null) playerInteraction.navigation = world.Navigation;
         spawner.navigation = world.Navigation;
 
-        player.transform.position = Art(150, 112);
+        player.transform.position = Art(174, 119) + Vector2.right * .75f;
         var playerCollider = player.GetComponent<CircleCollider2D>();
         if (playerCollider == null) playerCollider = player.gameObject.AddComponent<CircleCollider2D>();
         playerCollider.radius = .16f;
-        playerCollider.offset = new Vector2(0f, .04f);
+        playerCollider.offset = Vector2.zero;
         var body = player.GetComponent<Rigidbody2D>();
         body.gravityScale = 0f;
         body.freezeRotation = true;
         body.interpolation = RigidbodyInterpolation2D.Interpolate;
         body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-        player.speed = 3.1f;
+        // Compensate for longer routes without changing any service deadlines.
+        player.speed = 3.7f;
         NamiCharacterAnimation.Attach(player.gameObject, "Sporty Ponytail User", false);
 
         world.ConfigureMachine(spring, "SPRING", new Vector2(187, 53), new Vector2(226, 87));
@@ -150,8 +155,6 @@ public class NamiWorld : MonoBehaviour
         world.tidalReadyBadge = world.StatusBadge("TIDAL READY badge", tidalBar);
         world.springReadyText = world.springReadyBadge.GetComponentInChildren<TMP_Text>();
         world.tidalReadyText = world.tidalReadyBadge.GetComponentInChildren<TMP_Text>();
-        world.StationLabel("SPRING -8", Art(206.5f, 45f), 104f, new Color(.5f, 1f, .9f));
-        world.StationLabel("TIDAL -14", Art(206.5f, 126f), 104f, new Color(.8f, .7f, 1f));
 
         world.CreateDiscardStation(worldRoot.transform, Art(264, 54));
 
@@ -172,7 +175,7 @@ public class NamiWorld : MonoBehaviour
             world.Point("Serve right desk", Art(250, 199)),
             world.Point("Serve lower-left desk", Art(110, 199)),
             world.Point("Serve bottom-left desk", Art(110, 249)),
-            world.Point("Serve upper desk", Art(124, 80))
+            world.Point("Serve upper desk", Art(106, 80) + Vector2.right * .5625f)
         };
         var zones = new[]
         {
@@ -205,16 +208,24 @@ public class NamiWorld : MonoBehaviour
         return world;
     }
 
-    void OnDestroy() { if (Instance == this) Instance = null; }
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+        office.Release();
+    }
 
     void BuildAnimatedRoom(Transform root)
     {
         NamiAnimationArt art = NamiArt.Frames;
         if (art == null) return;
-        if (NamiArt.Valid(art.ambienceDay) != null)
-            ambienceVisual = NamiArt.Overlay(root, "Room ambience (monitors, racks, plant)", 58, 18, art.ambienceDay, 4f, SortRoomOverlay);
-        if (NamiArt.Valid(art.beltDay) != null)
-            beltVisual = NamiArt.Overlay(root, "Conveyor belt loop", 17, 50, art.beltDay, 10f, SortRoomOverlay + 1);
+        ambienceDay = office.Extend(art.ambienceDay, 58, 18);
+        ambienceEvening = office.Extend(art.ambienceEvening, 58, 18);
+        beltDay = office.Extend(art.beltDay, 17, 50);
+        beltEvening = office.Extend(art.beltEvening, 17, 50);
+        if (NamiArt.Valid(ambienceDay) != null)
+            ambienceVisual = NamiArt.Overlay(root, "Room ambience (monitors, racks, plant)", 58, 18, ambienceDay, 4f, SortRoomOverlay);
+        if (NamiArt.Valid(beltDay) != null)
+            beltVisual = NamiArt.Overlay(root, "Conveyor belt loop", 17, 50, beltDay, 10f, SortRoomOverlay + 1);
         if (NamiArt.Valid(art.fabricatorDay) != null)
         {
             fabricatorVisual = NamiArt.Overlay(root, "Card fabricator", 22, 232, art.fabricatorDay, 10f, SortRoomOverlay + 2);
@@ -285,8 +296,8 @@ public class NamiWorld : MonoBehaviour
         eveningShown = evening;
         if (lightingChanged)
         {
-            ambienceVisual?.Play(evening ? art.ambienceEvening : art.ambienceDay, 4f, true);
-            beltVisual?.Play(evening ? art.beltEvening : art.beltDay, 10f, true);
+            ambienceVisual?.Play(evening ? ambienceEvening : ambienceDay, 4f, true);
+            beltVisual?.Play(evening ? beltEvening : beltDay, 10f, true);
             if (fabricatorVisual != null && (fabricatorVisual.Finished || fabricatorVisual.frames == null || fabricatorVisual.frames.Length <= 1))
             {
                 Sprite[] fab = evening ? art.fabricatorEvening : art.fabricatorDay;
@@ -385,46 +396,10 @@ public class NamiWorld : MonoBehaviour
         return point;
     }
 
-    private TMP_Text StationLabel(string title, Vector2 position, float width, Color ink)
-    {
-        var sign = new GameObject(title + " sign", typeof(RectTransform), typeof(Canvas), typeof(Image));
-        sign.transform.SetParent(transform, false);
-        sign.transform.position = new Vector3(position.x, position.y, -.1f);
-        sign.transform.localScale = Vector3.one * .0125f;
-        var rect = sign.GetComponent<RectTransform>();
-        rect.sizeDelta = new Vector2(width, 22f);
-        var canvas = sign.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.WorldSpace;
-        canvas.sortingOrder = SortLabels;
-        var backing = sign.GetComponent<Image>();
-        backing.color = new Color(.035f, .055f, .1f, .82f);
-        backing.raycastTarget = false;
-        var letters = new GameObject("Station name", typeof(RectTransform), typeof(TextMeshProUGUI));
-        letters.transform.SetParent(sign.transform, false);
-        var textRect = letters.GetComponent<RectTransform>();
-        textRect.anchorMin = Vector2.zero;
-        textRect.anchorMax = Vector2.one;
-        textRect.offsetMin = Vector2.zero;
-        textRect.offsetMax = Vector2.zero;
-        var text = letters.GetComponent<TextMeshProUGUI>();
-        text.font = uiTmpFont;
-        text.text = title;
-        text.fontSize = 13;
-        text.fontStyle = FontStyles.Bold;
-        text.characterSpacing = 3f;
-        text.alignment = TextAlignmentOptions.Center;
-        text.color = ink;
-        text.raycastTarget = false;
-        text.textWrappingMode = TextWrappingModes.NoWrap;
-        text.overflowMode = TextOverflowModes.Overflow;
-        return text;
-    }
-
     public void SetLanguage(bool indonesian)
     {
         if (springReadyText != null) springReadyText.text = indonesian ? "SIAP!" : "READY!";
         if (tidalReadyText != null) tidalReadyText.text = indonesian ? "SIAP!" : "READY!";
-        if (discardLabel != null) discardLabel.text = indonesian ? "BUANG" : "DISCARD";
     }
 
     private GameObject StatusBadge(string label, Vector2 position)
@@ -435,12 +410,12 @@ public class NamiWorld : MonoBehaviour
         badge.transform.localScale = Vector3.one * .0125f;
         badge.AddComponent<NamiBadgeAnchor>().basePosition = badge.transform.localPosition;
         var rect = badge.GetComponent<RectTransform>();
-        rect.sizeDelta = new Vector2(112f, 25f);
+        rect.sizeDelta = new Vector2(81f, 21f);
         var canvas = badge.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
         canvas.sortingOrder = SortBadges;
         var background = badge.GetComponent<Image>();
-        background.color = new Color(.12f, .65f, .28f, .98f);
+        background.color = new Color32(30, 92, 89, 250);
         background.raycastTarget = false;
         var textObject = new GameObject("READY label", typeof(RectTransform), typeof(TextMeshProUGUI));
         textObject.transform.SetParent(badge.transform, false);
@@ -452,9 +427,9 @@ public class NamiWorld : MonoBehaviour
         var text = textObject.GetComponent<TextMeshProUGUI>();
         text.font = uiTmpFont;
         text.text = "READY!";
-        text.fontSize = 15;
+        text.fontSize = 14;
         text.fontStyle = FontStyles.Bold;
-        text.characterSpacing = 5f;
+        text.characterSpacing = 1f;
         text.alignment = TextAlignmentOptions.Center;
         text.color = Color.white;
         text.raycastTarget = false;
@@ -473,7 +448,6 @@ public class NamiWorld : MonoBehaviour
         collider.size = new Vector2(.9f, .9f);
         collider.isTrigger = true;
         discardStation = station.transform;
-        discardLabel = StationLabel("DISCARD", position + new Vector2(-.15f, -.55f), 90f, new Color(1f, .45f, .45f));
     }
 
     private void ConfigureMachine(MachineController machine, string label, Vector2 artMin, Vector2 artMax)
@@ -491,9 +465,9 @@ public class NamiWorld : MonoBehaviour
     {
         var blocker = new GameObject(label);
         blocker.transform.SetParent(transform, false);
-        Vector2 center = Art((x0 + x1) * .5f, (y0 + y1) * .5f);
-        blocker.transform.localPosition = new Vector3(center.x, center.y, 0f);
-        blocker.AddComponent<BoxCollider2D>().size = NamiArt.ArtSize(x1 - x0, y1 - y0);
+        Vector2 topLeft = Art(x0, y0), bottomRight = Art(x1, y1);
+        blocker.transform.localPosition = (topLeft + bottomRight) * .5f;
+        blocker.AddComponent<BoxCollider2D>().size = new Vector2(bottomRight.x - topLeft.x, topLeft.y - bottomRight.y);
     }
 
     private SpriteRenderer Light(string label, Vector2 position, Color color)
@@ -540,6 +514,7 @@ public class NamiCharacterAnimation : MonoBehaviour
     public bool chooseCustomerCharacter;
     private SpriteRenderer visual, shadow, heldIcon;
     private Sprite[][] frames;
+    private readonly Dictionary<Sprite, Sprite> sideFrames = new Dictionary<Sprite, Sprite>();
     private CustomerController customer;
     private PlayerMovement playerMovement;
     private Vector3 lastPosition;
@@ -599,10 +574,32 @@ public class NamiCharacterAnimation : MonoBehaviour
     private void SetVisual(Sprite sprite)
     {
         if (visual == null || sprite == null) return;
+        // The supplied 64px side poses contain a separate blue guide just behind the hair.
+        // Frame only the character and keep the authored foot anchor on the walk path.
+        if (!chooseCustomerCharacter && sprite.rect.width == 64 && sprite.rect.height == 64 &&
+            (sprite.name.Contains("_right_") || sprite.name.Contains("_left_")))
+        {
+            if (!sideFrames.TryGetValue(sprite, out var framed))
+            {
+                bool right = sprite.name.Contains("_right_");
+                Rect crop = sprite.rect;
+                crop.x += right ? 20 : 0;
+                crop.width = 44;
+                framed = Sprite.Create(sprite.texture, crop, new Vector2((right ? 17 : 27) / 44f,
+                    sprite.pivot.y / 64f), sprite.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+                sideFrames.Add(sprite, framed);
+            }
+            sprite = framed;
+        }
         visual.sprite = sprite;
         // Sprites authored at 32 px/unit are drawn 1:1 with the room; legacy fallbacks are scaled to match.
         float ppu = sprite.pixelsPerUnit;
         visual.transform.localScale = Vector3.one * (ppu > 0f ? ppu / NamiArt.PixelsPerUnit : 1f);
+    }
+
+    void OnDestroy()
+    {
+        foreach (var frame in sideFrames.Values) if (frame != null) Destroy(frame);
     }
 
     /// <summary>Private references are not copied by Instantiate, so clones find their child renderers again.</summary>
@@ -650,7 +647,7 @@ public class NamiCharacterAnimation : MonoBehaviour
         animTime += Time.deltaTime;
         if (sequence == null || sequence.Length == 0) return;
         Sprite frame = sequence[Mathf.FloorToInt(animTime * fps) % sequence.Length];
-        if (frame != null && visual.sprite != frame) SetVisual(frame);
+        if (frame != null && visual.sprite != frame && (!sideFrames.TryGetValue(frame, out var framed) || visual.sprite != framed)) SetVisual(frame);
         visual.flipX = flip;
     }
 
@@ -711,5 +708,236 @@ public class NamiCharacterAnimation : MonoBehaviour
         }
         visual.sortingOrder = NamiWorld.SortCharacterBase - Mathf.RoundToInt(world.y * 10f);
         lastPosition = transform.position;
+    }
+}
+
+/// <summary>
+/// Retile the two aisles and entry hall at native pixel density. Doors, desks, animation
+/// frames, service points, hit boxes and walls all share the same source-pixel anchors.
+/// The imported artwork is never modified. Only the generated room owns these sprites.
+/// </summary>
+internal sealed class NamiOffice
+{
+    const int Side = 288, West = 112, East = 176, South = 160;
+    const int Aisle = 48, Hall = 32, Tile = 16;
+    public const float HalfWidth = (Side + 2 * Aisle) / (2f * NamiArt.PixelsPerUnit);
+    public const float HalfHeight = (Side + Hall) / (2f * NamiArt.PixelsPerUnit);
+    readonly List<Sprite> generated = new List<Sprite>();
+
+    public static Vector2 Position(float x, float y)
+    {
+        x += x >= East ? 2 * Aisle : x >= West ? Aisle : 0;
+        if (y >= South) y += Hall;
+        return new Vector2(x / NamiArt.PixelsPerUnit - HalfWidth, HalfHeight - y / NamiArt.PixelsPerUnit);
+    }
+
+    public void Release()
+    {
+        foreach (Sprite sprite in generated)
+        {
+            if (sprite == null) continue;
+            Object.Destroy(sprite.texture);
+            Object.Destroy(sprite);
+        }
+        generated.Clear();
+    }
+
+    public Sprite[] Extend(Sprite[] frames, int left, int top)
+    {
+        if (frames == null) return null;
+        Sprite[] result = new Sprite[frames.Length];
+        for (int i = 0; i < result.Length; i++) result[i] = Extend(frames[i], left, top);
+        return result;
+    }
+
+    // The three source layers are the full room, transparent ambience and moving belt.
+    // Normalize even RGB24 and compressed assets to RGBA once at startup. The original
+    // textures do not require Read/Write access, and untouched animation gaps stay clear.
+    static Color32[] ReadSource(Texture2D source)
+    {
+        if (source.isReadable) return source.GetPixels32();
+        var previous = RenderTexture.active;
+        var staging = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        var readable = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
+        try
+        {
+            Graphics.Blit(source, staging);
+            RenderTexture.active = staging;
+            readable.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0, false);
+            return readable.GetPixels32();
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(staging);
+            Object.Destroy(readable);
+        }
+    }
+
+    public Sprite Extend(Sprite sprite, int left = 0, int top = 0)
+    {
+        if (sprite == null) return null;
+        bool room = left == 0, belt = left == 17;
+        Texture2D src = sprite.texture;
+        int width = Mathf.RoundToInt(sprite.rect.width), height = Mathf.RoundToInt(sprite.rect.height);
+        int targetWidth = width + (belt ? 0 : 2 * Aisle);
+        int targetHeight = height + Hall;
+        var dst = new Texture2D(targetWidth, targetHeight, TextureFormat.RGBA32, false)
+        {
+            filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, name = sprite.name + " (office)"
+        };
+        var sourcePixels = ReadSource(src);
+        int stride = src.width;
+        var pixels = new Color32[targetWidth * targetHeight];
+        Rect region = sprite.rect;
+        void Copy(int x, int y, int w, int h, int dx, int dy)
+        {
+            int sourceOffset = (int)region.x + x - left + ((int)region.y + height - (y - top) - h) * stride;
+            int offset = dx - left + (targetHeight - (dy - top) - h) * targetWidth;
+            for (int row = 0; row < h; ++row)
+                System.Array.Copy(sourcePixels, sourceOffset + row * stride, pixels, offset + row * targetWidth, w);
+        }
+
+        // Move the uncut fixtures. The pot on the top counter overhangs its floor
+        // tile by five pixels. That row needs the seam just left of the pot.
+        void Row(int y, int h, int dy)
+        {
+            if (belt)
+            {
+                Copy(left, y, width, h, left, dy);
+                return;
+            }
+            int seam = y < 56 ? East - 5 : East;
+            Copy(left, y, West - left, h, left, dy);
+            Copy(West, y, seam - West, h, West + Aisle, dy);
+            Copy(seam, y, left + width - seam, h, seam + 2 * Aisle, dy);
+            if (!room) return;
+            if (y < 48)
+            {
+                // Continue the wooden trim on either side of the original wall screen.
+                for (int i = 0; i < Aisle; i += 4)
+                {
+                    Copy(112, y, 4, h, West + i, dy);
+                    Copy(112, y, 4, h, seam + Aisle + i, dy);
+                }
+                return;
+            }
+            int tile = y < 128 ? 128 : 176;
+            for (int i = 0; i < Aisle; i += Tile)
+            {
+                if (y >= South)
+                {
+                    // Use the unlit tile edges. Repeating a tile next to the right
+                    // workstation would also repeat its curved pool of evening light.
+                    Copy(48, y, 11, h, West + i, dy);
+                    Copy(107, y, 5, h, West + i + 11, dy);
+                    Copy(48, y, 11, h, seam + Aisle + i, dy);
+                    Copy(107, y, 5, h, seam + Aisle + i + 11, dy);
+                    continue;
+                }
+                Copy(tile, y, Tile, h, West + i, dy);
+                Copy(tile + seam - East, y, Tile, h, seam + Aisle + i, dy);
+            }
+        }
+
+        if (belt) Row(top, South - top, top);
+        else
+        {
+            Row(top, 48 - top, top);
+            Row(48, 8, 48);
+            Row(56, 128 - 56, 56);
+            Row(128, South - 128, 128);
+        }
+        Row(South, top + height - South, South + Hall);
+        for (int dy = South; dy < South + Hall; dy += Tile)
+        {
+            if (belt || room) Row(South - Tile, Tile, dy);
+            if (room)
+            {
+                // The light wedge at the door belongs only to the original threshold.
+                Copy(224, 144, Tile, Tile, 240 + 2 * Aisle, dy);
+                Copy(256, 176, 32, Tile, 256 + 2 * Aisle, dy);
+            }
+        }
+        if (room) PaintLandmarks(pixels, targetWidth, targetHeight, sprite.name.Contains("evening"));
+        dst.SetPixels32(pixels);
+        dst.Apply(false, true);
+        var pivot = room ? new Vector2(.5f, .5f) : new Vector2(0f, 1f);
+        var result = Sprite.Create(dst, new Rect(0, 0, targetWidth, targetHeight), pivot,
+            NamiArt.PixelsPerUnit, 0, SpriteMeshType.FullRect);
+        result.name = dst.name;
+        generated.Add(result);
+        return result;
+    }
+
+    // Flush, walkable inlays in the new aisles and the entrance runner. Draw only
+    // on the generated room layers so the team's tiles and animations stay reusable.
+    static void PaintLandmarks(Color32[] pixels, int width, int height, bool dusk)
+    {
+        void Paint(int x, int y, int w, int h, Color32 c)
+        {
+            for (int j = y; j < y+h; ++j)
+                for (int i = x; i < x+w; ++i) pixels[(height - j - 1)*width + i] = c;
+        }
+        Color32 rim = dusk ? new Color32(57,75,103,255) : new Color32(76,108,147,255);
+        Color32 ink = dusk ? new Color32(30,44,69,255) : new Color32(41,69,106,255);
+        Color32 shine = dusk ? new Color32(86,153,173,255) : new Color32(113,177,200,255);
+        Color32 gold = dusk ? new Color32(226,167,81,255) : new Color32(234,197,116,255);
+        Color32 mint = new Color32(147,225,208,255);
+        for(int i=0; i<2; i++)
+        {
+            int x = i == 0 ? 128 : 224;
+            Paint(x,64,48,2,ink);
+            for (int j=0; j<3; j++)
+            {
+                int panel=x+j*16;
+                Paint(panel,66,1,62,ink);
+                Paint(panel+1,66,1,62,rim);
+                Paint(panel+3,68,2,1,rim);
+                Paint(panel+12,124,2,1,rim);
+            }
+            Paint(x,126,48,2,ink);
+            Paint(x+5,72,38,1,rim);
+            Paint(x+5,118,38,1,rim);
+            for(int j=0;j<3;++j) Paint(x+16+6*j,121,4,2,i==0 ? shine : gold);
+
+            // Glass planted niches either side of the central wall console.
+            int wx = i==0 ? 116 : 222;
+            Paint(wx,21,38,20,ink);
+            Paint(wx+1,22,36,17,rim);
+            Paint(wx+2,23,34,14,new Color32(27,55,75,255));
+            for(int j=0;j<10;j++)
+            {
+                int px=wx+4+j*3, py=26+(j*7+i*3)%8;
+                Paint(px,py,2,37-py,new Color32(51,125,118,255));
+                Paint(px-1,py+1,2,2,new Color32(86,168,130,255));
+                Paint(px+1,py,2,2,new Color32(134,203,129,255));
+            }
+            Paint(wx+3,23,32,1,mint);
+            Paint(wx+2,37,34,2,ink);
+            Paint(wx+4,39,30,1,rim);
+        }
+        // Droplet crest in the main aisle.
+        for (int y=0;y<18;y++)
+        {
+            int radius = y<11 ? (y+1)/2 : y<=13 ? 6 : 19-y;
+            Paint(192-radius,85+y,2*radius+1,1,ink);
+            if(radius>1) Paint(193-radius,85+y,2*radius-1,1,shine);
+        }
+        Paint(189,96,2,3,mint);
+        Paint(190,99,3,1,mint);
+        // Recessed guide lights and a warm threshold at the entrance.
+        for(int x=54;x<335;x+=20)
+        {
+            Paint(x,131,10,1,rim); Paint(x,140,10,1,rim);
+        }
+        for(int x=328;x<348;x+=7)
+            for(int j=-3;j<=3;j++) Paint(x-Mathf.Abs(j),136+j,2,1,gold);
+        for(int y=0;y<2;++y)
+        {
+            int x=y==0?55:312;
+            Paint(x,162,24,10,ink);Paint(x+1,163,22,8,rim);
+            for(int j=0;j<5;++j) Paint(x+3+j*4,164,2,6,ink);
+        }
     }
 }
